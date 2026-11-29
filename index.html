@@ -2484,24 +2484,13 @@
     /* ─── EDGE / USPs ─── */
     .usp-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
       gap: var(--space-5);
       margin-bottom: var(--space-12);
     }
 
-    @media (min-width: 640px) {
-      .usp-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .usp-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
     .usp-card {
+      min-width: 0;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
@@ -2551,17 +2540,12 @@
     /* Stats Ribbon */
     .stats-ribbon {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
       gap: var(--space-4);
     }
 
-    @media (min-width: 640px) {
-      .stats-ribbon {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
     .stat-card {
+      min-width: 0;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
@@ -6275,8 +6259,15 @@
     function renderEdge() {
       const section = document.getElementById('section-edge');
       const d = APP.data.edge;
-      if (!section || !d.enabled) { section?.classList.add('section-hidden'); return; }
-      section.classList.remove('section-hidden');
+      if (!section) return;
+
+      const visibleUsps = (d.usps || []).filter(u => u.visible !== false);
+      const visibleStats = (d.stats || []).filter(s => s.visible !== false);
+      const showStats = Boolean(d.statsEnabled && visibleStats.length > 0);
+      const isEnabled = Boolean(d.enabled && (visibleUsps.length > 0 || showStats));
+
+      section.classList.toggle('section-hidden', !isEnabled);
+      if (!isEnabled) return;
 
       document.getElementById('edge-section-label')?.setAttribute('data-text', d.sectionLabel);
       const lbl = document.getElementById('edge-section-label');
@@ -6288,9 +6279,10 @@
 
       // USP Cards
       const uspGrid = document.getElementById('usp-grid');
-      if (uspGrid && d.usps?.length) {
-        uspGrid.innerHTML = d.usps.map((u, i) => `
-        <div class="usp-card tilt-card reveal reveal-delay-${i % 4}" style="transition-delay:${i * 0.08}s;">
+      if (uspGrid) {
+        uspGrid.classList.toggle('hidden', visibleUsps.length === 0);
+        uspGrid.innerHTML = visibleUsps.map((u, i) => `
+        <div class="usp-card tilt-card reveal reveal-delay-${i % 4}" style="transition-delay:${(i % 4) * 0.08}s;">
           <div class="usp-icon">${ICONS[u.icon] || ICONS.zap}</div>
           <h3 class="usp-title">${escapeHTML(u.title)}</h3>
           <p class="usp-desc">${escapeHTML(u.description)}</p>
@@ -6298,17 +6290,23 @@
       `).join('');
       }
 
-      // Stats
+      // Stats Ribbon
       const statsRibbon = document.getElementById('stats-ribbon');
-      if (statsRibbon && d.statsEnabled && d.stats?.length) {
-        statsRibbon.innerHTML = d.stats.map((s, i) => `
-        <div class="stat-card reveal" style="transition-delay:${i * 0.1}s;">
-          <span class="stat-num" data-count-target="${parseFloat(s.value) || ''}" data-count-suffix="${s.value.replace(/[\d.]/g, '')}">${escapeHTML(s.value)}</span>
-          <span class="stat-label">${escapeHTML(s.label)}</span>
-        </div>
-      `).join('');
-      } else if (statsRibbon) {
-        statsRibbon.style.display = 'none';
+      if (statsRibbon) {
+        statsRibbon.classList.toggle('hidden', !showStats);
+        if (showStats) {
+          statsRibbon.style.display = '';
+          statsRibbon.innerHTML = visibleStats.map((s, i) => {
+            const m = String(s.value || '').trim().match(/^(\d+(?:\.\d+)?)([^\d.].*)?$/);
+            const countAttrs = m ? `data-count-target="${m[1]}" data-count-suffix="${escapeHTML(m[2] || '')}"` : '';
+            return `
+              <div class="stat-card reveal" style="transition-delay:${(i % 4) * 0.08}s;">
+                <span class="stat-num" ${countAttrs}>${escapeHTML(s.value)}</span>
+                <span class="stat-label">${escapeHTML(s.label)}</span>
+              </div>
+            `;
+          }).join('');
+        }
       }
     }
 
@@ -8828,12 +8826,18 @@
       </div>
 
       <div class="admin-card">
-        <div class="admin-card-header"><h3 class="font-display">The Pixel Alchemy Edge (USPs &amp; Stats)</h3></div>
+        <div class="admin-card-header">
+          <h3 class="font-display">The Pixel Alchemy Edge (USPs &amp; Stats)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="t1-add-usp">+ Add USP Card</button>
+        </div>
         <label class="admin-switch"><input type="checkbox" id="t1-edge-on" ${ed.enabled ? 'checked' : ''} /> Enable Edge Section</label>
         <div class="form-field"><label>Section Title</label><input type="text" id="t1-edge-title" value="${escapeHTML(ed.sectionTitle)}" /></div>
         <div class="form-field"><label>Section Subtitle</label><textarea id="t1-edge-sub" rows="2">${escapeHTML(ed.sectionSubtitle)}</textarea></div>
         <div id="t1-usps-list" style="display:flex;flex-direction:column;gap:var(--space-3);"></div>
-        <label class="admin-switch"><input type="checkbox" id="t1-stats-on" ${ed.statsEnabled ? 'checked' : ''} /> Show Stats Ribbon</label>
+        <div class="admin-card-header" style="margin-top:var(--space-3);">
+          <label class="admin-switch" style="margin:0;"><input type="checkbox" id="t1-stats-on" ${ed.statsEnabled ? 'checked' : ''} /> Show Stats Ribbon</label>
+          <button type="button" class="btn btn-secondary btn-sm" id="t1-add-stat">+ Add Stat</button>
+        </div>
         <div id="t1-stats-list" style="display:flex;flex-direction:column;gap:var(--space-3);"></div>
       </div>
     `;
@@ -8916,25 +8920,99 @@
       H.bindInput(document.getElementById('t1-edge-sub'), v => ed.sectionSubtitle = v);
       H.bindInput(document.getElementById('t1-stats-on'), v => ed.statsEnabled = v);
 
-      document.getElementById('t1-usps-list').innerHTML = (ed.usps || []).map((u, idx) => `
-      <div class="admin-item-card">
-        <div class="form-field"><label>USP Title</label><input type="text" data-usp-t="${idx}" value="${escapeHTML(u.title)}" /></div>
-        <div class="form-field"><label>Description</label><textarea data-usp-d="${idx}" rows="2">${escapeHTML(u.description)}</textarea></div>
-      </div>
-    `).join('');
-      document.querySelectorAll('[data-usp-t]').forEach(el => H.bindInput(el, v => ed.usps[el.dataset.uspT].title = v));
-      document.querySelectorAll('[data-usp-d]').forEach(el => H.bindInput(el, v => ed.usps[el.dataset.uspD].description = v));
+      const uspsWrap = document.getElementById('t1-usps-list');
+      const drawUsps = () => {
+        uspsWrap.innerHTML = (ed.usps || []).map((u, idx) => `
+          <div class="admin-item-card">
+            <div class="admin-item-bar">
+              <strong class="font-display text-sm" data-usp-hdr="${idx}">${escapeHTML(u.title || 'USP Card')}</strong>
+              <div class="admin-item-actions">
+                <label class="admin-switch" style="min-height:36px;"><input type="checkbox" data-usp-vis="${idx}" ${u.visible !== false ? 'checked' : ''} /> Visible</label>
+                <button type="button" class="admin-mini-btn" data-usp-up="${idx}">↑</button>
+                <button type="button" class="admin-mini-btn" data-usp-dn="${idx}">↓</button>
+                <button type="button" class="admin-mini-btn danger" data-usp-del="${idx}">Delete</button>
+              </div>
+            </div>
+            <div class="admin-grid-2">
+              <div class="form-field"><label>USP Title</label><input type="text" data-usp-t="${idx}" value="${escapeHTML(u.title)}" /></div>
+              <div class="form-field"><label>Icon</label>
+                <select data-usp-ic="${idx}">
+                  ${['palette', 'cpu', 'globe', 'zap', 'layers', 'trending', 'camera', 'code', 'target', 'users'].map(ic => `<option value="${ic}" ${u.icon === ic ? 'selected' : ''}>${ic}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="form-field"><label>Description</label><textarea data-usp-d="${idx}" rows="2">${escapeHTML(u.description)}</textarea></div>
+          </div>
+        `).join('');
+        uspsWrap.querySelectorAll('[data-usp-vis]').forEach(el => H.bindInput(el, v => ed.usps[el.dataset.uspVis].visible = v));
+        uspsWrap.querySelectorAll('[data-usp-t]').forEach(el => H.bindInput(el, v => {
+          ed.usps[el.dataset.uspT].title = v;
+          const hdr = uspsWrap.querySelector(`[data-usp-hdr="${el.dataset.uspT}"]`);
+          if (hdr) hdr.textContent = v || 'USP Card';
+        }));
+        uspsWrap.querySelectorAll('[data-usp-ic]').forEach(el => H.bindInput(el, v => ed.usps[el.dataset.uspIc].icon = v));
+        uspsWrap.querySelectorAll('[data-usp-d]').forEach(el => H.bindInput(el, v => ed.usps[el.dataset.uspD].description = v));
+        uspsWrap.querySelectorAll('[data-usp-up]').forEach(el => el.addEventListener('click', () => { if (H.moveItem(ed.usps, Number(el.dataset.uspUp), -1)) drawUsps(); }));
+        uspsWrap.querySelectorAll('[data-usp-dn]').forEach(el => el.addEventListener('click', () => { if (H.moveItem(ed.usps, Number(el.dataset.uspDn), 1)) drawUsps(); }));
+        uspsWrap.querySelectorAll('[data-usp-del]').forEach(el => el.addEventListener('click', async () => {
+          if (await showAdminConfirm({ title: 'Delete USP Card?', message: 'Remove this USP card?', confirmText: 'Delete', danger: true })) {
+            ed.usps.splice(Number(el.dataset.uspDel), 1); markAdminDirty(); drawUsps();
+          }
+        }));
+      };
+      drawUsps();
+      document.getElementById('t1-add-usp')?.addEventListener('click', () => {
+        ed.usps = ed.usps || [];
+        ed.usps.push({ id: H.uid('usp'), visible: true, icon: 'zap', title: 'New Brand Advantage', description: 'Describe why clients choose Pixel Alchemy.' });
+        markAdminDirty(); drawUsps();
+      });
 
-      document.getElementById('t1-stats-list').innerHTML = (ed.stats || []).map((s, idx) => `
-      <div class="admin-item-card">
-        <div class="admin-grid-2">
-          <div class="form-field"><label>Value</label><input type="text" data-st-v="${idx}" value="${escapeHTML(s.value)}" /></div>
-          <div class="form-field"><label>Label</label><input type="text" data-st-l="${idx}" value="${escapeHTML(s.label)}" /></div>
-        </div>
-      </div>
-    `).join('');
-      document.querySelectorAll('[data-st-v]').forEach(el => H.bindInput(el, v => ed.stats[el.dataset.stV].value = v));
-      document.querySelectorAll('[data-st-l]').forEach(el => H.bindInput(el, v => ed.stats[el.dataset.stL].label = v));
+      const statsWrap = document.getElementById('t1-stats-list');
+      const drawStats = () => {
+        statsWrap.innerHTML = (ed.stats || []).map((s, idx) => `
+          <div class="admin-item-card">
+            <div class="admin-item-bar">
+              <strong class="font-display text-sm" data-st-hdr="${idx}">${escapeHTML(s.value)} — ${escapeHTML(s.label)}</strong>
+              <div class="admin-item-actions">
+                <label class="admin-switch" style="min-height:36px;"><input type="checkbox" data-st-vis="${idx}" ${s.visible !== false ? 'checked' : ''} /> Visible</label>
+                <button type="button" class="admin-mini-btn" data-st-up="${idx}">↑</button>
+                <button type="button" class="admin-mini-btn" data-st-dn="${idx}">↓</button>
+                <button type="button" class="admin-mini-btn danger" data-st-del="${idx}">Delete</button>
+              </div>
+            </div>
+            <div class="admin-grid-2">
+              <div class="form-field"><label>Value (e.g. 52.5K+, 5 Cities)</label><input type="text" data-st-v="${idx}" value="${escapeHTML(s.value)}" /></div>
+              <div class="form-field"><label>Label</label><input type="text" data-st-l="${idx}" value="${escapeHTML(s.label)}" /></div>
+            </div>
+          </div>
+        `).join('');
+        statsWrap.querySelectorAll('[data-st-vis]').forEach(el => H.bindInput(el, v => ed.stats[el.dataset.stVis].visible = v));
+        statsWrap.querySelectorAll('[data-st-v]').forEach(el => H.bindInput(el, v => {
+          const item = ed.stats[el.dataset.stV];
+          item.value = v;
+          const hdr = statsWrap.querySelector(`[data-st-hdr="${el.dataset.stV}"]`);
+          if (hdr) hdr.textContent = `${item.value} — ${item.label}`;
+        }));
+        statsWrap.querySelectorAll('[data-st-l]').forEach(el => H.bindInput(el, v => {
+          const item = ed.stats[el.dataset.stL];
+          item.label = v;
+          const hdr = statsWrap.querySelector(`[data-st-hdr="${el.dataset.stL}"]`);
+          if (hdr) hdr.textContent = `${item.value} — ${item.label}`;
+        }));
+        statsWrap.querySelectorAll('[data-st-up]').forEach(el => el.addEventListener('click', () => { if (H.moveItem(ed.stats, Number(el.dataset.stUp), -1)) drawStats(); }));
+        statsWrap.querySelectorAll('[data-st-dn]').forEach(el => el.addEventListener('click', () => { if (H.moveItem(ed.stats, Number(el.dataset.stDn), 1)) drawStats(); }));
+        statsWrap.querySelectorAll('[data-st-del]').forEach(el => el.addEventListener('click', async () => {
+          if (await showAdminConfirm({ title: 'Delete Stat?', message: 'Remove this stat card?', confirmText: 'Delete', danger: true })) {
+            ed.stats.splice(Number(el.dataset.stDel), 1); markAdminDirty(); drawStats();
+          }
+        }));
+      };
+      drawStats();
+      document.getElementById('t1-add-stat')?.addEventListener('click', () => {
+        ed.stats = ed.stats || [];
+        ed.stats.push({ id: H.uid('st'), visible: true, value: '100%', label: 'Client Satisfaction' });
+        markAdminDirty(); drawStats();
+      });
     };
 
     /* ─── TAB 2: SERVICES (5 PILLARS) ─── */
@@ -8966,7 +9044,7 @@
         wrap.innerHTML = (srv.pillars || []).map((p, idx) => `
         <div class="admin-card">
           <div class="admin-item-bar">
-            <strong class="font-display">${escapeHTML(p.number)} • ${escapeHTML(p.title)}</strong>
+            <strong class="font-display" data-p-hdr="${idx}">${escapeHTML(p.number)} • ${escapeHTML(p.title)}</strong>
             <div class="admin-item-actions">
               <label class="admin-switch" style="min-height:36px;"><input type="checkbox" data-p-vis="${idx}" ${p.visible ? 'checked' : ''} /> Visible</label>
               <button type="button" class="admin-mini-btn" data-p-up="${idx}">↑</button>
@@ -8994,9 +9072,19 @@
       `).join('');
 
         wrap.querySelectorAll('[data-p-vis]').forEach(el => H.bindInput(el, v => srv.pillars[el.dataset.pVis].visible = v));
-        wrap.querySelectorAll('[data-p-num]').forEach(el => H.bindInput(el, v => srv.pillars[el.dataset.pNum].number = v));
+        wrap.querySelectorAll('[data-p-num]').forEach(el => H.bindInput(el, v => {
+          const item = srv.pillars[el.dataset.pNum];
+          item.number = v;
+          const hdr = wrap.querySelector(`[data-p-hdr="${el.dataset.pNum}"]`);
+          if (hdr) hdr.textContent = `${item.number} • ${item.title}`;
+        }));
         wrap.querySelectorAll('[data-p-icon]').forEach(el => H.bindInput(el, v => srv.pillars[el.dataset.pIcon].icon = v));
-        wrap.querySelectorAll('[data-p-title]').forEach(el => H.bindInput(el, v => srv.pillars[el.dataset.pTitle].title = v));
+        wrap.querySelectorAll('[data-p-title]').forEach(el => H.bindInput(el, v => {
+          const item = srv.pillars[el.dataset.pTitle];
+          item.title = v;
+          const hdr = wrap.querySelector(`[data-p-hdr="${el.dataset.pTitle}"]`);
+          if (hdr) hdr.textContent = `${item.number} • ${item.title}`;
+        }));
         wrap.querySelectorAll('[data-p-badge]').forEach(el => H.bindInput(el, v => srv.pillars[el.dataset.pBadge].highlightBadge = v));
         wrap.querySelectorAll('[data-p-tag]').forEach(el => H.bindInput(el, v => srv.pillars[el.dataset.pTag].tagline = v));
         wrap.querySelectorAll('[data-p-ideal]').forEach(el => H.bindInput(el, v => srv.pillars[el.dataset.pIdeal].idealFor = v));
@@ -9395,7 +9483,7 @@
         wrap.innerHTML = (p.items || []).map((item, idx) => `
         <div class="admin-card">
           <div class="admin-item-bar">
-            <strong class="font-display">${escapeHTML(item.title)}</strong>
+            <strong class="font-display" data-w-hdr="${idx}">${escapeHTML(item.title)}</strong>
             <div class="admin-item-actions">
               <label class="admin-switch" style="min-height:36px;"><input type="checkbox" data-w-vis="${idx}" ${item.visible ? 'checked' : ''} /> Visible</label>
               <button type="button" class="admin-mini-btn" data-w-up="${idx}">↑</button>
@@ -9444,7 +9532,11 @@
           H.renderImageControl(document.getElementById(`t3-cov-${idx}`), 'Cover Image', item.coverImage, v => item.coverImage = v);
         });
         wrap.querySelectorAll('[data-w-vis]').forEach(el => H.bindInput(el, v => p.items[el.dataset.wVis].visible = v));
-        wrap.querySelectorAll('[data-w-t]').forEach(el => H.bindInput(el, v => p.items[el.dataset.wT].title = v));
+        wrap.querySelectorAll('[data-w-t]').forEach(el => H.bindInput(el, v => {
+          p.items[el.dataset.wT].title = v;
+          const hdr = wrap.querySelector(`[data-w-hdr="${el.dataset.wT}"]`);
+          if (hdr) hdr.textContent = v || 'Project';
+        }));
         wrap.querySelectorAll('[data-w-cl]').forEach(el => H.bindInput(el, v => p.items[el.dataset.wCl].client = v));
         wrap.querySelectorAll('[data-w-cat]').forEach(el => H.bindInput(el, v => p.items[el.dataset.wCat].category = v));
         wrap.querySelectorAll('[data-w-ind]').forEach(el => H.bindInput(el, v => p.items[el.dataset.wInd].industry = v));
@@ -9544,7 +9636,7 @@
         wrap.innerHTML = (g.items || []).map((item, idx) => `
         <div class="admin-card">
           <div class="admin-item-bar">
-            <strong class="font-display">${escapeHTML(item.title)}</strong>
+            <strong class="font-display" data-g-hdr="${idx}">${escapeHTML(item.title)}</strong>
             <div class="admin-item-actions">
               <label class="admin-switch" style="min-height:36px;"><input type="checkbox" data-g-vis="${idx}" ${item.visible ? 'checked' : ''} /> Visible</label>
               <button type="button" class="admin-mini-btn" data-g-up="${idx}">↑</button>
@@ -9564,7 +9656,11 @@
       `).join('');
         (g.items || []).forEach((item, idx) => H.renderImageControl(document.getElementById(`t4-img-${idx}`), 'Item Image', item.image, v => item.image = v));
         wrap.querySelectorAll('[data-g-vis]').forEach(el => H.bindInput(el, v => g.items[el.dataset.gVis].visible = v));
-        wrap.querySelectorAll('[data-g-t]').forEach(el => H.bindInput(el, v => g.items[el.dataset.gT].title = v));
+        wrap.querySelectorAll('[data-g-t]').forEach(el => H.bindInput(el, v => {
+          g.items[el.dataset.gT].title = v;
+          const hdr = wrap.querySelector(`[data-g-hdr="${el.dataset.gT}"]`);
+          if (hdr) hdr.textContent = v || 'Gifting Item';
+        }));
         wrap.querySelectorAll('[data-g-c]').forEach(el => H.bindInput(el, v => g.items[el.dataset.gC].category = v));
         wrap.querySelectorAll('[data-g-m]').forEach(el => H.bindInput(el, v => g.items[el.dataset.gM].moq = v));
         wrap.querySelectorAll('[data-g-p]').forEach(el => H.bindInput(el, v => g.items[el.dataset.gP].priceHint = v));
@@ -9617,7 +9713,7 @@
         wrap.innerHTML = (cr.showcases || []).map((s, idx) => `
         <div class="admin-card">
           <div class="admin-item-bar">
-            <strong class="font-display">${escapeHTML(s.title)}</strong>
+            <strong class="font-display" data-sc-hdr="${idx}">${escapeHTML(s.title)}</strong>
             <div class="admin-item-actions">
               <label class="admin-switch" style="min-height:36px;"><input type="checkbox" data-sc-vis="${idx}" ${s.visible ? 'checked' : ''} /> Visible</label>
               <button type="button" class="admin-mini-btn danger" data-sc-del="${idx}">Delete</button>
@@ -9634,7 +9730,11 @@
       `).join('');
         (cr.showcases || []).forEach((s, idx) => H.renderImageControl(document.getElementById(`t5-img-${idx}`), 'Showcase Image', s.image, v => s.image = v));
         wrap.querySelectorAll('[data-sc-vis]').forEach(el => H.bindInput(el, v => cr.showcases[el.dataset.scVis].visible = v));
-        wrap.querySelectorAll('[data-sc-t]').forEach(el => H.bindInput(el, v => cr.showcases[el.dataset.scT].title = v));
+        wrap.querySelectorAll('[data-sc-t]').forEach(el => H.bindInput(el, v => {
+          cr.showcases[el.dataset.scT].title = v;
+          const hdr = wrap.querySelector(`[data-sc-hdr="${el.dataset.scT}"]`);
+          if (hdr) hdr.textContent = v || 'Showcase';
+        }));
         wrap.querySelectorAll('[data-sc-b]').forEach(el => H.bindInput(el, v => cr.showcases[el.dataset.scB].viewsBadge = v));
         wrap.querySelectorAll('[data-sc-c]').forEach(el => H.bindInput(el, v => cr.showcases[el.dataset.scC].collaborators = v));
         wrap.querySelectorAll('[data-sc-r]').forEach(el => H.bindInput(el, v => cr.showcases[el.dataset.scR].reelUrl = v));
@@ -9742,7 +9842,7 @@
         wrap.innerHTML = (b.posts || []).map((post, idx) => `
         <div class="admin-card">
           <div class="admin-item-bar">
-            <strong class="font-display">${escapeHTML(post.title)}</strong>
+            <strong class="font-display" data-b-hdr="${idx}">${escapeHTML(post.title)}</strong>
             <div class="admin-item-actions">
               <label class="admin-switch" style="min-height:36px;"><input type="checkbox" data-b-vis="${idx}" ${post.visible ? 'checked' : ''} /> Visible</label>
               <button type="button" class="admin-mini-btn" data-b-up="${idx}">↑</button>
@@ -9773,7 +9873,11 @@
           });
         });
         wrap.querySelectorAll('[data-b-vis]').forEach(el => H.bindInput(el, v => b.posts[el.dataset.bVis].visible = v));
-        wrap.querySelectorAll('[data-b-t]').forEach(el => H.bindInput(el, v => b.posts[el.dataset.bT].title = v));
+        wrap.querySelectorAll('[data-b-t]').forEach(el => H.bindInput(el, v => {
+          b.posts[el.dataset.bT].title = v;
+          const hdr = wrap.querySelector(`[data-b-hdr="${el.dataset.bT}"]`);
+          if (hdr) hdr.textContent = v || 'Article';
+        }));
         wrap.querySelectorAll('[data-b-c]').forEach(el => H.bindInput(el, v => b.posts[el.dataset.bC].category = v));
         wrap.querySelectorAll('[data-b-d]').forEach(el => H.bindInput(el, v => b.posts[el.dataset.bD].publishedDate = v));
         wrap.querySelectorAll('[data-b-ex]').forEach(el => H.bindInput(el, v => b.posts[el.dataset.bEx].excerpt = v));
