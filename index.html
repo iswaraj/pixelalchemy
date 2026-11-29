@@ -4837,8 +4837,8 @@
             <form id="quote-wizard-form" class="pa-form">
               <!-- Step 1: Select Service Pillars -->
               <div class="wizard-pane" data-wizard-pane="1">
-                <h3 class="wizard-title">What are we building together?</h3>
-                <p class="text-sm text-secondary" style="margin-bottom:var(--space-4);">Select one or more pillars (or
+                <h3 class="wizard-title" id="qf-step1-title">What are we building together?</h3>
+                <p class="text-sm text-secondary" id="qf-step1-sub" style="margin-bottom:var(--space-4);">Select one or more pillars (or
                   skip straight to details).</p>
                 <div class="pillar-chips" id="quote-pillar-chips"></div>
                 <div class="wizard-nav">
@@ -4850,19 +4850,19 @@
 
               <!-- Step 2: Timeline, Budget & Brief -->
               <div class="wizard-pane hidden" data-wizard-pane="2">
-                <h3 class="wizard-title">Timeline, Budget &amp; Vision</h3>
+                <h3 class="wizard-title" id="qf-step2-title">Timeline, Budget &amp; Vision</h3>
                 <div class="form-row-2">
                   <div class="form-field">
-                    <label for="qf-timeline">Preferred Timeline</label>
+                    <label for="qf-timeline" id="qf-timeline-lbl">Preferred Timeline</label>
                     <select id="qf-timeline"></select>
                   </div>
                   <div class="form-field">
-                    <label for="qf-budget">Estimated Budget</label>
+                    <label for="qf-budget" id="qf-budget-lbl">Estimated Budget</label>
                     <select id="qf-budget"></select>
                   </div>
                 </div>
                 <div class="form-field">
-                  <label for="qf-brief">Project Brief / Notes</label>
+                  <label for="qf-brief" id="qf-brief-lbl">Project Brief / Notes</label>
                   <textarea id="qf-brief" rows="3"
                     placeholder="Tell us about your brand, deliverables, or event date..."></textarea>
                 </div>
@@ -4874,7 +4874,7 @@
 
               <!-- Step 3: Contact Info -->
               <div class="wizard-pane hidden" data-wizard-pane="3">
-                <h3 class="wizard-title">Where should we send your quote?</h3>
+                <h3 class="wizard-title" id="qf-step3-title">Where should we send your quote?</h3>
                 <div class="form-row-2">
                   <div class="form-field">
                     <label for="qf-name">Your Name *</label>
@@ -5068,6 +5068,7 @@
         headline: '3-Hour Custom Banner & Standee Design at just ₹199',
         subtext: 'Need an urgent festive poster, clinic standee, or event banner? Delivered print-ready in 3 hours — or upgrade your Resume/CV today.',
         ctaText: 'Order Express @ ₹199',
+        languages: ['English', 'Bengali (বাংলা)', 'Bilingual (English + Bengali)'],
         offers: [
           { id: 'exp-1', title: '3-Hour Banner / Standee Design', price: '₹199', turnaround: '3 Hours', description: 'Print-ready custom flex banner or roll-up standee in English or Bengali.' },
           { id: 'exp-2', title: 'Scroll-Stopping Social Poster', price: '₹249', turnaround: '4 Hours', description: 'High-conversion Instagram/Facebook graphic tailored to your brand.' },
@@ -5514,6 +5515,18 @@
         mapEmbedUrl: 'https://www.google.com/maps?q=Bankura,West+Bengal,India&output=embed',
         budgetOptions: ['Under ₹5,000 (Express / Starter)', '₹5,000 – ₹15,000', '₹15,000 – ₹50,000', '₹50,000+ (Full Brand / Web / Retainer)', 'Not Sure Yet — Let\'s Discuss'],
         timelineOptions: ['Urgent (3–24 Hours)', 'Within 1 Week', '2–4 Weeks', 'Ongoing Monthly Retainer'],
+        quoteForm: {
+          step1Title: 'What are we building together?',
+          step1Subtitle: 'Select one or more pillars (or skip straight to details).',
+          usePillarsAsOptions: true,
+          extraServiceOptions: [],
+          step2Title: 'Timeline, Budget & Vision',
+          timelineLabel: 'Preferred Timeline',
+          budgetLabel: 'Estimated Budget',
+          briefLabel: 'Project Brief / Notes',
+          briefPlaceholder: 'Tell us about your brand, deliverables, or event date...',
+          step3Title: 'Where should we send your quote?'
+        },
         footerQuote: '"Anyone can generate… but only a creator can originate."',
         footerCopyright: '© 2026 Pixel Alchemy (@pixel_alchemy162). Crafted in Bankura, West Bengal.'
       }
@@ -7644,14 +7657,34 @@
       }
 
       // Populate Step 1 Pillar Chips & Selects
+      const qf = d.quoteForm || {};
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+      setTxt('qf-step1-title', qf.step1Title);
+      setTxt('qf-step1-sub', qf.step1Subtitle);
+      setTxt('qf-step2-title', qf.step2Title);
+      setTxt('qf-timeline-lbl', qf.timelineLabel);
+      setTxt('qf-budget-lbl', qf.budgetLabel);
+      setTxt('qf-brief-lbl', qf.briefLabel);
+      setTxt('qf-step3-title', qf.step3Title);
+      const briefInput = document.getElementById('qf-brief');
+      if (briefInput && qf.briefPlaceholder) briefInput.placeholder = qf.briefPlaceholder;
+
       const chipsWrap = document.getElementById('quote-pillar-chips');
       if (chipsWrap) {
-        const pillars = (APP.data.services.pillars || []).filter(p => p.visible);
-        chipsWrap.innerHTML = pillars.map(p => `
+        const usePillars = qf.usePillarsAsOptions !== false;
+        const pillars = usePillars ? (APP.data.services.pillars || []).filter(p => p.visible) : [];
+        const extras = (qf.extraServiceOptions || []).filter(Boolean);
+
+        const pillarBtns = pillars.map(p => `
         <button type="button" class="pillar-chip ${APP._preselectedPillar === p.id ? 'selected' : ''}" data-quote-pillar="${escapeHTML(p.id)}">
           ${escapeHTML(p.number)} • ${escapeHTML(p.title)}
         </button>
       `).join('');
+        const extraBtns = extras.map(label => `
+        <button type="button" class="pillar-chip">${escapeHTML(label)}</button>
+      `).join('');
+
+        chipsWrap.innerHTML = pillarBtns + extraBtns;
         chipsWrap.querySelectorAll('.pillar-chip').forEach(ch => {
           ch.addEventListener('click', () => ch.classList.toggle('selected'));
         });
@@ -7761,9 +7794,7 @@
           <div class="form-field">
             <label for="exp-lang">Design Language *</label>
             <select id="exp-lang" required>
-              <option value="English">English</option>
-              <option value="Bengali (বাংলা)">Bengali (বাংলা)</option>
-              <option value="Bilingual (English + Bengali)">Bilingual (English + Bengali)</option>
+              ${((d.languages && d.languages.length) ? d.languages : ['English', 'Bengali (বাংলা)', 'Bilingual (English + Bengali)']).map(lang => `<option value="${escapeHTML(lang)}">${escapeHTML(lang)}</option>`).join('')}
             </select>
           </div>
           <div class="form-field"><label for="exp-name">Your Name *</label><input type="text" id="exp-name" required placeholder="Full Name" /></div>
@@ -8791,6 +8822,7 @@
         </div>
         <div class="form-field"><label>Headline</label><input type="text" id="t1-exp-head" value="${escapeHTML(ex.headline)}" /></div>
         <div class="form-field"><label>Subtext</label><textarea id="t1-exp-sub" rows="2">${escapeHTML(ex.subtext)}</textarea></div>
+        <div class="form-field"><label>Express Drawer Language Dropdown Options (one per line)</label><textarea id="t1-exp-langs" rows="3">${escapeHTML((ex.languages || ['English', 'Bengali (বাংলা)', 'Bilingual (English + Bengali)']).join('\n'))}</textarea></div>
         <div id="t1-offers-list" style="display:flex;flex-direction:column;gap:var(--space-3);"></div>
       </div>
 
@@ -8854,6 +8886,7 @@
       H.bindInput(document.getElementById('t1-exp-cta'), v => ex.ctaText = v);
       H.bindInput(document.getElementById('t1-exp-head'), v => ex.headline = v);
       H.bindInput(document.getElementById('t1-exp-sub'), v => ex.subtext = v);
+      H.bindInput(document.getElementById('t1-exp-langs'), v => ex.languages = v.split('\n').map(s => s.trim()).filter(Boolean));
 
       const offersList = document.getElementById('t1-offers-list');
       const drawOffers = () => {
@@ -8988,6 +9021,19 @@
     /* ─── TAB 9: CONTACTS, SOCIALS & LIVE LEADS INBOX ─── */
     window.ADMIN_TAB_RENDERERS.contacts = async function renderTabContacts(main, draft) {
       const s = draft.socials, c = draft.contact;
+      c.quoteForm = c.quoteForm || {
+        step1Title: 'What are we building together?',
+        step1Subtitle: 'Select one or more pillars (or skip straight to details).',
+        usePillarsAsOptions: true,
+        extraServiceOptions: [],
+        step2Title: 'Timeline, Budget & Vision',
+        timelineLabel: 'Preferred Timeline',
+        budgetLabel: 'Estimated Budget',
+        briefLabel: 'Project Brief / Notes',
+        briefPlaceholder: 'Tell us about your brand, deliverables, or event date...',
+        step3Title: 'Where should we send your quote?'
+      };
+      const qf = c.quoteForm;
       const H = AdminHelpers;
       main.innerHTML = `
       <div class="admin-card">
@@ -9002,6 +9048,37 @@
         </div>
         <div id="t9-leads-list" style="display:flex;flex-direction:column;gap:var(--space-3);">
           <p class="text-sm text-muted">Loading inquiries…</p>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-header"><h3 class="font-display">Service Request / Quote Form &amp; Dropdowns</h3></div>
+        <label class="admin-switch"><input type="checkbox" id="t9-c-on" ${c.enabled ? 'checked' : ''} /> Enable Contact &amp; Quote Section</label>
+        <div class="admin-grid-2">
+          <div class="form-field"><label>Nav Label</label><input type="text" id="t9-c-nav" value="${escapeHTML(c.navLabel)}" /></div>
+          <div class="form-field"><label>Section Title</label><input type="text" id="t9-c-title" value="${escapeHTML(c.sectionTitle)}" /></div>
+        </div>
+        <div class="form-field"><label>Section Subtitle</label><textarea id="t9-c-sub" rows="2">${escapeHTML(c.sectionSubtitle)}</textarea></div>
+
+        <div class="admin-grid-2">
+          <div class="form-field"><label>Step 1 Heading</label><input type="text" id="t9-qf-s1t" value="${escapeHTML(qf.step1Title)}" /></div>
+          <div class="form-field"><label>Step 1 Subtitle</label><input type="text" id="t9-qf-s1s" value="${escapeHTML(qf.step1Subtitle)}" /></div>
+        </div>
+        <label class="admin-switch"><input type="checkbox" id="t9-qf-pil" ${qf.usePillarsAsOptions !== false ? 'checked' : ''} /> Include 5 Service Pillars as selectable options in Step 1</label>
+        <div class="form-field"><label>Custom / Extra Service Chips (one per line)</label><textarea id="t9-qf-ext" rows="3" placeholder="e.g. Durga Puja Campaign&#10;Wedding Shoot">${escapeHTML((qf.extraServiceOptions || []).join('\n'))}</textarea></div>
+
+        <div class="admin-grid-2">
+          <div class="form-field"><label>Step 2 Heading</label><input type="text" id="t9-qf-s2t" value="${escapeHTML(qf.step2Title)}" /></div>
+          <div class="form-field"><label>Step 3 Heading</label><input type="text" id="t9-qf-s3t" value="${escapeHTML(qf.step3Title)}" /></div>
+          <div class="form-field"><label>Timeline Field Label</label><input type="text" id="t9-qf-tll" value="${escapeHTML(qf.timelineLabel)}" /></div>
+          <div class="form-field"><label>Budget Field Label</label><input type="text" id="t9-qf-bgl" value="${escapeHTML(qf.budgetLabel)}" /></div>
+          <div class="form-field"><label>Brief Field Label</label><input type="text" id="t9-qf-brl" value="${escapeHTML(qf.briefLabel)}" /></div>
+          <div class="form-field"><label>Brief Placeholder</label><input type="text" id="t9-qf-brp" value="${escapeHTML(qf.briefPlaceholder)}" /></div>
+        </div>
+
+        <div class="admin-grid-2">
+          <div class="form-field"><label>Preferred Timeline Dropdown Options (one per line)</label><textarea id="t9-qf-tl" rows="4">${escapeHTML((c.timelineOptions || []).join('\n'))}</textarea></div>
+          <div class="form-field"><label>Estimated Budget Dropdown Options (one per line)</label><textarea id="t9-qf-bg" rows="4">${escapeHTML((c.budgetOptions || []).join('\n'))}</textarea></div>
         </div>
       </div>
 
@@ -9025,6 +9102,23 @@
         </div>
       </div>
     `;
+
+      H.bindInput(document.getElementById('t9-c-on'), v => c.enabled = v);
+      H.bindInput(document.getElementById('t9-c-nav'), v => c.navLabel = v);
+      H.bindInput(document.getElementById('t9-c-title'), v => c.sectionTitle = v);
+      H.bindInput(document.getElementById('t9-c-sub'), v => c.sectionSubtitle = v);
+      H.bindInput(document.getElementById('t9-qf-s1t'), v => qf.step1Title = v);
+      H.bindInput(document.getElementById('t9-qf-s1s'), v => qf.step1Subtitle = v);
+      H.bindInput(document.getElementById('t9-qf-pil'), v => qf.usePillarsAsOptions = v);
+      H.bindInput(document.getElementById('t9-qf-ext'), v => qf.extraServiceOptions = v.split('\n').map(x => x.trim()).filter(Boolean));
+      H.bindInput(document.getElementById('t9-qf-s2t'), v => qf.step2Title = v);
+      H.bindInput(document.getElementById('t9-qf-s3t'), v => qf.step3Title = v);
+      H.bindInput(document.getElementById('t9-qf-tll'), v => qf.timelineLabel = v);
+      H.bindInput(document.getElementById('t9-qf-bgl'), v => qf.budgetLabel = v);
+      H.bindInput(document.getElementById('t9-qf-brl'), v => qf.briefLabel = v);
+      H.bindInput(document.getElementById('t9-qf-brp'), v => qf.briefPlaceholder = v);
+      H.bindInput(document.getElementById('t9-qf-tl'), v => c.timelineOptions = v.split('\n').map(x => x.trim()).filter(Boolean));
+      H.bindInput(document.getElementById('t9-qf-bg'), v => c.budgetOptions = v.split('\n').map(x => x.trim()).filter(Boolean));
 
       H.bindInput(document.getElementById('t9-igh'), v => s.instagramHandle = v);
       H.bindInput(document.getElementById('t9-igu'), v => s.instagramUrl = v);
