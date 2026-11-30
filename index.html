@@ -4448,12 +4448,12 @@
         <div class="before-after-container" id="before-after-container">
           <div class="ba-side ba-before" id="ba-before">
             <img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=900&q=80"
-              alt="Generic template design — before Pixel Alchemy" loading="lazy" decoding="async" />
+              alt="Generic template design — before Pixel Alchemy" loading="eager" decoding="async" />
             <span class="ba-label ba-label-before" id="ba-before-label">Generic Template</span>
           </div>
           <div class="ba-side ba-after" id="ba-after">
             <img src="https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=900&q=80"
-              alt="Pixel Alchemy crafted brand visual — after" loading="lazy" decoding="async" />
+              alt="Pixel Alchemy crafted brand visual — after" loading="eager" decoding="async" />
             <span class="ba-label ba-label-after" id="ba-after-label">Pixel Alchemy Craft</span>
           </div>
           <div class="ba-divider" id="ba-divider">
@@ -7939,7 +7939,8 @@
       const dock = document.getElementById('floating-dock');
       if (!dock) return;
       const s = APP.data.socials;
-      const isCollapsed = localStorage.getItem('pa_dock_collapsed') === '1';
+      let isCollapsed = false;
+      try { isCollapsed = localStorage.getItem('pa_dock_collapsed') === '1'; } catch { /* ignore */ }
 
       dock.innerHTML = `
       <div class="dock-pill glass ${isCollapsed ? 'collapsed' : ''}" id="dock-pill">
@@ -8215,11 +8216,30 @@
         return this.initSupabase();
       },
 
+      createSafeAuthStorage() {
+        const mem = new Map();
+        return {
+          getItem(key) {
+            try { return window.localStorage.getItem(key); } catch { return mem.has(key) ? mem.get(key) : null; }
+          },
+          setItem(key, value) {
+            mem.set(key, String(value));
+            try { window.localStorage.setItem(key, value); } catch { /* Tracking Prevention / strict storage fallback */ }
+          },
+          removeItem(key) {
+            mem.delete(key);
+            try { window.localStorage.removeItem(key); } catch { /* ignore */ }
+          }
+        };
+      },
+
       initSupabase() {
         const { url, anonKey } = this.getCredentials();
         if (url && anonKey && window.supabase?.createClient) {
           try {
-            APP.supabase = window.supabase.createClient(url, anonKey);
+            APP.supabase = window.supabase.createClient(url, anonKey, {
+              auth: { storage: this.createSafeAuthStorage() }
+            });
             APP.demoMode = false;
             return true;
           } catch {
@@ -8400,12 +8420,14 @@
           if (error) throw error;
           return true;
         }
-        const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.INQUIRIES) || '[]');
-        const idx = list.findIndex(i => i.id === id);
-        if (idx !== -1) {
-          list[idx].status = status;
-          localStorage.setItem(STORAGE_KEYS.INQUIRIES, JSON.stringify(list));
-        }
+        try {
+          const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.INQUIRIES) || '[]');
+          const idx = list.findIndex(i => i.id === id);
+          if (idx !== -1) {
+            list[idx].status = status;
+            localStorage.setItem(STORAGE_KEYS.INQUIRIES, JSON.stringify(list));
+          }
+        } catch { /* ignore */ }
         return true;
       },
 
@@ -8415,8 +8437,10 @@
           if (error) throw error;
           return true;
         }
-        const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.INQUIRIES) || '[]').filter(i => i.id !== id);
-        localStorage.setItem(STORAGE_KEYS.INQUIRIES, JSON.stringify(list));
+        try {
+          const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.INQUIRIES) || '[]').filter(i => i.id !== id);
+          localStorage.setItem(STORAGE_KEYS.INQUIRIES, JSON.stringify(list));
+        } catch { /* ignore */ }
         return true;
       },
 
