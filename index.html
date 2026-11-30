@@ -1262,9 +1262,12 @@
       display: none;
       position: fixed;
       inset: 0;
+      width: 100%;
+      max-width: 100vw;
       z-index: 350;
       background: var(--bg-page);
       color: var(--text-primary);
+      overflow-x: hidden;
       overflow-y: auto;
       overscroll-behavior: contain;
     }
@@ -1310,6 +1313,8 @@
       position: sticky;
       top: 0;
       z-index: 20;
+      width: 100%;
+      max-width: 100%;
       background: var(--bg-glass);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -1328,6 +1333,8 @@
       align-items: center;
       gap: var(--space-2);
       flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .admin-pill {
@@ -1363,7 +1370,8 @@
     /* Workspace Layout */
     .admin-workspace {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      width: 100%;
       max-width: 1400px;
       margin-inline: auto;
       min-height: calc(100vh - 72px);
@@ -1371,13 +1379,15 @@
 
     @media (min-width: 1024px) {
       .admin-workspace {
-        grid-template-columns: 260px 1fr;
+        grid-template-columns: 260px minmax(0, 1fr);
       }
     }
 
     .admin-sidebar {
       display: flex;
       overflow-x: auto;
+      min-width: 0;
+      max-width: 100%;
       gap: var(--space-2);
       padding: var(--space-3) var(--space-4);
       border-bottom: 1px solid var(--border-subtle);
@@ -1431,6 +1441,7 @@
       flex-direction: column;
       gap: var(--space-6);
       min-width: 0;
+      max-width: 100%;
     }
 
     @media (min-width: 768px) {
@@ -1447,6 +1458,8 @@
       display: flex;
       flex-direction: column;
       gap: var(--space-4);
+      min-width: 0;
+      max-width: 100%;
     }
 
     .admin-card-header {
@@ -1457,17 +1470,24 @@
       gap: var(--space-3);
       padding-bottom: var(--space-3);
       border-bottom: 1px solid var(--border-subtle);
+      min-width: 0;
     }
 
-    .admin-grid-2 {
+    .admin-grid-2,
+    .admin-grid-3 {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-4);
+      min-width: 0;
     }
 
     @media (min-width: 768px) {
       .admin-grid-2 {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .admin-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
@@ -1479,14 +1499,24 @@
       display: flex;
       flex-direction: column;
       gap: var(--space-3);
+      min-width: 0;
+      max-width: 100%;
     }
 
-    .admin-item-bar {
+    .admin-item-bar,
+    .admin-item-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-2);
+      min-width: 0;
+    }
+
+    .admin-item-bar > strong,
+    .admin-item-top > strong {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .admin-item-actions {
@@ -1578,6 +1608,8 @@
       border-radius: var(--radius-md);
       overflow: hidden;
       background: var(--bg-elevated);
+      min-width: 0;
+      max-width: 100%;
     }
 
     .rte-toolbar {
@@ -1611,6 +1643,8 @@
       outline: none;
       line-height: 1.65;
       font-size: 0.95rem;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
     /* Custom Confirm Modal */
@@ -3404,6 +3438,8 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .form-field label {
@@ -3416,6 +3452,9 @@
     .form-field select,
     .form-field textarea {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
       min-height: 44px;
       padding: 0.65rem 0.9rem;
       border-radius: var(--radius-md);
@@ -8563,7 +8602,7 @@
           <label for="${id}-url">${escapeHTML(label)}</label>
           <div class="admin-img-row">
             ${clean ? `<img src="${clean}" class="admin-img-thumb" alt="Preview" id="${id}-thumb" />` : `<div class="admin-img-thumb" id="${id}-thumb" style="display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:var(--text-muted);">No Img</div>`}
-            <input type="text" id="${id}-url" value="${escapeHTML(currentUrl || '')}" placeholder="https://... or upload image" style="flex:1;min-width:180px;" />
+            <input type="text" id="${id}-url" value="${escapeHTML(currentUrl || '')}" placeholder="https://... or upload image" style="flex:1 1 160px;min-width:0;" />
             <label class="admin-upload-lbl">
               <span>Upload</span>
               <input type="file" accept="image/*" id="${id}-file" class="sr-only" />
@@ -9010,7 +9049,7 @@
           <div class="admin-grid-2">
             <div class="form-field"><label>Offer Title</label><input type="text" data-of-t="${idx}" value="${escapeHTML(o.title)}" /></div>
             <div class="form-field"><label>Price &amp; Turnaround</label>
-              <div style="display:flex;gap:8px;"><input type="text" data-of-p="${idx}" value="${escapeHTML(o.price)}" style="width:90px;" /><input type="text" data-of-turn="${idx}" value="${escapeHTML(o.turnaround)}" /></div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;min-width:0;"><input type="text" data-of-p="${idx}" value="${escapeHTML(o.price)}" style="flex:0 0 90px;max-width:100%;" /><input type="text" data-of-turn="${idx}" value="${escapeHTML(o.turnaround)}" style="flex:1 1 140px;min-width:0;" /></div>
             </div>
           </div>
           <div class="admin-item-actions"><button type="button" class="admin-mini-btn danger" data-of-del="${idx}">Delete Offer</button></div>
