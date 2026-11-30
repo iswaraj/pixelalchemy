@@ -3842,17 +3842,12 @@
 
     .heads-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
       gap: var(--space-5);
     }
 
-    @media (min-width: 640px) {
-      .heads-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
     .head-card {
+      min-width: 0;
       display: flex;
       align-items: center;
       gap: var(--space-4);
@@ -3865,23 +3860,12 @@
 
     .crew-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
       gap: var(--space-4);
     }
 
-    @media (min-width: 640px) {
-      .crew-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .crew-grid {
-        grid-template-columns: repeat(6, 1fr);
-      }
-    }
-
     .crew-card {
+      min-width: 0;
       padding: var(--space-4);
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -4242,7 +4226,7 @@
         <div class="brand-monogram" id="brand-monogram-el">PA</div>
         <div class="brand-name-wrap">
           <span class="brand-name" id="brand-name-el">Pixel Alchemy</span>
-          <span class="brand-tagline-mini">Creative Studio</span>
+          <span class="brand-tagline-mini" id="brand-tagline-mini-el">Creative Studio</span>
         </div>
       </a>
 
@@ -4296,8 +4280,8 @@
     <div class="mobile-drawer-backdrop" id="drawer-backdrop"></div>
     <nav class="mobile-drawer-panel glass" aria-label="Mobile navigation">
       <div class="mobile-drawer-header">
-        <div class="brand-monogram" style="width:36px;height:36px;font-size:0.95rem;">PA</div>
-        <span style="font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--text-primary);">Pixel
+        <div class="brand-monogram" id="drawer-monogram-el" style="width:36px;height:36px;font-size:0.95rem;">PA</div>
+        <span id="drawer-brand-name-el" style="font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--text-primary);">Pixel
           Alchemy</span>
         <button class="mobile-drawer-close" id="drawer-close-btn" aria-label="Close navigation menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -4446,7 +4430,7 @@
             </div>
           </div>
         </div>
-        <p class="ba-hint text-muted text-sm text-center">← Drag to compare →</p>
+        <p class="ba-hint text-muted text-sm text-center" id="ba-hint-el">← Drag to compare →</p>
       </div>
 
       <!-- Trust Marquee Strip (inside hero bottom) -->
@@ -4478,9 +4462,9 @@
           </div>
           <div class="express-right">
             <div class="express-price-badge">
-              <span class="express-price-sup">Starting at</span>
-              <span class="express-price-main">₹199</span>
-              <span class="express-price-sub">Print-Ready • 3 Hours</span>
+              <span class="express-price-sup" id="express-price-sup-el">Starting at</span>
+              <span class="express-price-main" id="express-price-main-el">₹199</span>
+              <span class="express-price-sub" id="express-price-sub-el">Print-Ready • 3 Hours</span>
             </div>
             <button class="btn btn-primary btn-lg w-full" id="express-cta-btn" style="margin-top:var(--space-4);">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -4636,7 +4620,7 @@
 
           <!-- Collaborate With Us Intake Form -->
           <div class="creators-form-card glass reveal reveal-delay-1">
-            <span class="badge badge-violet" style="margin-bottom:var(--space-3);">JOIN COLLAB ROSTER</span>
+            <span class="badge badge-violet" style="margin-bottom:var(--space-3);" id="creators-form-badge">JOIN COLLAB ROSTER</span>
             <h3 class="font-display" style="font-size:1.35rem;margin-bottom:var(--space-2);" id="creators-cta-heading">
               Are You a Model, MUA, Photographer or Creator?</h3>
             <p class="text-sm text-secondary" style="margin-bottom:var(--space-5);" id="creators-cta-subtext">Apply to
@@ -4644,7 +4628,7 @@
             <form id="creators-collab-form" class="pa-form">
               <div class="form-field">
                 <label for="cr-name">Your Name *</label>
-                <input type="text" id="cr-name" required placeholder="e.g. Rabindranath Tagore" />
+                <input type="text" id="cr-name" required placeholder="e.g. Ananya Sen" />
               </div>
               <div class="form-row-2">
                 <div class="form-field">
@@ -4666,7 +4650,7 @@
                   <input type="text" id="cr-ig" required placeholder="instagram.com/..." />
                 </div>
               </div>
-              <button type="submit" class="btn btn-primary w-full">Apply for Creators Hub</button>
+              <button type="submit" class="btn btn-primary w-full" id="creators-submit-btn">Apply for Creators Hub</button>
             </form>
             <div id="creators-form-success" class="form-success-box hidden"></div>
           </div>
@@ -4750,9 +4734,9 @@
           <!-- Interactive SVG Multi-City Footprint Map -->
           <div class="city-map-card glass reveal reveal-delay-1" id="city-map-card">
             <div class="flex-between" style="margin-bottom:var(--space-3);">
-              <span class="font-mono text-xs text-gold"
+              <span class="font-mono text-xs text-gold" id="city-map-label-el"
                 style="letter-spacing:0.12em;text-transform:uppercase;">MULTI-CITY CREATIVE FOOTPRINT</span>
-              <span class="badge">5 Active Hubs</span>
+              <span class="badge" id="city-map-badge-el">5 Active Hubs</span>
             </div>
             <div class="city-map-svg-wrap" id="city-map-svg-wrap"></div>
             <div class="city-node-info" id="city-node-info">
@@ -4930,7 +4914,7 @@
             originate."</p>
         </div>
         <div class="footer-links-col">
-          <span class="font-mono text-xs text-muted"
+          <span class="font-mono text-xs text-muted" id="footer-connect-lbl"
             style="text-transform:uppercase;letter-spacing:0.1em;">Connect</span>
           <div class="footer-socials" id="footer-socials"></div>
         </div>
@@ -5004,6 +4988,7 @@
         siteDescription: 'Elevate your business into a brand. Pixel Alchemy blends human-first graphic design, commercial shoots, authentic Bengali & English copywriting, and AI-powered marketing across Bankura, Kolkata, Siliguri, Darjeeling & Gurugram.',
         ogImage: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
         brandName: 'Pixel Alchemy',
+        brandTaglineMini: 'Creative Studio',
         brandMonogram: 'PA',
         brandLogoUrl: '',
         defaultTheme: 'dark',
@@ -5037,6 +5022,12 @@
         afterLabel: 'Pixel Alchemy Craft',
         beforeImage: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=900&q=80',
         afterImage: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=900&q=80',
+        beforeAfterHint: '← Drag to compare →',
+        heroStats: [
+          { id: 'hs-1', value: '52.5K+', label: 'Reel Views' },
+          { id: 'hs-2', value: '5', label: 'Cities' },
+          { id: 'hs-3', value: '3 Hrs', label: 'Express Delivery' }
+        ],
         showreelVideoUrl: '',
         trustStripEnabled: true,
         trustLabel: 'TRUSTED BY REGIONAL LEADERS & AMBITIOUS BRANDS',
@@ -5053,6 +5044,9 @@
         headline: '3-Hour Custom Banner & Standee Design at just ₹199',
         subtext: 'Need an urgent festive poster, clinic standee, or event banner? Delivered print-ready in 3 hours — or upgrade your Resume/CV today.',
         ctaText: 'Order Express @ ₹199',
+        priceSup: 'Starting at',
+        priceMain: '₹199',
+        priceSub: 'Print-Ready • 3 Hours',
         languages: ['English', 'Bengali (বাংলা)', 'Bilingual (English + Bengali)'],
         offers: [
           { id: 'exp-1', title: '3-Hour Banner / Standee Design', price: '₹199', turnaround: '3 Hours', description: 'Print-ready custom flex banner or roll-up standee in English or Bengali.' },
@@ -5315,6 +5309,8 @@
         highlightCaption: 'Organic viral reach achieved through our signature Bankura Creators collaborative production reel.',
         ctaHeading: 'Are You a Model, MUA, Photographer or Creator?',
         ctaSubtext: 'Apply to join upcoming commercial brand shoots, editorial concepts, and viral collaborative reels.',
+        formBadge: 'JOIN COLLAB ROSTER',
+        formSubmitText: 'Apply for Creators Hub',
         roles: ['Model / Talent', 'Makeup Artist (MUA)', 'Photographer / Videographer', 'Video Editor / Motion', 'Content Creator / Influencer', 'Stylist / Art Director'],
         showcases: [
           {
@@ -5436,6 +5432,8 @@
         sectionLabel: 'ABOUT PIXEL ALCHEMY',
         sectionTitle: 'Art From the Soul, Not Just the System.',
         manifesto: '<p>Born in <strong>Bankura, West Bengal</strong> and serving visionary brands across <strong>Kolkata, Siliguri, Darjeeling, and Gurugram</strong>, Pixel Alchemy exists to bridge raw human creativity with modern digital growth.</p><p>In an era flooded with generic templates, we believe <em>anyone can generate—but only a creator can originate</em>. From a 3-hour ₹199 print standee to multi-city commercial shoots and full digital transformation, every pixel carries intent.</p>',
+        mapLabel: 'MULTI-CITY CREATIVE FOOTPRINT',
+        mapBadge: '',
         cities: [
           { id: 'city-1', name: 'Bankura', tag: 'Creative HQ', x: 46, y: 62, note: 'Studio Headquarters, Production Hub & Bankura Creators Base' },
           { id: 'city-2', name: 'Kolkata', tag: 'Active Hub', x: 62, y: 72, note: 'Commercial Brand Shoots, Web/App & Digital Marketing' },
@@ -5450,12 +5448,12 @@
         ],
         crewHeading: 'The Creative & Production Crew',
         crew: [
-          { id: 'cw-1', visible: true, name: 'Shubham', role: 'Creative & Production' },
-          { id: 'cw-2', visible: true, name: 'Aniket Chowdhury', role: 'Creative & Production' },
-          { id: 'cw-3', visible: true, name: 'Ishan', role: 'Creative & Production' },
-          { id: 'cw-4', visible: true, name: 'Saj Basu', role: 'Creative & Production' },
-          { id: 'cw-5', visible: true, name: 'Ayushman', role: 'Creative & Production' },
-          { id: 'cw-6', visible: true, name: 'Paramita', role: 'Creative & Production' }
+          { id: 'cw-1', visible: true, name: 'Shubham', role: 'Creative & Production', avatar: '' },
+          { id: 'cw-2', visible: true, name: 'Aniket Chowdhury', role: 'Creative & Production', avatar: '' },
+          { id: 'cw-3', visible: true, name: 'Ishan', role: 'Creative & Production', avatar: '' },
+          { id: 'cw-4', visible: true, name: 'Saj Basu', role: 'Creative & Production', avatar: '' },
+          { id: 'cw-5', visible: true, name: 'Ayushman', role: 'Creative & Production', avatar: '' },
+          { id: 'cw-6', visible: true, name: 'Paramita', role: 'Creative & Production', avatar: '' }
         ]
       },
       careers: {
@@ -5513,6 +5511,7 @@
           step3Title: 'Where should we send your quote?'
         },
         footerQuote: '"Anyone can generate… but only a creator can originate."',
+        footerConnectLabel: 'Connect',
         footerCopyright: '© 2026 Pixel Alchemy (@pixel_alchemy162). Crafted in Bankura, West Bengal.'
       }
     };
@@ -6178,6 +6177,26 @@
       if (baAfterImg && d.afterImage) { baAfterImg.src = normalizeUrl(d.afterImage); baAfterImg.alt = `${escapeHTML(d.afterLabel)} — Pixel Alchemy craft`; }
       if (baBeforeLbl) baBeforeLbl.textContent = d.beforeLabel;
       if (baAfterLbl) baAfterLbl.textContent = d.afterLabel;
+      const baHint = document.getElementById('ba-hint-el');
+      if (baHint && d.beforeAfterHint) baHint.textContent = d.beforeAfterHint;
+
+      // Hero Stats Pill
+      const heroStatsEl = document.getElementById('hero-stats-row');
+      if (heroStatsEl) {
+        const hStats = (d.heroStats || []).filter(s => s.visible !== false);
+        heroStatsEl.classList.toggle('hidden', hStats.length === 0);
+        heroStatsEl.innerHTML = hStats.map((s, idx) => {
+          const m = String(s.value || '').trim().match(/^(\d+(?:\.\d+)?)([^\d.].*)?$/);
+          const countAttrs = m ? `data-count-target="${m[1]}" data-count-suffix="${escapeHTML(m[2] || '')}"` : '';
+          return `
+            ${idx > 0 ? '<div class="hero-stat-sep"></div>' : ''}
+            <div class="hero-stat-chip">
+              <span class="hero-stat-num" ${countAttrs}>${escapeHTML(s.value)}</span>
+              <span class="hero-stat-lbl">${escapeHTML(s.label)}</span>
+            </div>
+          `;
+        }).join('');
+      }
     }
 
     /* ─── 9. EXPRESS BANNER RENDERER ─── */
@@ -6198,6 +6217,13 @@
       if (headlineEl) headlineEl.textContent = d.headline;
       if (subtextEl) subtextEl.textContent = d.subtext;
       if (ctaBtn) ctaBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>${escapeHTML(d.ctaText)}`;
+
+      const pSup = document.getElementById('express-price-sup-el');
+      const pMain = document.getElementById('express-price-main-el');
+      const pSub = document.getElementById('express-price-sub-el');
+      if (pSup && d.priceSup !== undefined) pSup.textContent = d.priceSup;
+      if (pMain && d.priceMain !== undefined) pMain.textContent = d.priceMain;
+      if (pSub && d.priceSub !== undefined) pSub.textContent = d.priceSub;
 
       if (listEl && d.offers?.length) {
         listEl.innerHTML = d.offers.map(o => `
@@ -6398,14 +6424,23 @@
       const d = APP.data.meta;
       const monogram = document.getElementById('brand-monogram-el');
       const name = document.getElementById('brand-name-el');
+      const taglineMini = document.getElementById('brand-tagline-mini-el');
+      const drawerMono = document.getElementById('drawer-monogram-el');
+      const drawerName = document.getElementById('drawer-brand-name-el');
+
       if (monogram) monogram.textContent = d.brandMonogram || 'PA';
       if (name) name.textContent = d.brandName || 'Pixel Alchemy';
+      if (taglineMini) taglineMini.textContent = d.brandTaglineMini ?? 'Creative Studio';
+      if (drawerMono) drawerMono.textContent = d.brandMonogram || 'PA';
+      if (drawerName) drawerName.textContent = d.brandName || 'Pixel Alchemy';
 
       // If logo URL exists, replace monogram with img
       if (d.brandLogoUrl) {
         const logoUrl = normalizeUrl(d.brandLogoUrl);
-        if (logoUrl && monogram) {
-          monogram.innerHTML = `<img src="${logoUrl}" alt="${escapeHTML(d.brandName)} logo" style="width:100%;height:100%;object-fit:contain;" onerror="this.style.display='none';this.parentElement.textContent='${escapeHTML(d.brandMonogram || 'PA')}'" />`;
+        if (logoUrl) {
+          const imgHtml = `<img src="${logoUrl}" alt="${escapeHTML(d.brandName)} logo" style="width:100%;height:100%;object-fit:contain;" onerror="this.style.display='none';this.parentElement.textContent='${escapeHTML(d.brandMonogram || 'PA')}'" />`;
+          if (monogram) monogram.innerHTML = imgHtml;
+          if (drawerMono) drawerMono.innerHTML = imgHtml;
         }
       }
     }
@@ -7058,6 +7093,10 @@
       document.getElementById('creators-metric-cap').textContent = d.highlightCaption;
       document.getElementById('creators-cta-heading').textContent = d.ctaHeading;
       document.getElementById('creators-cta-subtext').textContent = d.ctaSubtext;
+      const crBadge = document.getElementById('creators-form-badge');
+      if (crBadge && d.formBadge) crBadge.textContent = d.formBadge;
+      const crSubBtn = document.getElementById('creators-submit-btn');
+      if (crSubBtn && d.formSubmitText) crSubBtn.textContent = d.formSubmitText;
 
       const scWrap = document.getElementById('creators-showcases');
       if (scWrap) {
@@ -7403,20 +7442,29 @@
       document.getElementById('about-manifesto').innerHTML = sanitizeRichHTML(d.manifesto);
 
       // SVG Multi-City Footprint Map
-      const svgWrap = document.getElementById('city-map-svg-wrap');
+      const mapLblEl = document.getElementById('city-map-label-el');
+      const mapBdgEl = document.getElementById('city-map-badge-el');
       const cities = d.cities || [];
+      if (mapLblEl) mapLblEl.textContent = d.mapLabel || 'MULTI-CITY CREATIVE FOOTPRINT';
+      if (mapBdgEl) mapBdgEl.textContent = d.mapBadge || `${cities.length} Active Hub${cities.length === 1 ? '' : 's'}`;
+
+      const svgWrap = document.getElementById('city-map-svg-wrap');
       if (svgWrap && cities.length) {
         const hq = cities[0];
         const lines = cities.slice(1).map(c =>
-          `<line class="city-route-line" x1="${hq.x}%" y1="${hq.y}%" x2="${c.x}%" y2="${c.y}%" />`
+          `<line class="city-route-line" x1="${Number(hq.x) || 50}%" y1="${Number(hq.y) || 50}%" x2="${Number(c.x) || 50}%" y2="${Number(c.y) || 50}%" />`
         ).join('');
-        const nodes = cities.map((c, idx) => `
+        const nodes = cities.map((c, idx) => {
+          const cx = Math.max(6, Math.min(94, Number(c.x) || 50));
+          const cy = Math.max(12, Math.min(92, Number(c.y) || 50));
+          return `
         <g class="city-node-btn" data-city-idx="${idx}" tabindex="0" role="button" aria-label="${escapeHTML(c.name)} — ${escapeHTML(c.tag)}">
-          <circle cx="${c.x}%" cy="${c.y}%" r="${idx === 0 ? 12 : 8}" fill="var(--accent-primary)" opacity="0.22"></circle>
-          <circle cx="${c.x}%" cy="${c.y}%" r="${idx === 0 ? 5.5 : 4}" fill="var(--accent-primary)"></circle>
-          <text x="${c.x}%" y="${Math.max(8, c.y - 6)}%" text-anchor="middle" fill="var(--text-primary)" font-size="10" font-family="var(--font-mono)" font-weight="600">${escapeHTML(c.name)}</text>
+          <circle cx="${cx}%" cy="${cy}%" r="${idx === 0 ? 12 : 8}" fill="var(--accent-primary)" opacity="0.22"></circle>
+          <circle cx="${cx}%" cy="${cy}%" r="${idx === 0 ? 5.5 : 4}" fill="var(--accent-primary)"></circle>
+          <text x="${cx}%" y="${Math.max(8, cy - 6)}%" text-anchor="middle" fill="var(--text-primary)" font-size="10" font-family="var(--font-mono)" font-weight="600">${escapeHTML(c.name)}</text>
         </g>
-      `).join('');
+      `;
+        }).join('');
 
         svgWrap.innerHTML = `
         <svg viewBox="0 0 400 300" width="100%" height="100%" aria-label="Pixel Alchemy Multi-City Footprint Map">
@@ -7434,8 +7482,8 @@
         const selectCity = (idx) => {
           const city = cities[idx];
           if (!city) return;
-          document.getElementById('city-info-name').textContent = `${city.name} — ${city.tag}`;
-          document.getElementById('city-info-note').textContent = city.note;
+          document.getElementById('city-info-name').textContent = city.tag ? `${city.name} — ${city.tag}` : city.name;
+          document.getElementById('city-info-note').textContent = city.note || '';
         };
         selectCity(0);
         svgWrap.querySelectorAll('.city-node-btn').forEach(node => {
@@ -7445,6 +7493,10 @@
             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectCity(idx); }
           });
         });
+      } else if (svgWrap) {
+        svgWrap.innerHTML = '';
+        document.getElementById('city-info-name').textContent = 'Regional Studio Network';
+        document.getElementById('city-info-note').textContent = 'Add cities in Studio Admin → Tab 8 to display hub nodes.';
       }
 
       // Heads & Crew
@@ -7453,7 +7505,7 @@
 
       const headsGrid = document.getElementById('about-heads-grid');
       if (headsGrid) {
-        headsGrid.innerHTML = (d.heads || []).filter(h => h.visible).map(h => {
+        headsGrid.innerHTML = (d.heads || []).filter(h => h.visible !== false).map(h => {
           const initials = (h.name || 'PA').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
           const av = normalizeUrl(h.avatar);
           return `
@@ -7473,11 +7525,14 @@
 
       const crewGrid = document.getElementById('about-crew-grid');
       if (crewGrid) {
-        crewGrid.innerHTML = (d.crew || []).filter(c => c.visible).map(c => {
+        crewGrid.innerHTML = (d.crew || []).filter(c => c.visible !== false).map(c => {
           const initials = (c.name || 'PA').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+          const av = normalizeUrl(c.avatar);
           return `
           <div class="crew-card">
-            <div class="avatar">${escapeHTML(initials)}</div>
+            <div class="avatar">
+              ${av ? `<img src="${av}" alt="${escapeHTML(c.name)}" loading="lazy" />` : escapeHTML(initials)}
+            </div>
             <strong class="text-sm">${escapeHTML(c.name)}</strong>
             <span class="text-xs text-muted">${escapeHTML(c.role)}</span>
           </div>
@@ -7881,9 +7936,18 @@
     function renderFooter() {
       const d = APP.data;
       const s = d.socials;
-      document.getElementById('footer-monogram').textContent = d.meta.brandMonogram || 'PA';
+      const fMono = document.getElementById('footer-monogram');
+      if (fMono) {
+        fMono.textContent = d.meta.brandMonogram || 'PA';
+        const logoUrl = normalizeUrl(d.meta.brandLogoUrl);
+        if (logoUrl) {
+          fMono.innerHTML = `<img src="${logoUrl}" alt="${escapeHTML(d.meta.brandName)} logo" style="width:100%;height:100%;object-fit:contain;" onerror="this.style.display='none';this.parentElement.textContent='${escapeHTML(d.meta.brandMonogram || 'PA')}'" />`;
+        }
+      }
       document.getElementById('footer-brand-name').textContent = d.meta.brandName || 'Pixel Alchemy';
       document.getElementById('footer-quote').textContent = d.contact.footerQuote || '';
+      const fConn = document.getElementById('footer-connect-lbl');
+      if (fConn && d.contact.footerConnectLabel) fConn.textContent = d.contact.footerConnectLabel;
       document.getElementById('footer-copyright').textContent = d.contact.footerCopyright || '';
 
       const footerSocials = document.getElementById('footer-socials');
@@ -8759,6 +8823,7 @@
         <div class="admin-card-header"><h3 class="font-display">Brand Identity &amp; Theme</h3></div>
         <div class="admin-grid-2">
           <div class="form-field"><label>Brand Name</label><input type="text" id="t1-bname" value="${escapeHTML(m.brandName)}" /></div>
+          <div class="form-field"><label>Header Mini-Tagline (under brand)</label><input type="text" id="t1-bmini" value="${escapeHTML(m.brandTaglineMini || 'Creative Studio')}" /></div>
           <div class="form-field"><label>Monogram (2–3 chars)</label><input type="text" id="t1-bmono" value="${escapeHTML(m.brandMonogram)}" /></div>
           <div class="form-field"><label>Default Theme</label>
             <select id="t1-theme"><option value="dark" ${m.defaultTheme === 'dark' ? 'selected' : ''}>Obsidian Alchemy (Dark)</option><option value="light" ${m.defaultTheme === 'light' ? 'selected' : ''}>Gallery Crisp (Light)</option></select>
@@ -8774,6 +8839,8 @@
         </div>
         <div id="t1-logo-upload"></div>
         <div class="form-field"><label>SEO Site Title</label><input type="text" id="t1-stitle" value="${escapeHTML(m.siteTitle)}" /></div>
+        <div class="form-field"><label>SEO Meta Description</label><textarea id="t1-sdesc" rows="2">${escapeHTML(m.siteDescription || '')}</textarea></div>
+        <div id="t1-og-upload"></div>
         <div style="display:flex;flex-wrap:wrap;gap:var(--space-4);">
           <label class="admin-switch"><input type="checkbox" id="t1-trans" ${m.enableTransitions ? 'checked' : ''} /> Shutter Transitions</label>
           <label class="admin-switch"><input type="checkbox" id="t1-canvas" ${m.enableHeroCanvas ? 'checked' : ''} /> Hero Alchemy Canvas</label>
@@ -8796,8 +8863,14 @@
           <div class="form-field"><label>Before Label</label><input type="text" id="t1-ba-bl" value="${escapeHTML(h.beforeLabel)}" /></div>
           <div class="form-field"><label>After Label</label><input type="text" id="t1-ba-al" value="${escapeHTML(h.afterLabel)}" /></div>
         </div>
+        <div class="form-field"><label>Compare Slider Hint Text</label><input type="text" id="t1-ba-hint" value="${escapeHTML(h.beforeAfterHint || '← Drag to compare →')}" /></div>
         <div id="t1-ba-bimg"></div>
         <div id="t1-ba-aimg"></div>
+        <div class="admin-card-header" style="margin-top:var(--space-2);">
+          <span class="font-display font-bold text-sm">Hero Quick Stats Pill</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="t1-add-hstat">+ Add Hero Stat</button>
+        </div>
+        <div id="t1-hstats-list" style="display:flex;flex-direction:column;gap:var(--space-2);"></div>
       </div>
 
       <div class="admin-card">
@@ -8806,6 +8879,7 @@
           <button type="button" class="btn btn-secondary btn-sm" id="t1-add-client">+ Add Client</button>
         </div>
         <label class="admin-switch"><input type="checkbox" id="t1-trust-on" ${h.trustStripEnabled ? 'checked' : ''} /> Show Trust Strip</label>
+        <div class="form-field"><label>Trust Strip Heading Label</label><input type="text" id="t1-trust-lbl" value="${escapeHTML(h.trustLabel || '')}" /></div>
         <div id="t1-clients-list" style="display:flex;flex-direction:column;gap:var(--space-3);"></div>
       </div>
 
@@ -8821,6 +8895,11 @@
         </div>
         <div class="form-field"><label>Headline</label><input type="text" id="t1-exp-head" value="${escapeHTML(ex.headline)}" /></div>
         <div class="form-field"><label>Subtext</label><textarea id="t1-exp-sub" rows="2">${escapeHTML(ex.subtext)}</textarea></div>
+        <div class="admin-grid-2">
+          <div class="form-field"><label>Price Card Top Label</label><input type="text" id="t1-exp-psup" value="${escapeHTML(ex.priceSup ?? 'Starting at')}" /></div>
+          <div class="form-field"><label>Price Card Big Price</label><input type="text" id="t1-exp-pmain" value="${escapeHTML(ex.priceMain ?? '₹199')}" /></div>
+        </div>
+        <div class="form-field"><label>Price Card Bottom Subtext</label><input type="text" id="t1-exp-psub" value="${escapeHTML(ex.priceSub ?? 'Print-Ready • 3 Hours')}" /></div>
         <div class="form-field"><label>Express Drawer Language Dropdown Options (one per line)</label><textarea id="t1-exp-langs" rows="3">${escapeHTML((ex.languages || ['English', 'Bengali (বাংলা)', 'Bilingual (English + Bengali)']).join('\n'))}</textarea></div>
         <div id="t1-offers-list" style="display:flex;flex-direction:column;gap:var(--space-3);"></div>
       </div>
@@ -8831,7 +8910,10 @@
           <button type="button" class="btn btn-secondary btn-sm" id="t1-add-usp">+ Add USP Card</button>
         </div>
         <label class="admin-switch"><input type="checkbox" id="t1-edge-on" ${ed.enabled ? 'checked' : ''} /> Enable Edge Section</label>
-        <div class="form-field"><label>Section Title</label><input type="text" id="t1-edge-title" value="${escapeHTML(ed.sectionTitle)}" /></div>
+        <div class="admin-grid-2">
+          <div class="form-field"><label>Section Eyebrow Label</label><input type="text" id="t1-edge-lbl" value="${escapeHTML(ed.sectionLabel)}" /></div>
+          <div class="form-field"><label>Section Title</label><input type="text" id="t1-edge-title" value="${escapeHTML(ed.sectionTitle)}" /></div>
+        </div>
         <div class="form-field"><label>Section Subtitle</label><textarea id="t1-edge-sub" rows="2">${escapeHTML(ed.sectionSubtitle)}</textarea></div>
         <div id="t1-usps-list" style="display:flex;flex-direction:column;gap:var(--space-3);"></div>
         <div class="admin-card-header" style="margin-top:var(--space-3);">
@@ -8844,14 +8926,17 @@
 
       const H = AdminHelpers;
       H.bindInput(document.getElementById('t1-bname'), v => m.brandName = v);
+      H.bindInput(document.getElementById('t1-bmini'), v => m.brandTaglineMini = v);
       H.bindInput(document.getElementById('t1-bmono'), v => m.brandMonogram = v);
       H.bindInput(document.getElementById('t1-theme'), v => { m.defaultTheme = v; applyThemeAndPreset(m); });
       H.bindInput(document.getElementById('t1-preset'), v => { m.colorPreset = v; applyThemeAndPreset(m); });
       H.bindInput(document.getElementById('t1-stitle'), v => m.siteTitle = v);
+      H.bindInput(document.getElementById('t1-sdesc'), v => m.siteDescription = v);
       H.bindInput(document.getElementById('t1-trans'), v => m.enableTransitions = v);
       H.bindInput(document.getElementById('t1-canvas'), v => m.enableHeroCanvas = v);
       H.bindInput(document.getElementById('t1-prog'), v => m.showScrollProgress = v);
       H.renderImageControl(document.getElementById('t1-logo-upload'), 'Brand Logo Image (optional)', m.brandLogoUrl, v => m.brandLogoUrl = v);
+      H.renderImageControl(document.getElementById('t1-og-upload'), 'SEO / Social Share Image (og:image)', m.ogImage, v => m.ogImage = v);
 
       H.bindInput(document.getElementById('t1-eyebrow'), v => h.eyebrow = v);
       H.bindInput(document.getElementById('t1-headline'), v => h.headline = v);
@@ -8862,9 +8947,30 @@
       H.bindInput(document.getElementById('t1-ba-show'), v => h.showBeforeAfter = v);
       H.bindInput(document.getElementById('t1-ba-bl'), v => h.beforeLabel = v);
       H.bindInput(document.getElementById('t1-ba-al'), v => h.afterLabel = v);
+      H.bindInput(document.getElementById('t1-ba-hint'), v => h.beforeAfterHint = v);
       H.renderImageControl(document.getElementById('t1-ba-bimg'), 'Before Image', h.beforeImage, v => h.beforeImage = v);
       H.renderImageControl(document.getElementById('t1-ba-aimg'), 'After Image', h.afterImage, v => h.afterImage = v);
       H.bindInput(document.getElementById('t1-trust-on'), v => h.trustStripEnabled = v);
+      H.bindInput(document.getElementById('t1-trust-lbl'), v => h.trustLabel = v);
+
+      h.heroStats = h.heroStats || [];
+      const hStatsWrap = document.getElementById('t1-hstats-list');
+      const drawHeroStats = () => {
+        hStatsWrap.innerHTML = h.heroStats.map((hs, idx) => `
+          <div class="admin-item-card">
+            <div class="admin-grid-2">
+              <div class="form-field"><label>Value</label><input type="text" data-hs-v="${idx}" value="${escapeHTML(hs.value)}" /></div>
+              <div class="form-field"><label>Label</label><input type="text" data-hs-l="${idx}" value="${escapeHTML(hs.label)}" /></div>
+            </div>
+            <div class="admin-item-actions"><button type="button" class="admin-mini-btn danger" data-hs-del="${idx}">Remove</button></div>
+          </div>
+        `).join('');
+        hStatsWrap.querySelectorAll('[data-hs-v]').forEach(el => H.bindInput(el, v => h.heroStats[el.dataset.hsV].value = v));
+        hStatsWrap.querySelectorAll('[data-hs-l]').forEach(el => H.bindInput(el, v => h.heroStats[el.dataset.hsL].label = v));
+        hStatsWrap.querySelectorAll('[data-hs-del]').forEach(el => el.addEventListener('click', () => { h.heroStats.splice(Number(el.dataset.hsDel), 1); markAdminDirty(); drawHeroStats(); }));
+      };
+      drawHeroStats();
+      document.getElementById('t1-add-hstat')?.addEventListener('click', () => { h.heroStats.push({ id: H.uid('hs'), value: '100%', label: 'Custom Stat' }); markAdminDirty(); drawHeroStats(); });
 
       // Clients repeater
       const clientsList = document.getElementById('t1-clients-list');
@@ -8891,6 +8997,9 @@
       H.bindInput(document.getElementById('t1-exp-cta'), v => ex.ctaText = v);
       H.bindInput(document.getElementById('t1-exp-head'), v => ex.headline = v);
       H.bindInput(document.getElementById('t1-exp-sub'), v => ex.subtext = v);
+      H.bindInput(document.getElementById('t1-exp-psup'), v => ex.priceSup = v);
+      H.bindInput(document.getElementById('t1-exp-pmain'), v => ex.priceMain = v);
+      H.bindInput(document.getElementById('t1-exp-psub'), v => ex.priceSub = v);
       H.bindInput(document.getElementById('t1-exp-langs'), v => ex.languages = v.split('\n').map(s => s.trim()).filter(Boolean));
 
       const offersList = document.getElementById('t1-offers-list');
@@ -8916,6 +9025,7 @@
 
       // Edge USPs & Stats
       H.bindInput(document.getElementById('t1-edge-on'), v => ed.enabled = v);
+      H.bindInput(document.getElementById('t1-edge-lbl'), v => ed.sectionLabel = v);
       H.bindInput(document.getElementById('t1-edge-title'), v => ed.sectionTitle = v);
       H.bindInput(document.getElementById('t1-edge-sub'), v => ed.sectionSubtitle = v);
       H.bindInput(document.getElementById('t1-stats-on'), v => ed.statsEnabled = v);
@@ -9028,14 +9138,16 @@
         <label class="admin-switch"><input type="checkbox" id="t2-on" ${srv.enabled ? 'checked' : ''} /> Enable Services Section</label>
         <div class="admin-grid-2">
           <div class="form-field"><label>Nav Label</label><input type="text" id="t2-nav" value="${escapeHTML(srv.navLabel)}" /></div>
-          <div class="form-field"><label>Section Title</label><input type="text" id="t2-title" value="${escapeHTML(srv.sectionTitle)}" /></div>
+          <div class="form-field"><label>Section Eyebrow Label</label><input type="text" id="t2-lbl" value="${escapeHTML(srv.sectionLabel)}" /></div>
         </div>
+        <div class="form-field"><label>Section Title</label><input type="text" id="t2-title" value="${escapeHTML(srv.sectionTitle)}" /></div>
         <div class="form-field"><label>Section Subtitle</label><textarea id="t2-sub" rows="2">${escapeHTML(srv.sectionSubtitle)}</textarea></div>
       </div>
       <div id="t2-pillars-wrap" style="display:flex;flex-direction:column;gap:var(--space-4);"></div>
     `;
       H.bindInput(document.getElementById('t2-on'), v => srv.enabled = v);
       H.bindInput(document.getElementById('t2-nav'), v => srv.navLabel = v);
+      H.bindInput(document.getElementById('t2-lbl'), v => srv.sectionLabel = v);
       H.bindInput(document.getElementById('t2-title'), v => srv.sectionTitle = v);
       H.bindInput(document.getElementById('t2-sub'), v => srv.sectionSubtitle = v);
 
@@ -9145,8 +9257,9 @@
         <label class="admin-switch"><input type="checkbox" id="t9-c-on" ${c.enabled ? 'checked' : ''} /> Enable Contact &amp; Quote Section</label>
         <div class="admin-grid-2">
           <div class="form-field"><label>Nav Label</label><input type="text" id="t9-c-nav" value="${escapeHTML(c.navLabel)}" /></div>
-          <div class="form-field"><label>Section Title</label><input type="text" id="t9-c-title" value="${escapeHTML(c.sectionTitle)}" /></div>
+          <div class="form-field"><label>Section Eyebrow Label</label><input type="text" id="t9-c-lbl" value="${escapeHTML(c.sectionLabel)}" /></div>
         </div>
+        <div class="form-field"><label>Section Title</label><input type="text" id="t9-c-title" value="${escapeHTML(c.sectionTitle)}" /></div>
         <div class="form-field"><label>Section Subtitle</label><textarea id="t9-c-sub" rows="2">${escapeHTML(c.sectionSubtitle)}</textarea></div>
 
         <div class="admin-grid-2">
@@ -9180,20 +9293,27 @@
           <div class="form-field"><label>Display Phone</label><input type="text" id="t9-ph" value="${escapeHTML(s.phoneDisplay)}" /></div>
           <div class="form-field"><label>Studio Email</label><input type="email" id="t9-em" value="${escapeHTML(s.email)}" /></div>
           <div class="form-field"><label>Facebook URL</label><input type="text" id="t9-fb" value="${escapeHTML(s.facebookUrl)}" /></div>
+          <div class="form-field"><label>Facebook Display Label</label><input type="text" id="t9-fbl" value="${escapeHTML(s.facebookLabel || '')}" /></div>
           <div class="form-field"><label>YouTube URL</label><input type="text" id="t9-yt" value="${escapeHTML(s.youtubeUrl)}" /></div>
           <div class="form-field"><label>LinkedIn URL</label><input type="text" id="t9-li" value="${escapeHTML(s.linkedinUrl)}" /></div>
+          <div class="form-field"><label>Behance URL</label><input type="text" id="t9-bh" value="${escapeHTML(s.behanceUrl || '')}" /></div>
         </div>
-        <div class="form-field"><label>Office Address</label><input type="text" id="t9-addr" value="${escapeHTML(c.officeAddress)}" /></div>
+        <div class="admin-grid-2">
+          <div class="form-field"><label>Office Address</label><input type="text" id="t9-addr" value="${escapeHTML(c.officeAddress)}" /></div>
+          <div class="form-field"><label>Service Areas Line</label><input type="text" id="t9-areas" value="${escapeHTML(c.serviceAreas || '')}" /></div>
+        </div>
         <div class="form-field"><label>Map Embed URL</label><input type="text" id="t9-map" value="${escapeHTML(c.mapEmbedUrl)}" /></div>
         <div class="admin-grid-2">
           <div class="form-field"><label>Footer Quote</label><input type="text" id="t9-fq" value="${escapeHTML(c.footerQuote)}" /></div>
-          <div class="form-field"><label>Footer Copyright</label><input type="text" id="t9-fc" value="${escapeHTML(c.footerCopyright)}" /></div>
+          <div class="form-field"><label>Footer Connect Heading</label><input type="text" id="t9-fconn" value="${escapeHTML(c.footerConnectLabel || 'Connect')}" /></div>
         </div>
+        <div class="form-field"><label>Footer Copyright</label><input type="text" id="t9-fc" value="${escapeHTML(c.footerCopyright)}" /></div>
       </div>
     `;
 
       H.bindInput(document.getElementById('t9-c-on'), v => c.enabled = v);
       H.bindInput(document.getElementById('t9-c-nav'), v => c.navLabel = v);
+      H.bindInput(document.getElementById('t9-c-lbl'), v => c.sectionLabel = v);
       H.bindInput(document.getElementById('t9-c-title'), v => c.sectionTitle = v);
       H.bindInput(document.getElementById('t9-c-sub'), v => c.sectionSubtitle = v);
       H.bindInput(document.getElementById('t9-qf-s1t'), v => qf.step1Title = v);
@@ -9215,11 +9335,15 @@
       H.bindInput(document.getElementById('t9-ph'), v => s.phoneDisplay = v);
       H.bindInput(document.getElementById('t9-em'), v => s.email = v);
       H.bindInput(document.getElementById('t9-fb'), v => s.facebookUrl = v);
+      H.bindInput(document.getElementById('t9-fbl'), v => s.facebookLabel = v);
       H.bindInput(document.getElementById('t9-yt'), v => s.youtubeUrl = v);
       H.bindInput(document.getElementById('t9-li'), v => s.linkedinUrl = v);
+      H.bindInput(document.getElementById('t9-bh'), v => s.behanceUrl = v);
       H.bindInput(document.getElementById('t9-addr'), v => c.officeAddress = v);
+      H.bindInput(document.getElementById('t9-areas'), v => c.serviceAreas = v);
       H.bindInput(document.getElementById('t9-map'), v => c.mapEmbedUrl = v);
       H.bindInput(document.getElementById('t9-fq'), v => c.footerQuote = v);
+      H.bindInput(document.getElementById('t9-fconn'), v => c.footerConnectLabel = v);
       H.bindInput(document.getElementById('t9-fc'), v => c.footerCopyright = v);
 
       const drawLeads = () => {
@@ -9460,8 +9584,9 @@
         <label class="admin-switch"><input type="checkbox" id="t3-on" ${p.enabled ? 'checked' : ''} /> Enable Portfolio Section</label>
         <div class="admin-grid-2">
           <div class="form-field"><label>Nav Label</label><input type="text" id="t3-nav" value="${escapeHTML(p.navLabel)}" /></div>
-          <div class="form-field"><label>Section Title</label><input type="text" id="t3-title" value="${escapeHTML(p.sectionTitle)}" /></div>
+          <div class="form-field"><label>Section Eyebrow Label</label><input type="text" id="t3-lbl" value="${escapeHTML(p.sectionLabel)}" /></div>
         </div>
+        <div class="form-field"><label>Section Title</label><input type="text" id="t3-title" value="${escapeHTML(p.sectionTitle)}" /></div>
         <div class="form-field"><label>Section Subtitle</label><textarea id="t3-sub" rows="2">${escapeHTML(p.sectionSubtitle)}</textarea></div>
         <div class="admin-grid-2">
           <div class="form-field"><label>Categories (comma-separated)</label><input type="text" id="t3-cats" value="${escapeHTML((p.categories || []).join(', '))}" /></div>
@@ -9473,6 +9598,7 @@
 
       H.bindInput(document.getElementById('t3-on'), v => p.enabled = v);
       H.bindInput(document.getElementById('t3-nav'), v => p.navLabel = v);
+      H.bindInput(document.getElementById('t3-lbl'), v => p.sectionLabel = v);
       H.bindInput(document.getElementById('t3-title'), v => p.sectionTitle = v);
       H.bindInput(document.getElementById('t3-sub'), v => p.sectionSubtitle = v);
       H.bindInput(document.getElementById('t3-cats'), v => p.categories = v.split(',').map(s => s.trim()).filter(Boolean));
@@ -9618,16 +9744,20 @@
         <label class="admin-switch"><input type="checkbox" id="t4-on" ${g.enabled ? 'checked' : ''} /> Enable Corporate Gifting Section</label>
         <div class="admin-grid-2">
           <div class="form-field"><label>Nav Label</label><input type="text" id="t4-nav" value="${escapeHTML(g.navLabel)}" /></div>
+          <div class="form-field"><label>Section Eyebrow Label</label><input type="text" id="t4-lbl" value="${escapeHTML(g.sectionLabel)}" /></div>
           <div class="form-field"><label>Section Title</label><input type="text" id="t4-title" value="${escapeHTML(g.sectionTitle)}" /></div>
           <div class="form-field"><label>PDF Brochure URL (optional)</label><input type="text" id="t4-pdf" value="${escapeHTML(g.brochureUrl || '')}" placeholder="https://.../brochure.pdf" /></div>
           <div class="form-field"><label>Brochure Button Label</label><input type="text" id="t4-pdfl" value="${escapeHTML(g.brochureLabel || '')}" /></div>
         </div>
+        <div class="form-field"><label>Section Subtitle</label><textarea id="t4-sub" rows="2">${escapeHTML(g.sectionSubtitle || '')}</textarea></div>
       </div>
       <div id="t4-list" style="display:flex;flex-direction:column;gap:var(--space-4);"></div>
     `;
       H.bindInput(document.getElementById('t4-on'), v => g.enabled = v);
       H.bindInput(document.getElementById('t4-nav'), v => g.navLabel = v);
+      H.bindInput(document.getElementById('t4-lbl'), v => g.sectionLabel = v);
       H.bindInput(document.getElementById('t4-title'), v => g.sectionTitle = v);
+      H.bindInput(document.getElementById('t4-sub'), v => g.sectionSubtitle = v);
       H.bindInput(document.getElementById('t4-pdf'), v => g.brochureUrl = v);
       H.bindInput(document.getElementById('t4-pdfl'), v => g.brochureLabel = v);
 
@@ -9693,19 +9823,33 @@
         <label class="admin-switch"><input type="checkbox" id="t5-on" ${cr.enabled ? 'checked' : ''} /> Enable Creators Hub</label>
         <div class="admin-grid-2">
           <div class="form-field"><label>Nav Label</label><input type="text" id="t5-nav" value="${escapeHTML(cr.navLabel)}" /></div>
+          <div class="form-field"><label>Section Eyebrow Label</label><input type="text" id="t5-lbl" value="${escapeHTML(cr.sectionLabel)}" /></div>
+          <div class="form-field"><label>Section Title</label><input type="text" id="t5-title" value="${escapeHTML(cr.sectionTitle)}" /></div>
           <div class="form-field"><label>Highlight Metric</label><input type="text" id="t5-met" value="${escapeHTML(cr.highlightMetric)}" /></div>
         </div>
-        <div class="form-field"><label>Section Title</label><input type="text" id="t5-title" value="${escapeHTML(cr.sectionTitle)}" /></div>
+        <div class="form-field"><label>Section Subtitle</label><textarea rows="2" id="t5-sub">${escapeHTML(cr.sectionSubtitle || '')}</textarea></div>
         <div class="form-field"><label>Highlight Caption</label><textarea rows="2" id="t5-cap">${escapeHTML(cr.highlightCaption)}</textarea></div>
+        <div class="admin-grid-2">
+          <div class="form-field"><label>Form Badge</label><input type="text" id="t5-fbadge" value="${escapeHTML(cr.formBadge || 'JOIN COLLAB ROSTER')}" /></div>
+          <div class="form-field"><label>Form Submit Button Text</label><input type="text" id="t5-fbtn" value="${escapeHTML(cr.formSubmitText || 'Apply for Creators Hub')}" /></div>
+        </div>
+        <div class="form-field"><label>Collab Form Heading</label><input type="text" id="t5-ctah" value="${escapeHTML(cr.ctaHeading || '')}" /></div>
+        <div class="form-field"><label>Collab Form Subtext</label><textarea rows="2" id="t5-ctas">${escapeHTML(cr.ctaSubtext || '')}</textarea></div>
         <div class="form-field"><label>Collab Roles (one per line)</label><textarea rows="4" id="t5-roles">${escapeHTML((cr.roles || []).join('\n'))}</textarea></div>
       </div>
       <div id="t5-sc-list" style="display:flex;flex-direction:column;gap:var(--space-4);"></div>
     `;
       H.bindInput(document.getElementById('t5-on'), v => cr.enabled = v);
       H.bindInput(document.getElementById('t5-nav'), v => cr.navLabel = v);
+      H.bindInput(document.getElementById('t5-lbl'), v => cr.sectionLabel = v);
       H.bindInput(document.getElementById('t5-met'), v => cr.highlightMetric = v);
       H.bindInput(document.getElementById('t5-title'), v => cr.sectionTitle = v);
+      H.bindInput(document.getElementById('t5-sub'), v => cr.sectionSubtitle = v);
       H.bindInput(document.getElementById('t5-cap'), v => cr.highlightCaption = v);
+      H.bindInput(document.getElementById('t5-fbadge'), v => cr.formBadge = v);
+      H.bindInput(document.getElementById('t5-fbtn'), v => cr.formSubmitText = v);
+      H.bindInput(document.getElementById('t5-ctah'), v => cr.ctaHeading = v);
+      H.bindInput(document.getElementById('t5-ctas'), v => cr.ctaSubtext = v);
       H.bindInput(document.getElementById('t5-roles'), v => cr.roles = v.split('\n').map(s => s.trim()).filter(Boolean));
 
       const wrap = document.getElementById('t5-sc-list');
@@ -9760,16 +9904,20 @@
         <label class="admin-switch"><input type="checkbox" id="t6-on" ${ig.enabled ? 'checked' : ''} /> Enable Instagram Feed</label>
         <div class="admin-grid-2">
           <div class="form-field"><label>Nav Label</label><input type="text" id="t6-nav" value="${escapeHTML(ig.navLabel)}" /></div>
+          <div class="form-field"><label>Section Eyebrow Label</label><input type="text" id="t6-lbl" value="${escapeHTML(ig.sectionLabel)}" /></div>
+          <div class="form-field"><label>Section Title</label><input type="text" id="t6-title" value="${escapeHTML(ig.sectionTitle)}" /></div>
           <div class="form-field"><label>Profile CTA Label</label><input type="text" id="t6-cta" value="${escapeHTML(ig.profileCtaLabel)}" /></div>
         </div>
-        <div class="form-field"><label>Section Title</label><input type="text" id="t6-title" value="${escapeHTML(ig.sectionTitle)}" /></div>
+        <div class="form-field"><label>Section Subtitle</label><textarea rows="2" id="t6-sub">${escapeHTML(ig.sectionSubtitle || '')}</textarea></div>
       </div>
       <div id="t6-posts-list" style="display:flex;flex-direction:column;gap:var(--space-4);"></div>
     `;
       H.bindInput(document.getElementById('t6-on'), v => ig.enabled = v);
       H.bindInput(document.getElementById('t6-nav'), v => ig.navLabel = v);
+      H.bindInput(document.getElementById('t6-lbl'), v => ig.sectionLabel = v);
       H.bindInput(document.getElementById('t6-cta'), v => ig.profileCtaLabel = v);
       H.bindInput(document.getElementById('t6-title'), v => ig.sectionTitle = v);
+      H.bindInput(document.getElementById('t6-sub'), v => ig.sectionSubtitle = v);
 
       const wrap = document.getElementById('t6-posts-list');
       const draw = () => {
@@ -9828,14 +9976,18 @@
         <label class="admin-switch"><input type="checkbox" id="t7-on" ${b.enabled ? 'checked' : ''} /> Enable Insights / Blog Section</label>
         <div class="admin-grid-2">
           <div class="form-field"><label>Nav Label</label><input type="text" id="t7-nav" value="${escapeHTML(b.navLabel)}" /></div>
-          <div class="form-field"><label>Section Title</label><input type="text" id="t7-title" value="${escapeHTML(b.sectionTitle)}" /></div>
+          <div class="form-field"><label>Section Eyebrow Label</label><input type="text" id="t7-lbl" value="${escapeHTML(b.sectionLabel)}" /></div>
         </div>
+        <div class="form-field"><label>Section Title</label><input type="text" id="t7-title" value="${escapeHTML(b.sectionTitle)}" /></div>
+        <div class="form-field"><label>Section Subtitle</label><textarea rows="2" id="t7-sub">${escapeHTML(b.sectionSubtitle || '')}</textarea></div>
       </div>
       <div id="t7-posts-list" style="display:flex;flex-direction:column;gap:var(--space-4);"></div>
     `;
       H.bindInput(document.getElementById('t7-on'), v => b.enabled = v);
       H.bindInput(document.getElementById('t7-nav'), v => b.navLabel = v);
+      H.bindInput(document.getElementById('t7-lbl'), v => b.sectionLabel = v);
       H.bindInput(document.getElementById('t7-title'), v => b.sectionTitle = v);
+      H.bindInput(document.getElementById('t7-sub'), v => b.sectionSubtitle = v);
 
       const wrap = document.getElementById('t7-posts-list');
       const draw = () => {
@@ -9900,24 +10052,56 @@
     window.ADMIN_TAB_RENDERERS.about = function renderTabAbout(main, draft) {
       const ab = draft.about, tm = draft.testimonials, ca = draft.careers;
       const H = AdminHelpers;
+      if (!Array.isArray(ab.heads)) ab.heads = [];
+      if (!Array.isArray(ab.crew)) ab.crew = [];
+      if (!Array.isArray(ab.cities)) ab.cities = [];
+      if (!Array.isArray(tm.items)) tm.items = [];
+      if (!Array.isArray(ca.openings)) ca.openings = [];
+
       main.innerHTML = `
       <div class="admin-card">
         <div class="admin-card-header"><h3 class="font-display">About Us &amp; Manifesto</h3></div>
         <label class="admin-switch"><input type="checkbox" id="t8-ab-on" ${ab.enabled ? 'checked' : ''} /> Enable About Section</label>
         <div class="admin-grid-2">
-          <div class="form-field"><label>Nav Label</label><input type="text" id="t8-ab-nav" value="${escapeHTML(ab.navLabel)}" /></div>
-          <div class="form-field"><label>Section Title</label><input type="text" id="t8-ab-title" value="${escapeHTML(ab.sectionTitle)}" /></div>
+          <div class="form-field"><label>Eyebrow Label</label><input type="text" id="t8-ab-lbl" value="${escapeHTML(ab.sectionLabel || '')}" /></div>
+          <div class="form-field"><label>Nav Label</label><input type="text" id="t8-ab-nav" value="${escapeHTML(ab.navLabel || '')}" /></div>
         </div>
+        <div class="form-field"><label>Section Title</label><input type="text" id="t8-ab-title" value="${escapeHTML(ab.sectionTitle || '')}" /></div>
         <div class="form-field"><label>Agency Manifesto</label><div id="t8-manifesto-rte"></div></div>
+        <div class="admin-grid-2">
+          <div class="form-field"><label>Heads Group Heading</label><input type="text" id="t8-heads-hdr" value="${escapeHTML(ab.headsHeading || '')}" /></div>
+          <div class="form-field"><label>Crew Group Heading</label><input type="text" id="t8-crew-hdr" value="${escapeHTML(ab.crewHeading || '')}" /></div>
+        </div>
       </div>
 
       <div class="admin-card">
         <div class="admin-card-header">
-          <h3 class="font-display">Heads &amp; Creative Crew</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="t8-add-crew">+ Add Crew Member</button>
+          <h3 class="font-display">Multi-City Footprint Map</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="t8-add-city">+ Add City Node</button>
+        </div>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:var(--space-3);">The first city acts as the HQ hub connecting lines to all other cities. Use <strong>X% / Y%</strong> (0–100) to position each dot on the map, and edit its title/subtitle readout shown below the map.</p>
+        <div class="admin-grid-2">
+          <div class="form-field"><label>Map Header Label</label><input type="text" id="t8-map-lbl" value="${escapeHTML(ab.mapLabel || '')}" placeholder="MULTI-CITY CREATIVE FOOTPRINT" /></div>
+          <div class="form-field"><label>Map Badge Override (blank = auto count)</label><input type="text" id="t8-map-badge" value="${escapeHTML(ab.mapBadge || '')}" placeholder="e.g. 5 ACTIVE HUBS" /></div>
+        </div>
+        <div id="t8-cities-list" style="display:flex;flex-direction:column;gap:var(--space-3);"></div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3 class="font-display">Heads (Leadership)</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="t8-add-head">+ Add Head</button>
         </div>
         <div id="t8-heads-list" style="display:flex;flex-direction:column;gap:var(--space-3);"></div>
-        <div id="t8-crew-list" style="display:flex;flex-direction:column;gap:var(--space-3);margin-top:var(--space-3);"></div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3 class="font-display">Creative &amp; Production Crew</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="t8-add-crew">+ Add Crew Member</button>
+        </div>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:var(--space-3);">Optional photo displays inside the existing 48px circular avatar; leave blank to show initials.</p>
+        <div id="t8-crew-list" style="display:flex;flex-direction:column;gap:var(--space-3);"></div>
       </div>
 
       <div class="admin-card">
@@ -9926,6 +10110,10 @@
           <button type="button" class="btn btn-secondary btn-sm" id="t8-add-tm">+ Add Testimonial</button>
         </div>
         <label class="admin-switch"><input type="checkbox" id="t8-tm-on" ${tm.enabled ? 'checked' : ''} /> Enable Testimonials</label>
+        <div class="admin-grid-2">
+          <div class="form-field"><label>Eyebrow Label</label><input type="text" id="t8-tm-lbl" value="${escapeHTML(tm.sectionLabel || '')}" /></div>
+          <div class="form-field"><label>Section Title</label><input type="text" id="t8-tm-title" value="${escapeHTML(tm.sectionTitle || '')}" /></div>
+        </div>
         <div id="t8-tm-list" style="display:flex;flex-direction:column;gap:var(--space-3);"></div>
       </div>
 
@@ -9935,73 +10123,214 @@
           <button type="button" class="btn btn-secondary btn-sm" id="t8-add-job">+ Add Job Opening</button>
         </div>
         <label class="admin-switch"><input type="checkbox" id="t8-ca-on" ${ca.enabled ? 'checked' : ''} /> Enable Careers Section</label>
-        <div class="form-field"><label>Applications Email</label><input type="email" id="t8-ca-email" value="${escapeHTML(ca.applyEmail)}" /></div>
+        <div class="admin-grid-2">
+          <div class="form-field"><label>Eyebrow Label</label><input type="text" id="t8-ca-lbl" value="${escapeHTML(ca.sectionLabel || '')}" /></div>
+          <div class="form-field"><label>Section Title</label><input type="text" id="t8-ca-title" value="${escapeHTML(ca.sectionTitle || '')}" /></div>
+        </div>
+        <div class="admin-grid-2">
+          <div class="form-field"><label>Section Subtitle</label><input type="text" id="t8-ca-sub" value="${escapeHTML(ca.sectionSubtitle || '')}" /></div>
+          <div class="form-field"><label>Applications Email</label><input type="email" id="t8-ca-email" value="${escapeHTML(ca.applyEmail || '')}" /></div>
+        </div>
         <div id="t8-jobs-list" style="display:flex;flex-direction:column;gap:var(--space-3);"></div>
       </div>
     `;
 
       H.bindInput(document.getElementById('t8-ab-on'), v => ab.enabled = v);
+      H.bindInput(document.getElementById('t8-ab-lbl'), v => ab.sectionLabel = v);
       H.bindInput(document.getElementById('t8-ab-nav'), v => ab.navLabel = v);
       H.bindInput(document.getElementById('t8-ab-title'), v => ab.sectionTitle = v);
       renderRichTextEditor(document.getElementById('t8-manifesto-rte'), ab.manifesto, html => ab.manifesto = html);
+      H.bindInput(document.getElementById('t8-heads-hdr'), v => ab.headsHeading = v);
+      H.bindInput(document.getElementById('t8-crew-hdr'), v => ab.crewHeading = v);
+      H.bindInput(document.getElementById('t8-map-lbl'), v => ab.mapLabel = v);
+      H.bindInput(document.getElementById('t8-map-badge'), v => ab.mapBadge = v);
+
+      // Multi-City Nodes
+      const citiesWrap = document.getElementById('t8-cities-list');
+      const drawCities = () => {
+        if (!ab.cities.length) {
+          citiesWrap.innerHTML = `<div class="admin-item-card"><p style="font-size:0.84rem;color:var(--text-muted);">No cities configured yet. Click "+ Add City Node" to add one.</p></div>`;
+          return;
+        }
+        citiesWrap.innerHTML = ab.cities.map((c, idx) => `
+        <div class="admin-item-card">
+          <div class="admin-item-top">
+            <strong data-cty-hdr="${idx}">${idx === 0 ? 'HQ: ' : ''}${escapeHTML(c.name || 'City')}${c.tag ? ' — ' + escapeHTML(c.tag) : ''}</strong>
+            <div class="admin-item-actions">
+              <button type="button" class="admin-mini-btn" data-cty-mv="${idx}:-1" ${idx === 0 ? 'disabled' : ''}>↑</button>
+              <button type="button" class="admin-mini-btn" data-cty-mv="${idx}:1" ${idx === ab.cities.length - 1 ? 'disabled' : ''}>↓</button>
+              <button type="button" class="admin-mini-btn danger" data-cty-del="${idx}">Delete</button>
+            </div>
+          </div>
+          <div class="admin-grid-2">
+            <div class="form-field"><label>City Name</label><input type="text" data-cty-n="${idx}" value="${escapeHTML(c.name || '')}" /></div>
+            <div class="form-field"><label>Role / Tag (e.g. Creative HQ)</label><input type="text" data-cty-t="${idx}" value="${escapeHTML(c.tag || '')}" /></div>
+          </div>
+          <div class="form-field"><label>City Subtitle / Readout Note</label><input type="text" data-cty-note="${idx}" value="${escapeHTML(c.note || '')}" /></div>
+          <div class="admin-grid-2">
+            <div class="form-field"><label>Map X% (5–95)</label><input type="number" min="0" max="100" step="1" data-cty-x="${idx}" value="${Number(c.x ?? 50)}" /></div>
+            <div class="form-field"><label>Map Y% (5–95)</label><input type="number" min="0" max="100" step="1" data-cty-y="${idx}" value="${Number(c.y ?? 50)}" /></div>
+          </div>
+        </div>
+      `).join('');
+        const syncCityHdr = (idx) => {
+          const h = citiesWrap.querySelector(`[data-cty-hdr="${idx}"]`);
+          const item = ab.cities[idx];
+          if (h && item) h.textContent = `${idx === 0 ? 'HQ: ' : ''}${item.name || 'City'}${item.tag ? ' — ' + item.tag : ''}`;
+        };
+        citiesWrap.querySelectorAll('[data-cty-n]').forEach(el => H.bindInput(el, v => { const i = Number(el.dataset.ctyN); ab.cities[i].name = v; syncCityHdr(i); }));
+        citiesWrap.querySelectorAll('[data-cty-t]').forEach(el => H.bindInput(el, v => { const i = Number(el.dataset.ctyT); ab.cities[i].tag = v; syncCityHdr(i); }));
+        citiesWrap.querySelectorAll('[data-cty-note]').forEach(el => H.bindInput(el, v => ab.cities[el.dataset.ctyNote].note = v));
+        citiesWrap.querySelectorAll('[data-cty-x]').forEach(el => H.bindInput(el, v => { const n = Number(v); ab.cities[el.dataset.ctyX].x = Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 50; }));
+        citiesWrap.querySelectorAll('[data-cty-y]').forEach(el => H.bindInput(el, v => { const n = Number(v); ab.cities[el.dataset.ctyY].y = Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 50; }));
+        citiesWrap.querySelectorAll('[data-cty-mv]').forEach(el => el.addEventListener('click', () => { const [i, d] = el.dataset.ctyMv.split(':').map(Number); H.moveItem(ab.cities, i, d); drawCities(); }));
+        citiesWrap.querySelectorAll('[data-cty-del]').forEach(el => el.addEventListener('click', async () => {
+          const i = Number(el.dataset.ctyDel);
+          const ok = await showAdminConfirm({ title: 'Delete City Node', message: `Remove "${ab.cities[i]?.name || 'this city'}" from the footprint map?`, confirmText: 'Delete', danger: true });
+          if (!ok) return;
+          ab.cities.splice(i, 1); markAdminDirty(); drawCities();
+        }));
+      };
+      drawCities();
+      document.getElementById('t8-add-city')?.addEventListener('click', () => {
+        ab.cities.push({ name: 'New City', tag: 'Regional Hub', x: 50, y: 50, note: 'Creative & Production Base' });
+        markAdminDirty(); drawCities();
+      });
 
       // Heads
       const headsWrap = document.getElementById('t8-heads-list');
-      headsWrap.innerHTML = (ab.heads || []).map((hd, idx) => `
-      <div class="admin-item-card">
-        <div class="admin-grid-2">
-          <div class="form-field"><label>Head Name</label><input type="text" data-hd-n="${idx}" value="${escapeHTML(hd.name)}" /></div>
-          <div class="form-field"><label>Role</label><input type="text" data-hd-r="${idx}" value="${escapeHTML(hd.role)}" /></div>
+      const drawHeads = () => {
+        if (!ab.heads.length) {
+          headsWrap.innerHTML = `<div class="admin-item-card"><p style="font-size:0.84rem;color:var(--text-muted);">No heads added yet. Click "+ Add Head" to create one.</p></div>`;
+          return;
+        }
+        headsWrap.innerHTML = ab.heads.map((hd, idx) => `
+        <div class="admin-item-card">
+          <div class="admin-item-top">
+            <strong data-hd-hdr="${idx}">${escapeHTML(hd.name || 'Agency Head')}${hd.role ? ' · ' + escapeHTML(hd.role) : ''}</strong>
+            <div class="admin-item-actions">
+              <label class="admin-switch" style="min-height:36px;"><input type="checkbox" data-hd-v="${idx}" ${hd.visible !== false ? 'checked' : ''} /> Visible</label>
+              <button type="button" class="admin-mini-btn" data-hd-mv="${idx}:-1" ${idx === 0 ? 'disabled' : ''}>↑</button>
+              <button type="button" class="admin-mini-btn" data-hd-mv="${idx}:1" ${idx === ab.heads.length - 1 ? 'disabled' : ''}>↓</button>
+              <button type="button" class="admin-mini-btn danger" data-hd-del="${idx}">Delete</button>
+            </div>
+          </div>
+          <div class="admin-grid-2">
+            <div class="form-field"><label>Head Name</label><input type="text" data-hd-n="${idx}" value="${escapeHTML(hd.name || '')}" /></div>
+            <div class="form-field"><label>Role</label><input type="text" data-hd-r="${idx}" value="${escapeHTML(hd.role || '')}" /></div>
+          </div>
+          <div class="form-field"><label>Specialty</label><input type="text" data-hd-s="${idx}" value="${escapeHTML(hd.specialty || '')}" /></div>
+          <div id="t8-hd-av-${idx}"></div>
         </div>
-        <div class="form-field"><label>Specialty</label><input type="text" data-hd-s="${idx}" value="${escapeHTML(hd.specialty)}" /></div>
-        <div id="t8-hd-av-${idx}"></div>
-      </div>
-    `).join('');
-      (ab.heads || []).forEach((hd, idx) => H.renderImageControl(document.getElementById(`t8-hd-av-${idx}`), 'Avatar', hd.avatar, v => hd.avatar = v));
-      headsWrap.querySelectorAll('[data-hd-n]').forEach(el => H.bindInput(el, v => ab.heads[el.dataset.hdN].name = v));
-      headsWrap.querySelectorAll('[data-hd-r]').forEach(el => H.bindInput(el, v => ab.heads[el.dataset.hdR].role = v));
-      headsWrap.querySelectorAll('[data-hd-s]').forEach(el => H.bindInput(el, v => ab.heads[el.dataset.hdS].specialty = v));
+      `).join('');
+        ab.heads.forEach((hd, idx) => H.renderImageControl(document.getElementById(`t8-hd-av-${idx}`), 'Avatar Photo', hd.avatar || '', v => hd.avatar = v));
+        const syncHeadHdr = (idx) => {
+          const h = headsWrap.querySelector(`[data-hd-hdr="${idx}"]`);
+          const item = ab.heads[idx];
+          if (h && item) h.textContent = `${item.name || 'Agency Head'}${item.role ? ' · ' + item.role : ''}`;
+        };
+        headsWrap.querySelectorAll('[data-hd-n]').forEach(el => H.bindInput(el, v => { const i = Number(el.dataset.hdN); ab.heads[i].name = v; syncHeadHdr(i); }));
+        headsWrap.querySelectorAll('[data-hd-r]').forEach(el => H.bindInput(el, v => { const i = Number(el.dataset.hdR); ab.heads[i].role = v; syncHeadHdr(i); }));
+        headsWrap.querySelectorAll('[data-hd-s]').forEach(el => H.bindInput(el, v => ab.heads[el.dataset.hdS].specialty = v));
+        headsWrap.querySelectorAll('[data-hd-v]').forEach(el => H.bindInput(el, v => ab.heads[el.dataset.hdV].visible = v));
+        headsWrap.querySelectorAll('[data-hd-mv]').forEach(el => el.addEventListener('click', () => { const [i, d] = el.dataset.hdMv.split(':').map(Number); H.moveItem(ab.heads, i, d); drawHeads(); }));
+        headsWrap.querySelectorAll('[data-hd-del]').forEach(el => el.addEventListener('click', async () => {
+          const i = Number(el.dataset.hdDel);
+          const ok = await showAdminConfirm({ title: 'Remove Head', message: `Delete "${ab.heads[i]?.name || 'this head'}"?`, confirmText: 'Delete', danger: true });
+          if (!ok) return;
+          ab.heads.splice(i, 1); markAdminDirty(); drawHeads();
+        }));
+      };
+      drawHeads();
+      document.getElementById('t8-add-head')?.addEventListener('click', () => {
+        ab.heads.push({ id: H.uid('head'), visible: true, name: 'New Head', role: 'Agency Head', specialty: 'Creative Direction & Strategy', avatar: '' });
+        markAdminDirty(); drawHeads();
+      });
 
       // Crew
       const crewWrap = document.getElementById('t8-crew-list');
       const drawCrew = () => {
-        crewWrap.innerHTML = (ab.crew || []).map((c, idx) => `
+        if (!ab.crew.length) {
+          crewWrap.innerHTML = `<div class="admin-item-card"><p style="font-size:0.84rem;color:var(--text-muted);">No crew members yet. Click "+ Add Crew Member" to add one.</p></div>`;
+          return;
+        }
+        crewWrap.innerHTML = ab.crew.map((c, idx) => `
         <div class="admin-item-card">
-          <div class="admin-grid-2">
-            <div class="form-field"><label>Crew Name</label><input type="text" data-cw-n="${idx}" value="${escapeHTML(c.name)}" /></div>
-            <div class="form-field"><label>Role</label><input type="text" data-cw-r="${idx}" value="${escapeHTML(c.role)}" /></div>
+          <div class="admin-item-top">
+            <strong data-cw-hdr="${idx}">${escapeHTML(c.name || 'Crew Member')}${c.role ? ' · ' + escapeHTML(c.role) : ''}</strong>
+            <div class="admin-item-actions">
+              <label class="admin-switch" style="min-height:36px;"><input type="checkbox" data-cw-v="${idx}" ${c.visible !== false ? 'checked' : ''} /> Visible</label>
+              <button type="button" class="admin-mini-btn" data-cw-mv="${idx}:-1" ${idx === 0 ? 'disabled' : ''}>↑</button>
+              <button type="button" class="admin-mini-btn" data-cw-mv="${idx}:1" ${idx === ab.crew.length - 1 ? 'disabled' : ''}>↓</button>
+              <button type="button" class="admin-mini-btn danger" data-cw-del="${idx}">Delete</button>
+            </div>
           </div>
-          <div class="admin-item-actions"><button type="button" class="admin-mini-btn danger" data-cw-del="${idx}">Remove</button></div>
+          <div class="admin-grid-2">
+            <div class="form-field"><label>Crew Name</label><input type="text" data-cw-n="${idx}" value="${escapeHTML(c.name || '')}" /></div>
+            <div class="form-field"><label>Role</label><input type="text" data-cw-r="${idx}" value="${escapeHTML(c.role || '')}" /></div>
+          </div>
+          <div id="t8-cw-av-${idx}"></div>
         </div>
       `).join('');
-        crewWrap.querySelectorAll('[data-cw-n]').forEach(el => H.bindInput(el, v => ab.crew[el.dataset.cwN].name = v));
-        crewWrap.querySelectorAll('[data-cw-r]').forEach(el => H.bindInput(el, v => ab.crew[el.dataset.cwR].role = v));
-        crewWrap.querySelectorAll('[data-cw-del]').forEach(el => el.addEventListener('click', () => { ab.crew.splice(Number(el.dataset.cwDel), 1); markAdminDirty(); drawCrew(); }));
+        ab.crew.forEach((c, idx) => H.renderImageControl(document.getElementById(`t8-cw-av-${idx}`), 'Crew Photo (48px circle; optional)', c.avatar || '', v => c.avatar = v));
+        const syncCrewHdr = (idx) => {
+          const h = crewWrap.querySelector(`[data-cw-hdr="${idx}"]`);
+          const item = ab.crew[idx];
+          if (h && item) h.textContent = `${item.name || 'Crew Member'}${item.role ? ' · ' + item.role : ''}`;
+        };
+        crewWrap.querySelectorAll('[data-cw-n]').forEach(el => H.bindInput(el, v => { const i = Number(el.dataset.cwN); ab.crew[i].name = v; syncCrewHdr(i); }));
+        crewWrap.querySelectorAll('[data-cw-r]').forEach(el => H.bindInput(el, v => { const i = Number(el.dataset.cwR); ab.crew[i].role = v; syncCrewHdr(i); }));
+        crewWrap.querySelectorAll('[data-cw-v]').forEach(el => H.bindInput(el, v => ab.crew[el.dataset.cwV].visible = v));
+        crewWrap.querySelectorAll('[data-cw-mv]').forEach(el => el.addEventListener('click', () => { const [i, d] = el.dataset.cwMv.split(':').map(Number); H.moveItem(ab.crew, i, d); drawCrew(); }));
+        crewWrap.querySelectorAll('[data-cw-del]').forEach(el => el.addEventListener('click', async () => {
+          const i = Number(el.dataset.cwDel);
+          const ok = await showAdminConfirm({ title: 'Remove Crew Member', message: `Delete "${ab.crew[i]?.name || 'this member'}"?`, confirmText: 'Delete', danger: true });
+          if (!ok) return;
+          ab.crew.splice(i, 1); markAdminDirty(); drawCrew();
+        }));
       };
       drawCrew();
-      document.getElementById('t8-add-crew')?.addEventListener('click', () => { ab.crew.push({ id: H.uid('cw'), visible: true, name: 'New Member', role: 'Creative & Production' }); markAdminDirty(); drawCrew(); });
+      document.getElementById('t8-add-crew')?.addEventListener('click', () => {
+        ab.crew.push({ id: H.uid('cw'), visible: true, name: 'New Member', role: 'Creative & Production', avatar: '' });
+        markAdminDirty(); drawCrew();
+      });
 
       // Testimonials
       H.bindInput(document.getElementById('t8-tm-on'), v => tm.enabled = v);
+      H.bindInput(document.getElementById('t8-tm-lbl'), v => tm.sectionLabel = v);
+      H.bindInput(document.getElementById('t8-tm-title'), v => tm.sectionTitle = v);
       const tmWrap = document.getElementById('t8-tm-list');
       const drawTm = () => {
-        tmWrap.innerHTML = (tm.items || []).map((item, idx) => `
+        tmWrap.innerHTML = tm.items.map((item, idx) => `
         <div class="admin-item-card">
-          <div class="admin-grid-2">
-            <div class="form-field"><label>Author</label><input type="text" data-tm-a="${idx}" value="${escapeHTML(item.author)}" /></div>
-            <div class="form-field"><label>Role / Company</label><input type="text" data-tm-r="${idx}" value="${escapeHTML(item.role)}" /></div>
+          <div class="admin-item-top">
+            <strong data-tm-hdr="${idx}">${escapeHTML(item.author || 'Client')}${item.role ? ' · ' + escapeHTML(item.role) : ''}</strong>
+            <div class="admin-item-actions">
+              <label class="admin-switch" style="min-height:36px;"><input type="checkbox" data-tm-v="${idx}" ${item.visible !== false ? 'checked' : ''} /> Visible</label>
+              <button type="button" class="admin-mini-btn" data-tm-mv="${idx}:-1" ${idx === 0 ? 'disabled' : ''}>↑</button>
+              <button type="button" class="admin-mini-btn" data-tm-mv="${idx}:1" ${idx === tm.items.length - 1 ? 'disabled' : ''}>↓</button>
+              <button type="button" class="admin-mini-btn danger" data-tm-del="${idx}">Delete</button>
+            </div>
           </div>
-          <div class="form-field"><label>Quote</label><textarea rows="2" data-tm-q="${idx}">${escapeHTML(item.quote)}</textarea></div>
-          <div class="admin-item-actions">
-            <label class="admin-switch" style="min-height:36px;"><input type="checkbox" data-tm-v="${idx}" ${item.visible ? 'checked' : ''} /> Visible</label>
-            <button type="button" class="admin-mini-btn danger" data-tm-del="${idx}">Delete</button>
+          <div class="admin-grid-3">
+            <div class="form-field"><label>Author</label><input type="text" data-tm-a="${idx}" value="${escapeHTML(item.author || '')}" /></div>
+            <div class="form-field"><label>Role / Company</label><input type="text" data-tm-r="${idx}" value="${escapeHTML(item.role || '')}" /></div>
+            <div class="form-field"><label>Star Rating</label><select data-tm-rt="${idx}">${[5,4,3,2,1].map(n => `<option value="${n}" ${Number(item.rating ?? 5) === n ? 'selected' : ''}>${'★'.repeat(n)} (${n}/5)</option>`).join('')}</select></div>
           </div>
+          <div class="form-field"><label>Quote</label><textarea rows="2" data-tm-q="${idx}">${escapeHTML(item.quote || '')}</textarea></div>
         </div>
       `).join('');
-        tmWrap.querySelectorAll('[data-tm-a]').forEach(el => H.bindInput(el, v => tm.items[el.dataset.tmA].author = v));
-        tmWrap.querySelectorAll('[data-tm-r]').forEach(el => H.bindInput(el, v => tm.items[el.dataset.tmR].role = v));
+        const syncTmHdr = (idx) => {
+          const h = tmWrap.querySelector(`[data-tm-hdr="${idx}"]`);
+          const item = tm.items[idx];
+          if (h && item) h.textContent = `${item.author || 'Client'}${item.role ? ' · ' + item.role : ''}`;
+        };
+        tmWrap.querySelectorAll('[data-tm-a]').forEach(el => H.bindInput(el, v => { const i = Number(el.dataset.tmA); tm.items[i].author = v; syncTmHdr(i); }));
+        tmWrap.querySelectorAll('[data-tm-r]').forEach(el => H.bindInput(el, v => { const i = Number(el.dataset.tmR); tm.items[i].role = v; syncTmHdr(i); }));
+        tmWrap.querySelectorAll('[data-tm-rt]').forEach(el => H.bindInput(el, v => tm.items[el.dataset.tmRt].rating = Number(v) || 5));
         tmWrap.querySelectorAll('[data-tm-q]').forEach(el => H.bindInput(el, v => tm.items[el.dataset.tmQ].quote = v));
         tmWrap.querySelectorAll('[data-tm-v]').forEach(el => H.bindInput(el, v => tm.items[el.dataset.tmV].visible = v));
+        tmWrap.querySelectorAll('[data-tm-mv]').forEach(el => el.addEventListener('click', () => { const [i, d] = el.dataset.tmMv.split(':').map(Number); H.moveItem(tm.items, i, d); drawTm(); }));
         tmWrap.querySelectorAll('[data-tm-del]').forEach(el => el.addEventListener('click', () => { tm.items.splice(Number(el.dataset.tmDel), 1); markAdminDirty(); drawTm(); }));
       };
       drawTm();
@@ -10009,28 +10338,42 @@
 
       // Careers
       H.bindInput(document.getElementById('t8-ca-on'), v => ca.enabled = v);
+      H.bindInput(document.getElementById('t8-ca-lbl'), v => ca.sectionLabel = v);
+      H.bindInput(document.getElementById('t8-ca-title'), v => ca.sectionTitle = v);
+      H.bindInput(document.getElementById('t8-ca-sub'), v => ca.sectionSubtitle = v);
       H.bindInput(document.getElementById('t8-ca-email'), v => ca.applyEmail = v);
       const jobsWrap = document.getElementById('t8-jobs-list');
       const drawJobs = () => {
-        jobsWrap.innerHTML = (ca.openings || []).map((j, idx) => `
+        jobsWrap.innerHTML = ca.openings.map((j, idx) => `
         <div class="admin-item-card">
-          <div class="admin-grid-2">
-            <div class="form-field"><label>Job Title</label><input type="text" data-jb-t="${idx}" value="${escapeHTML(j.title)}" /></div>
-            <div class="form-field"><label>Type</label><input type="text" data-jb-ty="${idx}" value="${escapeHTML(j.type)}" /></div>
-            <div class="form-field"><label>Location</label><input type="text" data-jb-loc="${idx}" value="${escapeHTML(j.location)}" /></div>
+          <div class="admin-item-top">
+            <strong data-jb-hdr="${idx}">${escapeHTML(j.title || 'Role')}${j.location ? ' · ' + escapeHTML(j.location) : ''}</strong>
+            <div class="admin-item-actions">
+              <label class="admin-switch" style="min-height:36px;"><input type="checkbox" data-jb-v="${idx}" ${j.visible !== false ? 'checked' : ''} /> Visible</label>
+              <button type="button" class="admin-mini-btn" data-jb-mv="${idx}:-1" ${idx === 0 ? 'disabled' : ''}>↑</button>
+              <button type="button" class="admin-mini-btn" data-jb-mv="${idx}:1" ${idx === ca.openings.length - 1 ? 'disabled' : ''}>↓</button>
+              <button type="button" class="admin-mini-btn danger" data-jb-del="${idx}">Delete</button>
+            </div>
           </div>
-          <div class="form-field"><label>Summary</label><textarea rows="2" data-jb-s="${idx}">${escapeHTML(j.summary)}</textarea></div>
-          <div class="admin-item-actions">
-            <label class="admin-switch" style="min-height:36px;"><input type="checkbox" data-jb-v="${idx}" ${j.visible ? 'checked' : ''} /> Visible</label>
-            <button type="button" class="admin-mini-btn danger" data-jb-del="${idx}">Delete</button>
+          <div class="admin-grid-3">
+            <div class="form-field"><label>Job Title</label><input type="text" data-jb-t="${idx}" value="${escapeHTML(j.title || '')}" /></div>
+            <div class="form-field"><label>Type</label><input type="text" data-jb-ty="${idx}" value="${escapeHTML(j.type || '')}" /></div>
+            <div class="form-field"><label>Location</label><input type="text" data-jb-loc="${idx}" value="${escapeHTML(j.location || '')}" /></div>
           </div>
+          <div class="form-field"><label>Summary</label><textarea rows="2" data-jb-s="${idx}">${escapeHTML(j.summary || '')}</textarea></div>
         </div>
       `).join('');
-        jobsWrap.querySelectorAll('[data-jb-t]').forEach(el => H.bindInput(el, v => ca.openings[el.dataset.jbT].title = v));
+        const syncJobHdr = (idx) => {
+          const h = jobsWrap.querySelector(`[data-jb-hdr="${idx}"]`);
+          const item = ca.openings[idx];
+          if (h && item) h.textContent = `${item.title || 'Role'}${item.location ? ' · ' + item.location : ''}`;
+        };
+        jobsWrap.querySelectorAll('[data-jb-t]').forEach(el => H.bindInput(el, v => { const i = Number(el.dataset.jbT); ca.openings[i].title = v; syncJobHdr(i); }));
         jobsWrap.querySelectorAll('[data-jb-ty]').forEach(el => H.bindInput(el, v => ca.openings[el.dataset.jbTy].type = v));
-        jobsWrap.querySelectorAll('[data-jb-loc]').forEach(el => H.bindInput(el, v => ca.openings[el.dataset.jbLoc].location = v));
+        jobsWrap.querySelectorAll('[data-jb-loc]').forEach(el => H.bindInput(el, v => { const i = Number(el.dataset.jbLoc); ca.openings[i].location = v; syncJobHdr(i); }));
         jobsWrap.querySelectorAll('[data-jb-s]').forEach(el => H.bindInput(el, v => ca.openings[el.dataset.jbS].summary = v));
         jobsWrap.querySelectorAll('[data-jb-v]').forEach(el => H.bindInput(el, v => ca.openings[el.dataset.jbV].visible = v));
+        jobsWrap.querySelectorAll('[data-jb-mv]').forEach(el => el.addEventListener('click', () => { const [i, d] = el.dataset.jbMv.split(':').map(Number); H.moveItem(ca.openings, i, d); drawJobs(); }));
         jobsWrap.querySelectorAll('[data-jb-del]').forEach(el => el.addEventListener('click', () => { ca.openings.splice(Number(el.dataset.jbDel), 1); markAdminDirty(); drawJobs(); }));
       };
       drawJobs();
