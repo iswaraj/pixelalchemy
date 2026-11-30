@@ -9423,7 +9423,7 @@
           <button type="button" class="btn btn-secondary btn-sm" id="t9-refresh-leads">Refresh Leads</button>
         </div>
         <div class="filter-pills" id="t9-lead-filters">
-          ${[['all', 'All'], ['quote', 'Quotes'], ['express_order', '₹199 Express'], ['creator_collab', 'Creators'], ['career_application', 'Careers']].map(([k, l]) => `
+          ${[['all', 'All'], ['quote', 'Quotes'], ['express_order', 'Express Order'], ['creator_collab', 'Creators'], ['career_application', 'Careers']].map(([k, l]) => `
             <button type="button" class="filter-pill ${ADMIN_STATE.leadsFilter === k ? 'active' : ''}" data-lead-f="${k}">${l}</button>
           `).join('')}
         </div>
