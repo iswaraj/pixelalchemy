@@ -4628,7 +4628,7 @@
             <form id="creators-collab-form" class="pa-form">
               <div class="form-field">
                 <label for="cr-name">Your Name *</label>
-                <input type="text" id="cr-name" required placeholder="e.g. Ananya Sen" />
+                <input type="text" id="cr-name" required placeholder="e.g. Rabindranath Tagore" />
               </div>
               <div class="form-row-2">
                 <div class="form-field">
@@ -8475,10 +8475,11 @@
       { id: 'gifting', label: '4. Corporate Gifting' },
       { id: 'creators', label: '5. Creators Hub' },
       { id: 'instagram', label: '6. Instagram Feed' },
-      { id: 'blog', label: '7. Insights / Blog' },
-      { id: 'about', label: '8. About, Team & Jobs' },
-      { id: 'contacts', label: '9. Contacts & Leads' },
-      { id: 'cloud', label: '10. Cloud, SEO & Backups' }
+      { id: 'testimonials', label: '7. Testimonials' },
+      { id: 'blog', label: '8. Insights / Blog' },
+      { id: 'about', label: '9. About, Team & Jobs' },
+      { id: 'contacts', label: '10. Contacts, Footer & Leads' },
+      { id: 'cloud', label: '11. Cloud, SEO & Backups' }
     ];
 
     window.ADMIN_TAB_RENDERERS = window.ADMIN_TAB_RENDERERS || {};
@@ -8858,19 +8859,19 @@
           <div class="form-field"><label>Primary CTA Text</label><input type="text" id="t1-ctap" value="${escapeHTML(h.primaryCtaText)}" /></div>
           <div class="form-field"><label>Secondary CTA Text</label><input type="text" id="t1-ctas" value="${escapeHTML(h.secondaryCtaText)}" /></div>
         </div>
-        <label class="admin-switch"><input type="checkbox" id="t1-ba-show" ${h.showBeforeAfter ? 'checked' : ''} /> Show Before/After Comparison Slider</label>
-        <div class="admin-grid-2">
-          <div class="form-field"><label>Before Label</label><input type="text" id="t1-ba-bl" value="${escapeHTML(h.beforeLabel)}" /></div>
-          <div class="form-field"><label>After Label</label><input type="text" id="t1-ba-al" value="${escapeHTML(h.afterLabel)}" /></div>
-        </div>
-        <div class="form-field"><label>Compare Slider Hint Text</label><input type="text" id="t1-ba-hint" value="${escapeHTML(h.beforeAfterHint || '← Drag to compare →')}" /></div>
-        <div id="t1-ba-bimg"></div>
-        <div id="t1-ba-aimg"></div>
         <div class="admin-card-header" style="margin-top:var(--space-2);">
           <span class="font-display font-bold text-sm">Hero Quick Stats Pill</span>
           <button type="button" class="btn btn-secondary btn-sm" id="t1-add-hstat">+ Add Hero Stat</button>
         </div>
         <div id="t1-hstats-list" style="display:flex;flex-direction:column;gap:var(--space-2);"></div>
+        <label class="admin-switch" style="margin-top:var(--space-2);"><input type="checkbox" id="t1-ba-show" ${h.showBeforeAfter ? 'checked' : ''} /> Show Before/After Comparison Slider</label>
+        <div class="admin-grid-2">
+          <div class="form-field"><label>Before Label</label><input type="text" id="t1-ba-bl" value="${escapeHTML(h.beforeLabel)}" /></div>
+          <div class="form-field"><label>After Label</label><input type="text" id="t1-ba-al" value="${escapeHTML(h.afterLabel)}" /></div>
+        </div>
+        <div id="t1-ba-bimg"></div>
+        <div id="t1-ba-aimg"></div>
+        <div class="form-field"><label>Compare Slider Hint Text</label><input type="text" id="t1-ba-hint" value="${escapeHTML(h.beforeAfterHint || '← Drag to compare →')}" /></div>
       </div>
 
       <div class="admin-card">
@@ -8889,19 +8890,19 @@
           <button type="button" class="btn btn-secondary btn-sm" id="t1-add-offer">+ Add Offer</button>
         </div>
         <label class="admin-switch"><input type="checkbox" id="t1-exp-on" ${ex.enabled ? 'checked' : ''} /> Enable Express Banner</label>
-        <div class="admin-grid-2">
-          <div class="form-field"><label>Badge</label><input type="text" id="t1-exp-badge" value="${escapeHTML(ex.badge)}" /></div>
-          <div class="form-field"><label>CTA Button Text</label><input type="text" id="t1-exp-cta" value="${escapeHTML(ex.ctaText)}" /></div>
-        </div>
+        <div class="form-field"><label>Badge</label><input type="text" id="t1-exp-badge" value="${escapeHTML(ex.badge)}" /></div>
         <div class="form-field"><label>Headline</label><input type="text" id="t1-exp-head" value="${escapeHTML(ex.headline)}" /></div>
         <div class="form-field"><label>Subtext</label><textarea id="t1-exp-sub" rows="2">${escapeHTML(ex.subtext)}</textarea></div>
-        <div class="admin-grid-2">
+        <div id="t1-offers-list" style="display:flex;flex-direction:column;gap:var(--space-3);"></div>
+        <div class="admin-grid-2" style="margin-top:var(--space-2);">
           <div class="form-field"><label>Price Card Top Label</label><input type="text" id="t1-exp-psup" value="${escapeHTML(ex.priceSup ?? 'Starting at')}" /></div>
           <div class="form-field"><label>Price Card Big Price</label><input type="text" id="t1-exp-pmain" value="${escapeHTML(ex.priceMain ?? '₹199')}" /></div>
         </div>
-        <div class="form-field"><label>Price Card Bottom Subtext</label><input type="text" id="t1-exp-psub" value="${escapeHTML(ex.priceSub ?? 'Print-Ready • 3 Hours')}" /></div>
+        <div class="admin-grid-2">
+          <div class="form-field"><label>Price Card Bottom Subtext</label><input type="text" id="t1-exp-psub" value="${escapeHTML(ex.priceSub ?? 'Print-Ready • 3 Hours')}" /></div>
+          <div class="form-field"><label>CTA Button Text</label><input type="text" id="t1-exp-cta" value="${escapeHTML(ex.ctaText)}" /></div>
+        </div>
         <div class="form-field"><label>Express Drawer Language Dropdown Options (one per line)</label><textarea id="t1-exp-langs" rows="3">${escapeHTML((ex.languages || ['English', 'Bengali (বাংলা)', 'Bilingual (English + Bengali)']).join('\n'))}</textarea></div>
-        <div id="t1-offers-list" style="display:flex;flex-direction:column;gap:var(--space-3);"></div>
       </div>
 
       <div class="admin-card">
@@ -9171,15 +9172,15 @@
                 ${['layers', 'trending', 'camera', 'code', 'cpu', 'palette', 'globe', 'zap'].map(ic => `<option value="${ic}" ${p.icon === ic ? 'selected' : ''}>${ic}</option>`).join('')}
               </select>
             </div>
-            <div class="form-field"><label>Title</label><input type="text" data-p-title="${idx}" value="${escapeHTML(p.title)}" /></div>
-            <div class="form-field"><label>Highlight Badge</label><input type="text" data-p-badge="${idx}" value="${escapeHTML(p.highlightBadge)}" /></div>
           </div>
+          <div class="form-field"><label>Title</label><input type="text" data-p-title="${idx}" value="${escapeHTML(p.title)}" /></div>
           <div class="form-field"><label>Tagline</label><input type="text" data-p-tag="${idx}" value="${escapeHTML(p.tagline)}" /></div>
+          <div class="form-field"><label>Deliverables (one per line)</label><textarea rows="4" data-p-deliv="${idx}">${escapeHTML((p.deliverables || []).join('\n'))}</textarea></div>
           <div class="admin-grid-2">
             <div class="form-field"><label>Ideal For</label><input type="text" data-p-ideal="${idx}" value="${escapeHTML(p.idealFor)}" /></div>
-            <div class="form-field"><label>CTA Button Text</label><input type="text" data-p-cta="${idx}" value="${escapeHTML(p.ctaText)}" /></div>
+            <div class="form-field"><label>Highlight Badge</label><input type="text" data-p-badge="${idx}" value="${escapeHTML(p.highlightBadge)}" /></div>
           </div>
-          <div class="form-field"><label>Deliverables (one per line)</label><textarea rows="4" data-p-deliv="${idx}">${escapeHTML((p.deliverables || []).join('\n'))}</textarea></div>
+          <div class="form-field"><label>CTA Button Text</label><input type="text" data-p-cta="${idx}" value="${escapeHTML(p.ctaText)}" /></div>
         </div>
       `).join('');
 
@@ -9269,38 +9270,33 @@
         <label class="admin-switch"><input type="checkbox" id="t9-qf-pil" ${qf.usePillarsAsOptions !== false ? 'checked' : ''} /> Include 5 Service Pillars as selectable options in Step 1</label>
         <div class="form-field"><label>Custom / Extra Service Chips (one per line)</label><textarea id="t9-qf-ext" rows="3" placeholder="e.g. Durga Puja Campaign&#10;Wedding Shoot">${escapeHTML((qf.extraServiceOptions || []).join('\n'))}</textarea></div>
 
+        <div class="form-field"><label>Step 2 Heading</label><input type="text" id="t9-qf-s2t" value="${escapeHTML(qf.step2Title)}" /></div>
         <div class="admin-grid-2">
-          <div class="form-field"><label>Step 2 Heading</label><input type="text" id="t9-qf-s2t" value="${escapeHTML(qf.step2Title)}" /></div>
-          <div class="form-field"><label>Step 3 Heading</label><input type="text" id="t9-qf-s3t" value="${escapeHTML(qf.step3Title)}" /></div>
           <div class="form-field"><label>Timeline Field Label</label><input type="text" id="t9-qf-tll" value="${escapeHTML(qf.timelineLabel)}" /></div>
           <div class="form-field"><label>Budget Field Label</label><input type="text" id="t9-qf-bgl" value="${escapeHTML(qf.budgetLabel)}" /></div>
+          <div class="form-field"><label>Preferred Timeline Dropdown Options (one per line)</label><textarea id="t9-qf-tl" rows="4">${escapeHTML((c.timelineOptions || []).join('\n'))}</textarea></div>
+          <div class="form-field"><label>Estimated Budget Dropdown Options (one per line)</label><textarea id="t9-qf-bg" rows="4">${escapeHTML((c.budgetOptions || []).join('\n'))}</textarea></div>
           <div class="form-field"><label>Brief Field Label</label><input type="text" id="t9-qf-brl" value="${escapeHTML(qf.briefLabel)}" /></div>
           <div class="form-field"><label>Brief Placeholder</label><input type="text" id="t9-qf-brp" value="${escapeHTML(qf.briefPlaceholder)}" /></div>
         </div>
-
-        <div class="admin-grid-2">
-          <div class="form-field"><label>Preferred Timeline Dropdown Options (one per line)</label><textarea id="t9-qf-tl" rows="4">${escapeHTML((c.timelineOptions || []).join('\n'))}</textarea></div>
-          <div class="form-field"><label>Estimated Budget Dropdown Options (one per line)</label><textarea id="t9-qf-bg" rows="4">${escapeHTML((c.budgetOptions || []).join('\n'))}</textarea></div>
-        </div>
+        <div class="form-field"><label>Step 3 Heading</label><input type="text" id="t9-qf-s3t" value="${escapeHTML(qf.step3Title)}" /></div>
       </div>
 
       <div class="admin-card">
-        <div class="admin-card-header"><h3 class="font-display">Socials &amp; Contact Details</h3></div>
+        <div class="admin-card-header"><h3 class="font-display">Contact Card, Map, Socials &amp; Footer</h3></div>
         <div class="admin-grid-2">
+          <div class="form-field"><label>Office Address</label><input type="text" id="t9-addr" value="${escapeHTML(c.officeAddress)}" /></div>
+          <div class="form-field"><label>Service Areas Line</label><input type="text" id="t9-areas" value="${escapeHTML(c.serviceAreas || '')}" /></div>
+          <div class="form-field"><label>Display Phone</label><input type="text" id="t9-ph" value="${escapeHTML(s.phoneDisplay)}" /></div>
+          <div class="form-field"><label>WhatsApp Number (with 91)</label><input type="text" id="t9-wa" value="${escapeHTML(s.whatsappNumber)}" /></div>
+          <div class="form-field"><label>Studio Email</label><input type="email" id="t9-em" value="${escapeHTML(s.email)}" /></div>
           <div class="form-field"><label>Instagram Handle</label><input type="text" id="t9-igh" value="${escapeHTML(s.instagramHandle)}" /></div>
           <div class="form-field"><label>Instagram URL</label><input type="text" id="t9-igu" value="${escapeHTML(s.instagramUrl)}" /></div>
-          <div class="form-field"><label>WhatsApp Number (with 91)</label><input type="text" id="t9-wa" value="${escapeHTML(s.whatsappNumber)}" /></div>
-          <div class="form-field"><label>Display Phone</label><input type="text" id="t9-ph" value="${escapeHTML(s.phoneDisplay)}" /></div>
-          <div class="form-field"><label>Studio Email</label><input type="email" id="t9-em" value="${escapeHTML(s.email)}" /></div>
           <div class="form-field"><label>Facebook URL</label><input type="text" id="t9-fb" value="${escapeHTML(s.facebookUrl)}" /></div>
           <div class="form-field"><label>Facebook Display Label</label><input type="text" id="t9-fbl" value="${escapeHTML(s.facebookLabel || '')}" /></div>
           <div class="form-field"><label>YouTube URL</label><input type="text" id="t9-yt" value="${escapeHTML(s.youtubeUrl)}" /></div>
           <div class="form-field"><label>LinkedIn URL</label><input type="text" id="t9-li" value="${escapeHTML(s.linkedinUrl)}" /></div>
           <div class="form-field"><label>Behance URL</label><input type="text" id="t9-bh" value="${escapeHTML(s.behanceUrl || '')}" /></div>
-        </div>
-        <div class="admin-grid-2">
-          <div class="form-field"><label>Office Address</label><input type="text" id="t9-addr" value="${escapeHTML(c.officeAddress)}" /></div>
-          <div class="form-field"><label>Service Areas Line</label><input type="text" id="t9-areas" value="${escapeHTML(c.serviceAreas || '')}" /></div>
         </div>
         <div class="form-field"><label>Map Embed URL</label><input type="text" id="t9-map" value="${escapeHTML(c.mapEmbedUrl)}" /></div>
         <div class="admin-grid-2">
@@ -9745,11 +9741,13 @@
         <div class="admin-grid-2">
           <div class="form-field"><label>Nav Label</label><input type="text" id="t4-nav" value="${escapeHTML(g.navLabel)}" /></div>
           <div class="form-field"><label>Section Eyebrow Label</label><input type="text" id="t4-lbl" value="${escapeHTML(g.sectionLabel)}" /></div>
-          <div class="form-field"><label>Section Title</label><input type="text" id="t4-title" value="${escapeHTML(g.sectionTitle)}" /></div>
+        </div>
+        <div class="form-field"><label>Section Title</label><input type="text" id="t4-title" value="${escapeHTML(g.sectionTitle)}" /></div>
+        <div class="form-field"><label>Section Subtitle</label><textarea id="t4-sub" rows="2">${escapeHTML(g.sectionSubtitle || '')}</textarea></div>
+        <div class="admin-grid-2">
           <div class="form-field"><label>PDF Brochure URL (optional)</label><input type="text" id="t4-pdf" value="${escapeHTML(g.brochureUrl || '')}" placeholder="https://.../brochure.pdf" /></div>
           <div class="form-field"><label>Brochure Button Label</label><input type="text" id="t4-pdfl" value="${escapeHTML(g.brochureLabel || '')}" /></div>
         </div>
-        <div class="form-field"><label>Section Subtitle</label><textarea id="t4-sub" rows="2">${escapeHTML(g.sectionSubtitle || '')}</textarea></div>
       </div>
       <div id="t4-list" style="display:flex;flex-direction:column;gap:var(--space-4);"></div>
     `;
@@ -9817,27 +9815,34 @@
       main.innerHTML = `
       <div class="admin-card">
         <div class="admin-card-header">
-          <h3 class="font-display">Bankura Creators Hub</h3>
+          <h3 class="font-display">Bankura Creators Hub — Header &amp; Viral Highlight</h3>
           <button type="button" class="btn btn-primary btn-sm" id="t5-add-sc">+ Add Showcase</button>
         </div>
         <label class="admin-switch"><input type="checkbox" id="t5-on" ${cr.enabled ? 'checked' : ''} /> Enable Creators Hub</label>
         <div class="admin-grid-2">
           <div class="form-field"><label>Nav Label</label><input type="text" id="t5-nav" value="${escapeHTML(cr.navLabel)}" /></div>
           <div class="form-field"><label>Section Eyebrow Label</label><input type="text" id="t5-lbl" value="${escapeHTML(cr.sectionLabel)}" /></div>
-          <div class="form-field"><label>Section Title</label><input type="text" id="t5-title" value="${escapeHTML(cr.sectionTitle)}" /></div>
-          <div class="form-field"><label>Highlight Metric</label><input type="text" id="t5-met" value="${escapeHTML(cr.highlightMetric)}" /></div>
         </div>
+        <div class="form-field"><label>Section Title</label><input type="text" id="t5-title" value="${escapeHTML(cr.sectionTitle)}" /></div>
         <div class="form-field"><label>Section Subtitle</label><textarea rows="2" id="t5-sub">${escapeHTML(cr.sectionSubtitle || '')}</textarea></div>
-        <div class="form-field"><label>Highlight Caption</label><textarea rows="2" id="t5-cap">${escapeHTML(cr.highlightCaption)}</textarea></div>
+        <div class="admin-grid-2">
+          <div class="form-field"><label>Highlight Metric</label><input type="text" id="t5-met" value="${escapeHTML(cr.highlightMetric)}" /></div>
+          <div class="form-field"><label>Highlight Caption</label><textarea rows="2" id="t5-cap">${escapeHTML(cr.highlightCaption)}</textarea></div>
+        </div>
+      </div>
+
+      <div id="t5-sc-list" style="display:flex;flex-direction:column;gap:var(--space-4);"></div>
+
+      <div class="admin-card">
+        <div class="admin-card-header"><h3 class="font-display">Collab Application Form</h3></div>
         <div class="admin-grid-2">
           <div class="form-field"><label>Form Badge</label><input type="text" id="t5-fbadge" value="${escapeHTML(cr.formBadge || 'JOIN COLLAB ROSTER')}" /></div>
-          <div class="form-field"><label>Form Submit Button Text</label><input type="text" id="t5-fbtn" value="${escapeHTML(cr.formSubmitText || 'Apply for Creators Hub')}" /></div>
+          <div class="form-field"><label>Collab Form Heading</label><input type="text" id="t5-ctah" value="${escapeHTML(cr.ctaHeading || '')}" /></div>
         </div>
-        <div class="form-field"><label>Collab Form Heading</label><input type="text" id="t5-ctah" value="${escapeHTML(cr.ctaHeading || '')}" /></div>
         <div class="form-field"><label>Collab Form Subtext</label><textarea rows="2" id="t5-ctas">${escapeHTML(cr.ctaSubtext || '')}</textarea></div>
-        <div class="form-field"><label>Collab Roles (one per line)</label><textarea rows="4" id="t5-roles">${escapeHTML((cr.roles || []).join('\n'))}</textarea></div>
+        <div class="form-field"><label>Collab Roles Dropdown (one per line)</label><textarea rows="4" id="t5-roles">${escapeHTML((cr.roles || []).join('\n'))}</textarea></div>
+        <div class="form-field"><label>Form Submit Button Text</label><input type="text" id="t5-fbtn" value="${escapeHTML(cr.formSubmitText || 'Apply for Creators Hub')}" /></div>
       </div>
-      <div id="t5-sc-list" style="display:flex;flex-direction:column;gap:var(--space-4);"></div>
     `;
       H.bindInput(document.getElementById('t5-on'), v => cr.enabled = v);
       H.bindInput(document.getElementById('t5-nav'), v => cr.navLabel = v);
@@ -9905,10 +9910,10 @@
         <div class="admin-grid-2">
           <div class="form-field"><label>Nav Label</label><input type="text" id="t6-nav" value="${escapeHTML(ig.navLabel)}" /></div>
           <div class="form-field"><label>Section Eyebrow Label</label><input type="text" id="t6-lbl" value="${escapeHTML(ig.sectionLabel)}" /></div>
-          <div class="form-field"><label>Section Title</label><input type="text" id="t6-title" value="${escapeHTML(ig.sectionTitle)}" /></div>
-          <div class="form-field"><label>Profile CTA Label</label><input type="text" id="t6-cta" value="${escapeHTML(ig.profileCtaLabel)}" /></div>
         </div>
+        <div class="form-field"><label>Section Title</label><input type="text" id="t6-title" value="${escapeHTML(ig.sectionTitle)}" /></div>
         <div class="form-field"><label>Section Subtitle</label><textarea rows="2" id="t6-sub">${escapeHTML(ig.sectionSubtitle || '')}</textarea></div>
+        <div class="form-field"><label>Profile CTA Label</label><input type="text" id="t6-cta" value="${escapeHTML(ig.profileCtaLabel)}" /></div>
       </div>
       <div id="t6-posts-list" style="display:flex;flex-direction:column;gap:var(--space-4);"></div>
     `;
@@ -9963,7 +9968,67 @@
       });
     };
 
-    /* ─── TAB 7: INSIGHTS / BLOG MANAGER + RICH TEXT EDITOR ─── */
+    /* ─── TAB 7: TESTIMONIALS (CLIENT VOICES) ─── */
+    window.ADMIN_TAB_RENDERERS.testimonials = function renderTabTestimonials(main, draft) {
+      const tm = draft.testimonials;
+      const H = AdminHelpers;
+      if (!Array.isArray(tm.items)) tm.items = [];
+      main.innerHTML = `
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3 class="font-display">Testimonials (Client Voices)</h3>
+          <button type="button" class="btn btn-primary btn-sm" id="t7-add-tm">+ Add Testimonial</button>
+        </div>
+        <label class="admin-switch"><input type="checkbox" id="t7-tm-on" ${tm.enabled ? 'checked' : ''} /> Enable Testimonials Section</label>
+        <div class="admin-grid-2">
+          <div class="form-field"><label>Eyebrow Label</label><input type="text" id="t7-tm-lbl" value="${escapeHTML(tm.sectionLabel || '')}" /></div>
+          <div class="form-field"><label>Section Title</label><input type="text" id="t7-tm-title" value="${escapeHTML(tm.sectionTitle || '')}" /></div>
+        </div>
+      </div>
+      <div id="t7-tm-list" style="display:flex;flex-direction:column;gap:var(--space-3);"></div>
+    `;
+      H.bindInput(document.getElementById('t7-tm-on'), v => tm.enabled = v);
+      H.bindInput(document.getElementById('t7-tm-lbl'), v => tm.sectionLabel = v);
+      H.bindInput(document.getElementById('t7-tm-title'), v => tm.sectionTitle = v);
+      const tmWrap = document.getElementById('t7-tm-list');
+      const drawTm = () => {
+        tmWrap.innerHTML = tm.items.map((item, idx) => `
+        <div class="admin-item-card">
+          <div class="admin-item-top">
+            <strong data-tm-hdr="${idx}">${escapeHTML(item.author || 'Client')}${item.role ? ' · ' + escapeHTML(item.role) : ''}</strong>
+            <div class="admin-item-actions">
+              <label class="admin-switch" style="min-height:36px;"><input type="checkbox" data-tm-v="${idx}" ${item.visible !== false ? 'checked' : ''} /> Visible</label>
+              <button type="button" class="admin-mini-btn" data-tm-mv="${idx}:-1" ${idx === 0 ? 'disabled' : ''}>↑</button>
+              <button type="button" class="admin-mini-btn" data-tm-mv="${idx}:1" ${idx === tm.items.length - 1 ? 'disabled' : ''}>↓</button>
+              <button type="button" class="admin-mini-btn danger" data-tm-del="${idx}">Delete</button>
+            </div>
+          </div>
+          <div class="admin-grid-3">
+            <div class="form-field"><label>Author</label><input type="text" data-tm-a="${idx}" value="${escapeHTML(item.author || '')}" /></div>
+            <div class="form-field"><label>Role / Company</label><input type="text" data-tm-r="${idx}" value="${escapeHTML(item.role || '')}" /></div>
+            <div class="form-field"><label>Star Rating</label><select data-tm-rt="${idx}">${[5,4,3,2,1].map(n => `<option value="${n}" ${Number(item.rating ?? 5) === n ? 'selected' : ''}>${'★'.repeat(n)} (${n}/5)</option>`).join('')}</select></div>
+          </div>
+          <div class="form-field"><label>Quote</label><textarea rows="2" data-tm-q="${idx}">${escapeHTML(item.quote || '')}</textarea></div>
+        </div>
+      `).join('');
+        const syncTmHdr = (idx) => {
+          const h = tmWrap.querySelector(`[data-tm-hdr="${idx}"]`);
+          const item = tm.items[idx];
+          if (h && item) h.textContent = `${item.author || 'Client'}${item.role ? ' · ' + item.role : ''}`;
+        };
+        tmWrap.querySelectorAll('[data-tm-a]').forEach(el => H.bindInput(el, v => { const i = Number(el.dataset.tmA); tm.items[i].author = v; syncTmHdr(i); }));
+        tmWrap.querySelectorAll('[data-tm-r]').forEach(el => H.bindInput(el, v => { const i = Number(el.dataset.tmR); tm.items[i].role = v; syncTmHdr(i); }));
+        tmWrap.querySelectorAll('[data-tm-rt]').forEach(el => H.bindInput(el, v => tm.items[el.dataset.tmRt].rating = Number(v) || 5));
+        tmWrap.querySelectorAll('[data-tm-q]').forEach(el => H.bindInput(el, v => tm.items[el.dataset.tmQ].quote = v));
+        tmWrap.querySelectorAll('[data-tm-v]').forEach(el => H.bindInput(el, v => tm.items[el.dataset.tmV].visible = v));
+        tmWrap.querySelectorAll('[data-tm-mv]').forEach(el => el.addEventListener('click', () => { const [i, d] = el.dataset.tmMv.split(':').map(Number); H.moveItem(tm.items, i, d); drawTm(); }));
+        tmWrap.querySelectorAll('[data-tm-del]').forEach(el => el.addEventListener('click', () => { tm.items.splice(Number(el.dataset.tmDel), 1); markAdminDirty(); drawTm(); }));
+      };
+      drawTm();
+      document.getElementById('t7-add-tm')?.addEventListener('click', () => { tm.items.unshift({ id: H.uid('tm'), visible: true, quote: '', author: 'Client Name', role: 'Company', rating: 5 }); markAdminDirty(); drawTm(); });
+    };
+
+    /* ─── TAB 8: INSIGHTS / BLOG MANAGER + RICH TEXT EDITOR ─── */
     window.ADMIN_TAB_RENDERERS.blog = function renderTabBlog(main, draft) {
       const b = draft.blog;
       const H = AdminHelpers;
@@ -10048,14 +10113,13 @@
       });
     };
 
-    /* ─── TAB 8: ABOUT, TEAM, TESTIMONIALS & CAREERS ─── */
+    /* ─── TAB 9: ABOUT, TEAM & JOBS ─── */
     window.ADMIN_TAB_RENDERERS.about = function renderTabAbout(main, draft) {
-      const ab = draft.about, tm = draft.testimonials, ca = draft.careers;
+      const ab = draft.about, ca = draft.careers;
       const H = AdminHelpers;
       if (!Array.isArray(ab.heads)) ab.heads = [];
       if (!Array.isArray(ab.crew)) ab.crew = [];
       if (!Array.isArray(ab.cities)) ab.cities = [];
-      if (!Array.isArray(tm.items)) tm.items = [];
       if (!Array.isArray(ca.openings)) ca.openings = [];
 
       main.innerHTML = `
@@ -10068,10 +10132,6 @@
         </div>
         <div class="form-field"><label>Section Title</label><input type="text" id="t8-ab-title" value="${escapeHTML(ab.sectionTitle || '')}" /></div>
         <div class="form-field"><label>Agency Manifesto</label><div id="t8-manifesto-rte"></div></div>
-        <div class="admin-grid-2">
-          <div class="form-field"><label>Heads Group Heading</label><input type="text" id="t8-heads-hdr" value="${escapeHTML(ab.headsHeading || '')}" /></div>
-          <div class="form-field"><label>Crew Group Heading</label><input type="text" id="t8-crew-hdr" value="${escapeHTML(ab.crewHeading || '')}" /></div>
-        </div>
       </div>
 
       <div class="admin-card">
@@ -10092,6 +10152,7 @@
           <h3 class="font-display">Heads (Leadership)</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="t8-add-head">+ Add Head</button>
         </div>
+        <div class="form-field"><label>Heads Section Heading</label><input type="text" id="t8-heads-hdr" value="${escapeHTML(ab.headsHeading || '')}" /></div>
         <div id="t8-heads-list" style="display:flex;flex-direction:column;gap:var(--space-3);"></div>
       </div>
 
@@ -10100,21 +10161,9 @@
           <h3 class="font-display">Creative &amp; Production Crew</h3>
           <button type="button" class="btn btn-secondary btn-sm" id="t8-add-crew">+ Add Crew Member</button>
         </div>
+        <div class="form-field"><label>Crew Section Heading</label><input type="text" id="t8-crew-hdr" value="${escapeHTML(ab.crewHeading || '')}" /></div>
         <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:var(--space-3);">Optional photo displays inside the existing 48px circular avatar; leave blank to show initials.</p>
         <div id="t8-crew-list" style="display:flex;flex-direction:column;gap:var(--space-3);"></div>
-      </div>
-
-      <div class="admin-card">
-        <div class="admin-card-header">
-          <h3 class="font-display">Testimonials</h3>
-          <button type="button" class="btn btn-secondary btn-sm" id="t8-add-tm">+ Add Testimonial</button>
-        </div>
-        <label class="admin-switch"><input type="checkbox" id="t8-tm-on" ${tm.enabled ? 'checked' : ''} /> Enable Testimonials</label>
-        <div class="admin-grid-2">
-          <div class="form-field"><label>Eyebrow Label</label><input type="text" id="t8-tm-lbl" value="${escapeHTML(tm.sectionLabel || '')}" /></div>
-          <div class="form-field"><label>Section Title</label><input type="text" id="t8-tm-title" value="${escapeHTML(tm.sectionTitle || '')}" /></div>
-        </div>
-        <div id="t8-tm-list" style="display:flex;flex-direction:column;gap:var(--space-3);"></div>
       </div>
 
       <div class="admin-card">
@@ -10294,47 +10343,6 @@
         ab.crew.push({ id: H.uid('cw'), visible: true, name: 'New Member', role: 'Creative & Production', avatar: '' });
         markAdminDirty(); drawCrew();
       });
-
-      // Testimonials
-      H.bindInput(document.getElementById('t8-tm-on'), v => tm.enabled = v);
-      H.bindInput(document.getElementById('t8-tm-lbl'), v => tm.sectionLabel = v);
-      H.bindInput(document.getElementById('t8-tm-title'), v => tm.sectionTitle = v);
-      const tmWrap = document.getElementById('t8-tm-list');
-      const drawTm = () => {
-        tmWrap.innerHTML = tm.items.map((item, idx) => `
-        <div class="admin-item-card">
-          <div class="admin-item-top">
-            <strong data-tm-hdr="${idx}">${escapeHTML(item.author || 'Client')}${item.role ? ' · ' + escapeHTML(item.role) : ''}</strong>
-            <div class="admin-item-actions">
-              <label class="admin-switch" style="min-height:36px;"><input type="checkbox" data-tm-v="${idx}" ${item.visible !== false ? 'checked' : ''} /> Visible</label>
-              <button type="button" class="admin-mini-btn" data-tm-mv="${idx}:-1" ${idx === 0 ? 'disabled' : ''}>↑</button>
-              <button type="button" class="admin-mini-btn" data-tm-mv="${idx}:1" ${idx === tm.items.length - 1 ? 'disabled' : ''}>↓</button>
-              <button type="button" class="admin-mini-btn danger" data-tm-del="${idx}">Delete</button>
-            </div>
-          </div>
-          <div class="admin-grid-3">
-            <div class="form-field"><label>Author</label><input type="text" data-tm-a="${idx}" value="${escapeHTML(item.author || '')}" /></div>
-            <div class="form-field"><label>Role / Company</label><input type="text" data-tm-r="${idx}" value="${escapeHTML(item.role || '')}" /></div>
-            <div class="form-field"><label>Star Rating</label><select data-tm-rt="${idx}">${[5,4,3,2,1].map(n => `<option value="${n}" ${Number(item.rating ?? 5) === n ? 'selected' : ''}>${'★'.repeat(n)} (${n}/5)</option>`).join('')}</select></div>
-          </div>
-          <div class="form-field"><label>Quote</label><textarea rows="2" data-tm-q="${idx}">${escapeHTML(item.quote || '')}</textarea></div>
-        </div>
-      `).join('');
-        const syncTmHdr = (idx) => {
-          const h = tmWrap.querySelector(`[data-tm-hdr="${idx}"]`);
-          const item = tm.items[idx];
-          if (h && item) h.textContent = `${item.author || 'Client'}${item.role ? ' · ' + item.role : ''}`;
-        };
-        tmWrap.querySelectorAll('[data-tm-a]').forEach(el => H.bindInput(el, v => { const i = Number(el.dataset.tmA); tm.items[i].author = v; syncTmHdr(i); }));
-        tmWrap.querySelectorAll('[data-tm-r]').forEach(el => H.bindInput(el, v => { const i = Number(el.dataset.tmR); tm.items[i].role = v; syncTmHdr(i); }));
-        tmWrap.querySelectorAll('[data-tm-rt]').forEach(el => H.bindInput(el, v => tm.items[el.dataset.tmRt].rating = Number(v) || 5));
-        tmWrap.querySelectorAll('[data-tm-q]').forEach(el => H.bindInput(el, v => tm.items[el.dataset.tmQ].quote = v));
-        tmWrap.querySelectorAll('[data-tm-v]').forEach(el => H.bindInput(el, v => tm.items[el.dataset.tmV].visible = v));
-        tmWrap.querySelectorAll('[data-tm-mv]').forEach(el => el.addEventListener('click', () => { const [i, d] = el.dataset.tmMv.split(':').map(Number); H.moveItem(tm.items, i, d); drawTm(); }));
-        tmWrap.querySelectorAll('[data-tm-del]').forEach(el => el.addEventListener('click', () => { tm.items.splice(Number(el.dataset.tmDel), 1); markAdminDirty(); drawTm(); }));
-      };
-      drawTm();
-      document.getElementById('t8-add-tm')?.addEventListener('click', () => { tm.items.unshift({ id: H.uid('tm'), visible: true, quote: '', author: 'Client Name', role: 'Company', rating: 5 }); markAdminDirty(); drawTm(); });
 
       // Careers
       H.bindInput(document.getElementById('t8-ca-on'), v => ca.enabled = v);
