@@ -152,6 +152,7 @@
       --accent-secondary: #8B5CF6;
       --accent-pop: #FF4D6D;
       --accent-whatsapp: #25D366;
+      --accent-on-primary: #09090D;
 
       /* Borders & Shadows */
       --border-subtle: rgba(255, 255, 255, 0.10);
@@ -296,6 +297,115 @@
       --accent-secondary: #A50E2D;
       --accent-pop: #8B6914;
       --border-glow: rgba(139, 115, 85, 0.35);
+      --accent-on-primary: #FFFFFF;
+    }
+
+    /* Preset: Emerald Luxe — Luminous Jade & Champagne Gold */
+    [data-preset="emerald-luxe"] {
+      --accent-primary: #34D399;
+      --accent-secondary: #EAB308;
+      --accent-pop: #38BDF8;
+      --border-glow: rgba(52, 211, 153, 0.42);
+      --shadow-glow: 0 0 32px rgba(52, 211, 153, 0.22);
+    }
+
+    [data-theme="light"][data-preset="emerald-luxe"] {
+      --accent-primary: #059669;
+      --accent-secondary: #B45309;
+      --accent-pop: #0284C7;
+      --border-glow: rgba(5, 150, 105, 0.35);
+      --shadow-glow: 0 0 24px rgba(5, 150, 105, 0.18);
+      --accent-on-primary: #FFFFFF;
+    }
+
+    /* Preset: Cobalt Prism — Electric Blue & Coral Pink */
+    [data-preset="cobalt-prism"] {
+      --accent-primary: #60A5FA;
+      --accent-secondary: #F472B6;
+      --accent-pop: #FB7185;
+      --border-glow: rgba(96, 165, 250, 0.42);
+      --shadow-glow: 0 0 32px rgba(96, 165, 250, 0.22);
+    }
+
+    [data-theme="light"][data-preset="cobalt-prism"] {
+      --accent-primary: #2563EB;
+      --accent-secondary: #DB2777;
+      --accent-pop: #E11D48;
+      --border-glow: rgba(37, 99, 235, 0.35);
+      --shadow-glow: 0 0 24px rgba(37, 99, 235, 0.18);
+      --accent-on-primary: #FFFFFF;
+    }
+
+    /* Preset: Sunset Terracotta — Warm Amber Peach & Plum */
+    [data-preset="sunset-terracotta"] {
+      --accent-primary: #FB923C;
+      --accent-secondary: #C084FC;
+      --accent-pop: #F43F5E;
+      --border-glow: rgba(251, 146, 60, 0.42);
+      --shadow-glow: 0 0 32px rgba(251, 146, 60, 0.22);
+    }
+
+    [data-theme="light"][data-preset="sunset-terracotta"] {
+      --accent-primary: #EA580C;
+      --accent-secondary: #9333EA;
+      --accent-pop: #E11D48;
+      --border-glow: rgba(234, 88, 12, 0.35);
+      --shadow-glow: 0 0 24px rgba(234, 88, 12, 0.18);
+      --accent-on-primary: #FFFFFF;
+    }
+
+    /* Preset: Rose Quartz — Blush Pink & Periwinkle Indigo */
+    [data-preset="rose-quartz"] {
+      --accent-primary: #F472B6;
+      --accent-secondary: #818CF8;
+      --accent-pop: #FBBF24;
+      --border-glow: rgba(244, 114, 182, 0.42);
+      --shadow-glow: 0 0 32px rgba(244, 114, 182, 0.22);
+    }
+
+    [data-theme="light"][data-preset="rose-quartz"] {
+      --accent-primary: #DB2777;
+      --accent-secondary: #4F46E5;
+      --accent-pop: #D97706;
+      --border-glow: rgba(219, 39, 119, 0.35);
+      --shadow-glow: 0 0 24px rgba(219, 39, 119, 0.18);
+      --accent-on-primary: #FFFFFF;
+    }
+
+    /* Preset: Citrine Electric — Acid Lime & Teal */
+    [data-preset="citrine-lime"] {
+      --accent-primary: #A3E635;
+      --accent-secondary: #2DD4BF;
+      --accent-pop: #FB923C;
+      --border-glow: rgba(163, 230, 53, 0.42);
+      --shadow-glow: 0 0 32px rgba(163, 230, 53, 0.22);
+    }
+
+    [data-theme="light"][data-preset="citrine-lime"] {
+      --accent-primary: #4D7C0F;
+      --accent-secondary: #0F766E;
+      --accent-pop: #C2410C;
+      --border-glow: rgba(77, 124, 15, 0.35);
+      --shadow-glow: 0 0 24px rgba(77, 124, 15, 0.18);
+      --accent-on-primary: #FFFFFF;
+    }
+
+    /* Preset: Monolith Ivory — Stark Monochrome & Signal Red */
+    [data-preset="monolith-crimson"] {
+      --accent-primary: #F4F4F5;
+      --accent-secondary: #EF4444;
+      --accent-pop: #F59E0B;
+      --border-glow: rgba(244, 244, 245, 0.38);
+      --shadow-glow: 0 0 28px rgba(239, 68, 68, 0.22);
+    }
+
+    [data-theme="light"][data-preset="monolith-crimson"] {
+      --accent-primary: #18181B;
+      --accent-secondary: #DC2626;
+      --accent-pop: #D97706;
+      --border-glow: rgba(24, 24, 27, 0.30);
+      --shadow-glow: 0 0 22px rgba(220, 38, 38, 0.16);
+      --accent-on-primary: #FFFFFF;
     }
 
     /* @@ANCHOR:CSS_BRAND_PRESETS_END */
@@ -643,13 +753,13 @@
 
     .btn-primary {
       background: var(--accent-primary);
-      color: #09090D;
-      box-shadow: 0 4px 20px rgba(245, 183, 59, 0.35);
+      color: var(--accent-on-primary, #09090D);
+      box-shadow: 0 4px 20px var(--border-glow);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(245, 183, 59, 0.5);
+      box-shadow: 0 8px 28px var(--border-glow);
       opacity: 1;
     }
 
@@ -8898,6 +9008,12 @@
               <option value="bengal-festive" ${m.colorPreset === 'bengal-festive' ? 'selected' : ''}>Bengal Festive (Vermilion &amp; Marigold)</option>
               <option value="cyber-studio" ${m.colorPreset === 'cyber-studio' ? 'selected' : ''}>Cyber Studio (Cyan &amp; Magenta)</option>
               <option value="noir-editorial" ${m.colorPreset === 'noir-editorial' ? 'selected' : ''}>Noir Editorial (Champagne &amp; Crimson)</option>
+              <option value="emerald-luxe" ${m.colorPreset === 'emerald-luxe' ? 'selected' : ''}>Emerald Luxe (Jade &amp; Champagne)</option>
+              <option value="cobalt-prism" ${m.colorPreset === 'cobalt-prism' ? 'selected' : ''}>Cobalt Prism (Electric Blue &amp; Coral)</option>
+              <option value="sunset-terracotta" ${m.colorPreset === 'sunset-terracotta' ? 'selected' : ''}>Sunset Terracotta (Amber Peach &amp; Plum)</option>
+              <option value="rose-quartz" ${m.colorPreset === 'rose-quartz' ? 'selected' : ''}>Rose Quartz (Blush Pink &amp; Indigo)</option>
+              <option value="citrine-lime" ${m.colorPreset === 'citrine-lime' ? 'selected' : ''}>Citrine Electric (Acid Lime &amp; Teal)</option>
+              <option value="monolith-crimson" ${m.colorPreset === 'monolith-crimson' ? 'selected' : ''}>Monolith Ivory (Monochrome &amp; Red)</option>
             </select>
           </div>
         </div>
