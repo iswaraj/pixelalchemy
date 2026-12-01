@@ -585,6 +585,53 @@
       overflow-x: clip;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(130, 128, 150, 0.34) transparent;
+    }
+
+    /* Integrated Sleek Scrollbars Across Modals, Drawers, Page & Admin */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(130, 128, 150, 0.34) transparent;
+    }
+
+    :is([data-theme="light"], [data-theme="linen-cream"]) * {
+      scrollbar-color: rgba(71, 70, 87, 0.28) transparent;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(130, 128, 150, 0.34);
+      border-radius: 999px;
+      transition: background 150ms ease;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-primary);
+    }
+
+    :is([data-theme="light"], [data-theme="linen-cream"]) ::-webkit-scrollbar-thumb {
+      background: rgba(71, 70, 87, 0.28);
+    }
+
+    :is([data-theme="light"], [data-theme="linen-cream"]) ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-primary);
+    }
+
+    .admin-sidebar {
+      scrollbar-width: none;
+    }
+
+    .admin-sidebar::-webkit-scrollbar {
+      display: none;
     }
 
     body {
@@ -1331,10 +1378,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: var(--space-4);
+      padding: var(--space-2);
       opacity: 0;
       pointer-events: none;
       transition: opacity var(--transition-slow);
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        padding: var(--space-4);
+      }
     }
 
     .modal-backdrop.open {
@@ -1350,10 +1403,24 @@
       width: 100%;
       max-width: 680px;
       max-height: 90vh;
+      max-height: 90dvh;
+      overflow-x: hidden;
       overflow-y: auto;
       overscroll-behavior: contain;
+      scrollbar-gutter: stable;
       transform: translateY(24px) scale(0.98);
       transition: transform var(--transition-slow);
+    }
+
+    .modal-panel::-webkit-scrollbar,
+    .drawer-panel::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .modal-panel::-webkit-scrollbar-track,
+    .drawer-panel::-webkit-scrollbar-track {
+      background: transparent;
+      margin-block: 12px;
     }
 
     .modal-backdrop.open .modal-panel {
@@ -3485,13 +3552,20 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: var(--space-4);
-      padding: var(--space-5) var(--space-6);
+      gap: var(--space-3);
+      padding: var(--space-4);
       border-bottom: 1px solid var(--border-subtle);
       position: sticky;
       top: 0;
       background: var(--bg-surface);
       z-index: 10;
+    }
+
+    @media (min-width: 640px) {
+      .lb-header {
+        gap: var(--space-4);
+        padding: var(--space-5) var(--space-6);
+      }
     }
 
     .lb-header-info {
@@ -3542,10 +3616,18 @@
     }
 
     .lb-body {
-      padding: var(--space-6);
+      padding: var(--space-4);
       display: flex;
       flex-direction: column;
-      gap: var(--space-6);
+      gap: var(--space-5);
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .lb-body {
+        padding: var(--space-6);
+        gap: var(--space-6);
+      }
     }
 
     /* Carousel */
@@ -3631,21 +3713,27 @@
     /* 9:16 Vertical Reel Frame */
     .lb-reel-layout {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-6);
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
       align-items: start;
+      min-width: 0;
+    }
+
+    .lb-reel-layout > * {
+      min-width: 0;
     }
 
     @media (min-width: 768px) {
       .lb-reel-layout {
-        grid-template-columns: 300px 1fr;
+        grid-template-columns: minmax(0, 336px) minmax(0, 1fr);
+        gap: var(--space-6);
       }
     }
 
     .lb-reel-frame {
       position: relative;
       width: 100%;
-      max-width: 320px;
+      max-width: 336px;
       margin-inline: auto;
       aspect-ratio: 9/16;
       border-radius: var(--radius-xl);
@@ -3653,6 +3741,28 @@
       background: #09090D;
       border: 2px solid var(--border-glow);
       box-shadow: var(--shadow-glow);
+    }
+
+    .lb-reel-frame.is-embedded {
+      aspect-ratio: auto;
+      max-width: 100%;
+      min-height: 540px;
+      height: auto;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .lb-reel-frame.is-embedded.ig-loaded {
+      min-height: 0;
+    }
+
+    .lb-reel-frame iframe,
+    .ig-card-frame iframe {
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      display: block;
     }
 
     .lb-reel-frame img {
@@ -3741,9 +3851,15 @@
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-3);
-      padding: var(--space-5) var(--space-6);
+      padding: var(--space-4);
       border-top: 1px solid var(--border-subtle);
       background: var(--bg-elevated);
+    }
+
+    @media (min-width: 640px) {
+      .lb-footer {
+        padding: var(--space-5) var(--space-6);
+      }
     }
 
     /* ─── CORPORATE GIFTING CATALOGUE ─── */
@@ -7564,12 +7680,36 @@
           });
         }
 
-        // Lazy Instagram Reel Embed inside 9:16 frame
+        // Lazy Instagram Reel Embed inside responsive container (no inner cut scrollbar)
         document.getElementById('lb-load-reel-embed')?.addEventListener('click', () => {
           const frame = document.getElementById('lb-reel-frame');
           if (!frame) return;
-          frame.innerHTML = `<blockquote class="instagram-media" data-instgrm-permalink="${escapeHTML(cleanReel)}" data-instgrm-version="14" style="margin:0;width:100%;height:100%;"></blockquote>`;
-          frame.style.overflowY = 'auto';
+          frame.classList.add('is-embedded');
+          frame.style.overflowY = '';
+          frame.innerHTML = `
+            <div class="ig-ghost" aria-hidden="true" data-no-translate="true">
+              <div class="ig-ghost-head">
+                <div class="ig-ghost-av ig-ghost-shimmer"></div>
+                <div class="ig-ghost-lines">
+                  <div class="ig-ghost-bar ig-ghost-shimmer" style="width:48%;"></div>
+                  <div class="ig-ghost-bar ig-ghost-shimmer" style="width:30%;height:8px;"></div>
+                </div>
+              </div>
+              <div class="ig-ghost-media ig-ghost-shimmer"></div>
+              <div class="ig-ghost-bar ig-ghost-shimmer" style="width:65%;"></div>
+            </div>
+            <blockquote class="instagram-media" data-instgrm-permalink="${escapeHTML(cleanReel)}" data-instgrm-version="14" style="margin:0;width:100%;max-width:100%;"></blockquote>
+          `;
+          const settleReel = () => {
+            const ifr = frame.querySelector('iframe');
+            if (!ifr || frame.classList.contains('ig-loaded')) return;
+            const mark = () => frame.classList.add('ig-loaded');
+            ifr.addEventListener('load', mark, { once: true });
+            setTimeout(mark, 2600);
+          };
+          const obs = new MutationObserver(() => settleReel());
+          obs.observe(frame, { childList: true, subtree: true });
+          setTimeout(() => { obs.disconnect(); frame.classList.add('ig-loaded'); }, 9000);
           ensureInstagramEmbedScript();
         });
 
