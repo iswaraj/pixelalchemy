@@ -192,16 +192,17 @@
       --space-24: 6rem;
       /* 96px */
 
-      /* Border Radius */
-      --radius-sm: 0.375rem;
-      /* 6px */
-      --radius-md: 0.75rem;
+      /* Border Radius (Tailored Studio Geometry) */
+      --radius-sm: 0.25rem;
+      /* 4px */
+      --radius-md: 0.5rem;
+      /* 8px */
+      --radius-lg: 0.75rem;
       /* 12px */
-      --radius-lg: 1.25rem;
-      /* 20px */
-      --radius-xl: 2rem;
-      /* 32px */
-      --radius-pill: 999px;
+      --radius-xl: 1rem;
+      /* 16px */
+      --radius-pill: 0.625rem;
+      /* 10px */
 
       /* Transition */
       --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -225,7 +226,7 @@
     /* @@ANCHOR:CSS_TOKENS_END */
 
     /* @@ANCHOR:CSS_LIGHT_MODE_START */
-    /* ─── 2. LIGHT MODE "Gallery Crisp" ─── */
+    /* ─── 2. LIGHT & SURFACE THEME PALETTES ─── */
     [data-theme="light"] {
       --bg-page: #FAF9F5;
       --bg-surface: #FFFFFF;
@@ -246,6 +247,54 @@
       --shadow-glow: 0 0 24px rgba(201, 132, 10, 0.18);
     }
 
+    /* Editorial Warm Alabaster / Linen (Classy Light) */
+    [data-theme="linen-cream"] {
+      --bg-page: #F5EFE6;
+      --bg-surface: #FCF9F4;
+      --bg-elevated: #EAE1D3;
+      --bg-glass: rgba(252, 249, 244, 0.85);
+
+      --text-primary: #1C1814;
+      --text-secondary: #4E463E;
+      --text-muted: #766D63;
+
+      --accent-primary: #9E6B1E;
+      --accent-secondary: #5B21B6;
+      --accent-pop: #BE123C;
+      --accent-on-primary: #FFFFFF;
+
+      --border-subtle: rgba(28, 24, 20, 0.11);
+      --border-glow: rgba(158, 107, 30, 0.35);
+      --shadow-card: 0 14px 36px rgba(28, 24, 20, 0.07), 0 0 0 1px rgba(28, 24, 20, 0.06);
+      --shadow-glow: 0 0 24px rgba(158, 107, 30, 0.16);
+    }
+
+    /* Midnight Sapphire Navy (Classy Deep Dark) */
+    [data-theme="midnight-navy"] {
+      --bg-page: #070B14;
+      --bg-surface: #0D1526;
+      --bg-elevated: #142038;
+      --bg-glass: rgba(13, 21, 38, 0.78);
+
+      --text-primary: #F4F7FC;
+      --text-secondary: #B4C0D4;
+      --text-muted: #7C8CA8;
+      --border-subtle: rgba(226, 232, 240, 0.11);
+    }
+
+    /* Smoked Espresso Charcoal (Classy Warm Dark) */
+    [data-theme="warm-espresso"] {
+      --bg-page: #0F0C0A;
+      --bg-surface: #181310;
+      --bg-elevated: #231C17;
+      --bg-glass: rgba(24, 19, 16, 0.78);
+
+      --text-primary: #FAF5EF;
+      --text-secondary: #C8BDB1;
+      --text-muted: #8E8377;
+      --border-subtle: rgba(250, 245, 239, 0.11);
+    }
+
     /* @@ANCHOR:CSS_LIGHT_MODE_END */
 
     /* @@ANCHOR:CSS_BRAND_PRESETS_START */
@@ -260,11 +309,12 @@
       --shadow-glow: 0 0 32px rgba(232, 66, 42, 0.22);
     }
 
-    [data-theme="light"][data-preset="bengal-festive"] {
+    :is([data-theme="light"], [data-theme="linen-cream"])[data-preset="bengal-festive"] {
       --accent-primary: #C4351E;
       --accent-secondary: #D4891A;
       --accent-pop: #E55C26;
       --border-glow: rgba(196, 53, 30, 0.35);
+      --accent-on-primary: #FFFFFF;
     }
 
     /* Preset: Cyber Studio — Neon Cyan & Magenta */
@@ -276,11 +326,12 @@
       --shadow-glow: 0 0 32px rgba(0, 245, 255, 0.22);
     }
 
-    [data-theme="light"][data-preset="cyber-studio"] {
+    :is([data-theme="light"], [data-theme="linen-cream"])[data-preset="cyber-studio"] {
       --accent-primary: #0094A8;
       --accent-secondary: #9B00C9;
       --accent-pop: #208A00;
       --border-glow: rgba(0, 148, 168, 0.35);
+      --accent-on-primary: #FFFFFF;
     }
 
     /* Preset: Noir Editorial — Champagne Silver & Crimson */
@@ -292,7 +343,7 @@
       --shadow-glow: 0 0 32px rgba(212, 197, 169, 0.22);
     }
 
-    [data-theme="light"][data-preset="noir-editorial"] {
+    :is([data-theme="light"], [data-theme="linen-cream"])[data-preset="noir-editorial"] {
       --accent-primary: #8B7355;
       --accent-secondary: #A50E2D;
       --accent-pop: #8B6914;
@@ -309,7 +360,7 @@
       --shadow-glow: 0 0 32px rgba(52, 211, 153, 0.22);
     }
 
-    [data-theme="light"][data-preset="emerald-luxe"] {
+    :is([data-theme="light"], [data-theme="linen-cream"])[data-preset="emerald-luxe"] {
       --accent-primary: #059669;
       --accent-secondary: #B45309;
       --accent-pop: #0284C7;
@@ -327,7 +378,7 @@
       --shadow-glow: 0 0 32px rgba(96, 165, 250, 0.22);
     }
 
-    [data-theme="light"][data-preset="cobalt-prism"] {
+    :is([data-theme="light"], [data-theme="linen-cream"])[data-preset="cobalt-prism"] {
       --accent-primary: #2563EB;
       --accent-secondary: #DB2777;
       --accent-pop: #E11D48;
@@ -345,7 +396,7 @@
       --shadow-glow: 0 0 32px rgba(251, 146, 60, 0.22);
     }
 
-    [data-theme="light"][data-preset="sunset-terracotta"] {
+    :is([data-theme="light"], [data-theme="linen-cream"])[data-preset="sunset-terracotta"] {
       --accent-primary: #EA580C;
       --accent-secondary: #9333EA;
       --accent-pop: #E11D48;
@@ -363,7 +414,7 @@
       --shadow-glow: 0 0 32px rgba(244, 114, 182, 0.22);
     }
 
-    [data-theme="light"][data-preset="rose-quartz"] {
+    :is([data-theme="light"], [data-theme="linen-cream"])[data-preset="rose-quartz"] {
       --accent-primary: #DB2777;
       --accent-secondary: #4F46E5;
       --accent-pop: #D97706;
@@ -381,7 +432,7 @@
       --shadow-glow: 0 0 32px rgba(163, 230, 53, 0.22);
     }
 
-    [data-theme="light"][data-preset="citrine-lime"] {
+    :is([data-theme="light"], [data-theme="linen-cream"])[data-preset="citrine-lime"] {
       --accent-primary: #4D7C0F;
       --accent-secondary: #0F766E;
       --accent-pop: #C2410C;
@@ -399,12 +450,120 @@
       --shadow-glow: 0 0 28px rgba(239, 68, 68, 0.22);
     }
 
-    [data-theme="light"][data-preset="monolith-crimson"] {
+    :is([data-theme="light"], [data-theme="linen-cream"])[data-preset="monolith-crimson"] {
       --accent-primary: #18181B;
       --accent-secondary: #DC2626;
       --accent-pop: #D97706;
       --border-glow: rgba(24, 24, 27, 0.30);
       --shadow-glow: 0 0 22px rgba(220, 38, 38, 0.16);
+      --accent-on-primary: #FFFFFF;
+    }
+
+    /* Preset: Royal Sapphire — Deep Periwinkle & Warm Champagne */
+    [data-preset="sapphire-champagne"] {
+      --accent-primary: #7AA2F7;
+      --accent-secondary: #E0AF68;
+      --accent-pop: #F7768E;
+      --border-glow: rgba(122, 162, 247, 0.42);
+      --shadow-glow: 0 0 32px rgba(122, 162, 247, 0.22);
+    }
+
+    :is([data-theme="light"], [data-theme="linen-cream"])[data-preset="sapphire-champagne"] {
+      --accent-primary: #1D4ED8;
+      --accent-secondary: #B45309;
+      --accent-pop: #E11D48;
+      --border-glow: rgba(29, 78, 216, 0.35);
+      --shadow-glow: 0 0 24px rgba(29, 78, 216, 0.16);
+      --accent-on-primary: #FFFFFF;
+    }
+
+    /* Preset: Botanical Olive — Sage Moss & Aged Brass */
+    [data-preset="olive-brass"] {
+      --accent-primary: #A3B18A;
+      --accent-secondary: #D4A373;
+      --accent-pop: #E07A5F;
+      --border-glow: rgba(163, 177, 138, 0.40);
+      --shadow-glow: 0 0 28px rgba(163, 177, 138, 0.20);
+    }
+
+    :is([data-theme="light"], [data-theme="linen-cream"])[data-preset="olive-brass"] {
+      --accent-primary: #4A5D23;
+      --accent-secondary: #9A6B2F;
+      --accent-pop: #C2410C;
+      --border-glow: rgba(74, 93, 35, 0.35);
+      --shadow-glow: 0 0 22px rgba(74, 93, 35, 0.16);
+      --accent-on-primary: #FFFFFF;
+    }
+
+    /* Preset: Burgundy Velvet — Dusty Rose & Wine */
+    [data-preset="burgundy-rosegold"] {
+      --accent-primary: #E5989B;
+      --accent-secondary: #B5838D;
+      --accent-pop: #FFB4A2;
+      --border-glow: rgba(229, 152, 155, 0.42);
+      --shadow-glow: 0 0 32px rgba(229, 152, 155, 0.20);
+    }
+
+    :is([data-theme="light"], [data-theme="linen-cream"])[data-preset="burgundy-rosegold"] {
+      --accent-primary: #881337;
+      --accent-secondary: #9F1239;
+      --accent-pop: #B45309;
+      --border-glow: rgba(136, 19, 55, 0.35);
+      --shadow-glow: 0 0 24px rgba(136, 19, 55, 0.16);
+      --accent-on-primary: #FFFFFF;
+    }
+
+    /* Preset: Espresso Bronze — Copper Caramel & Silk Cream */
+    [data-preset="espresso-bronze"] {
+      --accent-primary: #DDA15E;
+      --accent-secondary: #FEFAE0;
+      --accent-pop: #BC6C25;
+      --border-glow: rgba(221, 161, 94, 0.42);
+      --shadow-glow: 0 0 30px rgba(221, 161, 94, 0.20);
+    }
+
+    :is([data-theme="light"], [data-theme="linen-cream"])[data-preset="espresso-bronze"] {
+      --accent-primary: #9A5B13;
+      --accent-secondary: #5C4033;
+      --accent-pop: #B45309;
+      --border-glow: rgba(154, 91, 19, 0.35);
+      --shadow-glow: 0 0 22px rgba(154, 91, 19, 0.16);
+      --accent-on-primary: #FFFFFF;
+    }
+
+    /* Preset: Midnight Lavender — Soft Iris & Seafoam Pearl */
+    [data-preset="lavender-pearl"] {
+      --accent-primary: #C4B5FD;
+      --accent-secondary: #5EEAD4;
+      --accent-pop: #F472B6;
+      --border-glow: rgba(196, 181, 253, 0.42);
+      --shadow-glow: 0 0 32px rgba(196, 181, 253, 0.22);
+    }
+
+    :is([data-theme="light"], [data-theme="linen-cream"])[data-preset="lavender-pearl"] {
+      --accent-primary: #6D28D9;
+      --accent-secondary: #0F766E;
+      --accent-pop: #DB2777;
+      --border-glow: rgba(109, 40, 217, 0.35);
+      --shadow-glow: 0 0 24px rgba(109, 40, 217, 0.16);
+      --accent-on-primary: #FFFFFF;
+    }
+
+    /* Preset: Peacock Saffron — Regal Teal & Warm Saffron */
+    [data-preset="peacock-saffron"] {
+      --accent-primary: #2DD4BF;
+      --accent-secondary: #F59E0B;
+      --accent-pop: #F43F5E;
+      --border-glow: rgba(45, 212, 191, 0.42);
+      --shadow-glow: 0 0 32px rgba(45, 212, 191, 0.22);
+    }
+
+    :is([data-theme="light"], [data-theme="linen-cream"])[data-preset="peacock-saffron"] {
+      --accent-primary: #0F766E;
+      --accent-secondary: #D97706;
+      --accent-pop: #E11D48;
+      --border-glow: rgba(15, 118, 110, 0.35);
+      --shadow-glow: 0 0 24px rgba(15, 118, 110, 0.16);
       --accent-on-primary: #FFFFFF;
     }
 
@@ -438,6 +597,10 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       transition: background-color var(--transition-slow), color var(--transition-slow);
+    }
+
+    html[lang="bn"] body {
+      font-family: var(--font-bengali), var(--font-body);
     }
 
     img,
@@ -1783,6 +1946,147 @@
       gap: var(--space-4);
     }
 
+    /* Brand Studio Swatches, Font Specimens & Live Preview (Tab 1) */
+    .admin-studio-preview {
+      background: var(--bg-page);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      max-width: 100%;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .admin-swatch-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .admin-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+      gap: 8px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .admin-swatch-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      min-width: 0;
+      max-width: 100%;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), transform var(--transition-fast), background var(--transition-fast);
+    }
+
+    .admin-swatch-btn:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-1px);
+    }
+
+    .admin-swatch-btn.active {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 1px var(--accent-primary);
+      background: rgba(245, 183, 59, 0.08);
+    }
+
+    .admin-swatch-dots {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .admin-swatch-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      margin-left: -4px;
+    }
+
+    .admin-swatch-dot:first-child {
+      margin-left: 0;
+    }
+
+    .admin-swatch-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.25;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .admin-font-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3);
+      min-width: 0;
+    }
+
+    @media (min-width: 768px) {
+      .admin-font-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .admin-font-specimen {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .admin-font-samples-drawer {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+      gap: 8px;
+      margin-top: 4px;
+      min-width: 0;
+    }
+
+    .admin-font-sample-card {
+      padding: 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+      max-width: 100%;
+      cursor: pointer;
+      transition: border-color var(--transition-fast);
+    }
+
+    .admin-font-sample-card:hover {
+      border-color: var(--border-glow);
+    }
+
+    .admin-font-sample-card.active {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 1px var(--accent-primary);
+    }
+
     /* @@ANCHOR:CSS_ADMIN_END */
 
     /* @@ANCHOR:CSS_UTILITIES_START */
@@ -2024,12 +2328,67 @@
       background: var(--bg-glass);
     }
 
-    [data-theme="dark"] .theme-toggle .icon-moon {
+    :is([data-theme="dark"], [data-theme="midnight-navy"], [data-theme="warm-espresso"]) .theme-toggle .icon-moon {
       display: none;
     }
 
-    [data-theme="light"] .theme-toggle .icon-sun {
+    :is([data-theme="light"], [data-theme="linen-cream"]) .theme-toggle .icon-sun {
       display: none;
+    }
+
+    .lang-toggle {
+      height: 40px;
+      min-width: 58px;
+      padding: 0 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      flex-shrink: 0;
+    }
+
+    .lang-toggle:hover {
+      color: var(--accent-primary);
+      border-color: var(--border-glow);
+      background: var(--bg-glass);
+    }
+
+    .lang-toggle.is-bn {
+      color: var(--accent-primary);
+      border-color: var(--border-glow);
+      background: rgba(245, 183, 59, 0.10);
+    }
+
+    .lang-toggle .lang-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: background var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .lang-toggle.is-bn .lang-dot {
+      background: var(--accent-primary);
+    }
+
+    .lang-toggle.is-loading .lang-dot {
+      background: var(--accent-secondary);
+      animation: langPulse 0.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes langPulse {
+      from { transform: scale(0.8); opacity: 0.5; }
+      to { transform: scale(1.35); opacity: 1; }
     }
 
     /* Hamburger */
@@ -3695,6 +4054,7 @@
     }
 
     .ig-card-frame {
+      position: relative;
       min-width: 0;
       max-width: 100%;
       overflow: hidden;
@@ -3704,6 +4064,78 @@
       display: flex;
       flex-direction: column;
       box-shadow: var(--shadow-card);
+    }
+
+    .ig-card-frame.ig-embed-host {
+      min-height: 540px;
+    }
+
+    .ig-card-frame.ig-embed-host.ig-loaded {
+      min-height: 0;
+    }
+
+    .ig-ghost {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg-surface);
+      transition: opacity 320ms ease;
+    }
+
+    .ig-card-frame.ig-loaded .ig-ghost {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ig-ghost-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ig-ghost-av {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .ig-ghost-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .ig-ghost-bar {
+      height: 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .ig-ghost-media {
+      flex: 1;
+      border-radius: var(--radius-md);
+      min-height: 360px;
+    }
+
+    .ig-ghost-shimmer {
+      background: linear-gradient(110deg, var(--bg-elevated) 25%, rgba(255, 255, 255, 0.08) 45%, var(--bg-elevated) 65%);
+      background-size: 220% 100%;
+      animation: igShimmer 1.5s linear infinite;
+    }
+
+    :is([data-theme="light"], [data-theme="linen-cream"]) .ig-ghost-shimmer {
+      background: linear-gradient(110deg, var(--bg-elevated) 25%, rgba(0, 0, 0, 0.06) 45%, var(--bg-elevated) 65%);
+      background-size: 220% 100%;
+    }
+
+    @keyframes igShimmer {
+      from { background-position: 200% 0; }
+      to { background-position: -20% 0; }
     }
 
     .ig-fallback-img {
@@ -4269,7 +4701,7 @@
       align-items: center;
       gap: 6px;
       padding: 6px;
-      border-radius: var(--radius-pill);
+      border-radius: 0.875rem;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
       transition: all var(--transition-base);
     }
@@ -4392,6 +4824,12 @@
 
       <!-- Header Actions -->
       <div class="header-actions">
+        <!-- Live Bengali Translate Switch -->
+        <button class="lang-toggle" id="lang-toggle" type="button" translate="no" data-no-translate="true"
+          aria-label="Translate site between English and Bengali" title="Translate site to বাংলা / English">
+          <span class="lang-dot" aria-hidden="true"></span>
+          <span class="lang-code">বাং</span>
+        </button>
         <!-- Theme Toggle -->
         <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle theme">
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -4450,6 +4888,14 @@
         <a href="#section-contact" class="mobile-nav-link mobile-cta-link" data-section="contact">Start a Project →</a>
       </div>
       <div class="mobile-drawer-footer">
+        <div class="mobile-theme-row">
+          <span class="text-muted text-sm">Language</span>
+          <button class="lang-toggle" id="lang-toggle-mobile" type="button" translate="no" data-no-translate="true"
+            aria-label="Translate site between English and Bengali">
+            <span class="lang-dot" aria-hidden="true"></span>
+            <span class="lang-code">বাং</span>
+          </button>
+        </div>
         <div class="mobile-theme-row">
           <span class="text-muted text-sm">Theme</span>
           <button class="theme-toggle" id="theme-toggle-mobile" aria-label="Toggle theme">
@@ -5142,6 +5588,10 @@
         brandLogoUrl: '',
         defaultTheme: 'dark',
         colorPreset: 'alchemy',
+        fontDisplay: 'Syne',
+        fontBody: 'Plus Jakarta Sans',
+        fontMono: 'JetBrains Mono',
+        fontBengali: 'Noto Sans Bengali',
         enableTransitions: true,
         enableHeroCanvas: true,
         showScrollProgress: true,
@@ -5804,12 +6254,101 @@
     // @@ANCHOR:JS_BOOT_START
     /* ─── PHASE 1 BOOT — Theme, Scroll Progress, Basic Shell ─── */
 
-    /** Apply theme & preset from SITE_DATA.meta */
+    /* ─── CONFIGURABLE FONT CATALOG ─── */
+    const PA_FONT_CATALOG = {
+      display: [
+        { name: 'Syne', label: 'Syne (Avant-Garde Studio)', fallback: 'sans-serif', weights: '400;500;600;700;800' },
+        { name: 'Playfair Display', label: 'Playfair Display (Classy Luxury Serif)', fallback: 'serif', weights: '400;500;600;700;800' },
+        { name: 'Cormorant Garamond', label: 'Cormorant Garamond (High-Fashion Editorial)', fallback: 'serif', weights: '400;500;600;700' },
+        { name: 'DM Serif Display', label: 'DM Serif Display (Crisp Magazine Serif)', fallback: 'serif', weights: '400' },
+        { name: 'Cinzel', label: 'Cinzel (Regal Architectural Serif)', fallback: 'serif', weights: '400;500;600;700;800' },
+        { name: 'Fraunces', label: 'Fraunces (Modern Soft Serif)', fallback: 'serif', weights: '400;600;700;800' },
+        { name: 'Bodoni Moda', label: 'Bodoni Moda (Haute Couture)', fallback: 'serif', weights: '400;500;600;700;800' },
+        { name: 'Space Grotesk', label: 'Space Grotesk (Tech Geometric)', fallback: 'sans-serif', weights: '400;500;600;700' },
+        { name: 'Outfit', label: 'Outfit (Minimal Contemporary)', fallback: 'sans-serif', weights: '400;500;600;700;800' },
+        { name: 'Sora', label: 'Sora (Sleek Digital)', fallback: 'sans-serif', weights: '400;500;600;700;800' },
+        { name: 'Montserrat', label: 'Montserrat (Bold Brand Geometric)', fallback: 'sans-serif', weights: '400;500;600;700;800' },
+        { name: 'Bebas Neue', label: 'Bebas Neue (Tall Poster Display)', fallback: 'sans-serif', weights: '400' }
+      ],
+      body: [
+        { name: 'Plus Jakarta Sans', label: 'Plus Jakarta Sans (Studio Default)', fallback: '-apple-system, BlinkMacSystemFont, sans-serif', weights: '300;400;500;600;700' },
+        { name: 'Inter', label: 'Inter (Ultra-Crisp Modern UI)', fallback: 'sans-serif', weights: '300;400;500;600;700' },
+        { name: 'DM Sans', label: 'DM Sans (Warm Minimal Sans)', fallback: 'sans-serif', weights: '400;500;600;700' },
+        { name: 'Manrope', label: 'Manrope (Sharp Editorial Sans)', fallback: 'sans-serif', weights: '300;400;500;600;700' },
+        { name: 'Lora', label: 'Lora (Classy Literary Serif)', fallback: 'serif', weights: '400;500;600;700' },
+        { name: 'Source Serif 4', label: 'Source Serif 4 (Magazine Reading Serif)', fallback: 'serif', weights: '400;500;600;700' },
+        { name: 'Poppins', label: 'Poppins (Friendly Agency Sans)', fallback: 'sans-serif', weights: '300;400;500;600;700' },
+        { name: 'Work Sans', label: 'Work Sans (Clean Neutral Sans)', fallback: 'sans-serif', weights: '300;400;500;600;700' },
+        { name: 'Nunito Sans', label: 'Nunito Sans (Soft Rounded Sans)', fallback: 'sans-serif', weights: '400;500;600;700' }
+      ],
+      mono: [
+        { name: 'JetBrains Mono', label: 'JetBrains Mono (Studio Tech Default)', fallback: 'monospace', weights: '400;500;600;700' },
+        { name: 'Space Mono', label: 'Space Mono (Editorial Typewriter)', fallback: 'monospace', weights: '400;700' },
+        { name: 'IBM Plex Mono', label: 'IBM Plex Mono (Architectural Mono)', fallback: 'monospace', weights: '400;500;600;700' },
+        { name: 'Fira Code', label: 'Fira Code (Modern Geometric Mono)', fallback: 'monospace', weights: '400;500;600;700' },
+        { name: 'Courier Prime', label: 'Courier Prime (Classic Script Mono)', fallback: 'monospace', weights: '400;700' }
+      ],
+      bengali: [
+        { name: 'Noto Sans Bengali', label: 'Noto Sans Bengali (Clean Modern)', fallback: 'sans-serif', weights: '400;500;600;700' },
+        { name: 'Hind Siliguri', label: 'Hind Siliguri (Crisp Editorial বাংলা)', fallback: 'sans-serif', weights: '400;500;600;700' },
+        { name: 'Noto Serif Bengali', label: 'Noto Serif Bengali (Classy Literary বাংলা)', fallback: 'serif', weights: '400;500;600;700' },
+        { name: 'Baloo Da 2', label: 'Baloo Da 2 (Warm Rounded বাংলা)', fallback: 'sans-serif', weights: '400;500;600;700' },
+        { name: 'Tiro Bangla', label: 'Tiro Bangla (Heritage Book বাংলা)', fallback: 'serif', weights: '400' },
+        { name: 'Atma', label: 'Atma (Expressive Brush বাংলা)', fallback: 'cursive', weights: '400;500;600;700' }
+      ]
+    };
+
+    const PA_DEFAULT_HEAD_FONTS = new Set(['Syne', 'Plus Jakarta Sans', 'JetBrains Mono', 'Noto Sans Bengali']);
+
+    function applyFonts(meta) {
+      const m = meta || {};
+      const pick = (role, val, fallbackName) => {
+        const list = PA_FONT_CATALOG[role] || [];
+        return list.find(f => f.name === val) || list.find(f => f.name === fallbackName) || list[0];
+      };
+      const disp = pick('display', m.fontDisplay, 'Syne');
+      const body = pick('body', m.fontBody, 'Plus Jakarta Sans');
+      const mono = pick('mono', m.fontMono, 'JetBrains Mono');
+      const beng = pick('bengali', m.fontBengali, 'Noto Sans Bengali');
+
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty('--font-display', `'${disp.name}', ${disp.fallback}`);
+      rootStyle.setProperty('--font-body', `'${body.name}', ${body.fallback}`);
+      rootStyle.setProperty('--font-mono', `'${mono.name}', ${mono.fallback}`);
+      rootStyle.setProperty('--font-bengali', `'${beng.name}', '${body.name}', ${beng.fallback}`);
+
+      // Load non-default selected Google Fonts on demand cleanly in a single stylesheet
+      const needed = [];
+      const seen = new Set();
+      [disp, body, mono, beng].forEach(f => {
+        if (!f || PA_DEFAULT_HEAD_FONTS.has(f.name) || seen.has(f.name)) return;
+        seen.add(f.name);
+        const fam = encodeURIComponent(f.name).replace(/%20/g, '+');
+        needed.push(`family=${fam}:wght@${f.weights}`);
+      });
+
+      let link = document.getElementById('pa-custom-fonts-link');
+      if (needed.length) {
+        const href = `https://fonts.googleapis.com/css2?${needed.join('&')}&display=swap`;
+        if (!link) {
+          link = document.createElement('link');
+          link.id = 'pa-custom-fonts-link';
+          link.rel = 'stylesheet';
+          document.head.appendChild(link);
+        }
+        if (link.href !== href) link.href = href;
+      } else if (link) {
+        link.remove();
+      }
+    }
+
+    /** Apply theme, accent preset & fonts from SITE_DATA.meta */
     function applyThemeAndPreset(meta) {
       const theme = meta?.defaultTheme || 'dark';
       const preset = meta?.colorPreset || 'alchemy';
       document.documentElement.dataset.theme = theme;
       document.documentElement.dataset.preset = preset;
+      applyFonts(meta);
     }
 
     /** Update CSS --scroll-pct custom property */
@@ -6213,12 +6752,29 @@
         header.classList.toggle('scrolled', window.scrollY > 40);
       }, { passive: true });
 
-      // Theme toggle
+      // Theme toggle (preserves custom dark/light surface themes)
+      const isLightTheme = (t) => t === 'light' || t === 'linen-cream';
+      let lastDarkTheme = isLightTheme(document.documentElement.dataset.theme) ? 'dark' : (document.documentElement.dataset.theme || 'dark');
+      let lastLightTheme = isLightTheme(document.documentElement.dataset.theme) ? document.documentElement.dataset.theme : 'light';
       document.querySelectorAll('#theme-toggle, #theme-toggle-mobile').forEach(btn => {
         btn.addEventListener('click', () => {
-          const isLight = document.documentElement.dataset.theme === 'light';
-          document.documentElement.dataset.theme = isLight ? 'dark' : 'light';
-          APP.data.meta.defaultTheme = isLight ? 'dark' : 'light';
+          const cur = document.documentElement.dataset.theme || 'dark';
+          if (isLightTheme(cur)) {
+            lastLightTheme = cur;
+            document.documentElement.dataset.theme = lastDarkTheme;
+            APP.data.meta.defaultTheme = lastDarkTheme;
+          } else {
+            lastDarkTheme = cur;
+            document.documentElement.dataset.theme = lastLightTheme;
+            APP.data.meta.defaultTheme = lastLightTheme;
+          }
+        });
+      });
+
+      // Live Neural Language Toggle (EN ⇄ বাংলা)
+      document.querySelectorAll('#lang-toggle, #lang-toggle-mobile').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (window.PA_TRANSLATOR) window.PA_TRANSLATOR.toggle();
         });
       });
 
@@ -6615,6 +7171,9 @@
         initRevealObserver();
         initStatCountUp();
         initMagneticBtns();
+        if (window.PA_TRANSLATOR && window.PA_TRANSLATOR.lang === 'bn') {
+          window.PA_TRANSLATOR.translatePublicDom(true);
+        }
       });
     }
 
@@ -7335,7 +7894,18 @@
         if (isReal) {
           hasRealEmbed = true;
           return `
-          <div class="ig-card-frame">
+          <div class="ig-card-frame ig-embed-host">
+            <div class="ig-ghost" aria-hidden="true" data-no-translate="true">
+              <div class="ig-ghost-head">
+                <div class="ig-ghost-av ig-ghost-shimmer"></div>
+                <div class="ig-ghost-lines">
+                  <div class="ig-ghost-bar ig-ghost-shimmer" style="width:46%;"></div>
+                  <div class="ig-ghost-bar ig-ghost-shimmer" style="width:28%;height:8px;"></div>
+                </div>
+              </div>
+              <div class="ig-ghost-media ig-ghost-shimmer"></div>
+              <div class="ig-ghost-bar ig-ghost-shimmer" style="width:68%;"></div>
+            </div>
             <blockquote class="instagram-media" data-instgrm-permalink="${escapeHTML(cleanUrl)}" data-instgrm-version="14" style="margin:0;width:100%;max-width:100%;"></blockquote>
           </div>
         `;
@@ -7357,6 +7927,26 @@
       }).join('');
 
       if (hasRealEmbed) {
+        // Watch Instagram iframe insertion & load events to fade out the ghost skeleton cleanly
+        const settleCard = (card) => {
+          if (!card || card.classList.contains('ig-loaded')) return;
+          const ifr = card.querySelector('iframe');
+          if (!ifr) return;
+          const markLoaded = () => card.classList.add('ig-loaded');
+          ifr.addEventListener('load', markLoaded, { once: true });
+          setTimeout(markLoaded, 2600);
+        };
+        const igObs = new MutationObserver(() => {
+          grid.querySelectorAll('.ig-embed-host:not(.ig-loaded)').forEach(settleCard);
+        });
+        igObs.observe(grid, { childList: true, subtree: true });
+        setTimeout(() => {
+          grid.querySelectorAll('.ig-embed-host:not(.ig-loaded)').forEach(card => {
+            if (card.querySelector('iframe')) settleCard(card);
+            else card.classList.add('ig-loaded');
+          });
+        }, 9000);
+
         if (window.instgrm?.Embeds) {
           window.instgrm.Embeds.process();
         } else {
@@ -8163,6 +8753,302 @@
       handleArticleHash();
     }
 
+    /* ─── NEURAL BENGALI AUTO-TRANSLATOR ENGINE (EN ⇄ বাংলা) ─── */
+    window.PA_TRANSLATOR = (() => {
+      const LANG_KEY = 'pa_site_lang';
+      const CACHE_KEY = 'pa_bn_cache_v1';
+      const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'SVG', 'CODE', 'PRE', 'TEXTAREA', 'INPUT']);
+      const origNodes = new WeakMap();
+      const origAttrs = new WeakMap();
+      const cache = new Map();
+      let memoryCacheLoaded = false;
+      let mutObserver = null;
+      let debounceTimer = null;
+
+      function loadCache() {
+        if (memoryCacheLoaded) return;
+        memoryCacheLoaded = true;
+        try {
+          const raw = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+          Object.entries(raw).forEach(([k, v]) => {
+            if (typeof k === 'string' && typeof v === 'string' && v.trim()) cache.set(k, v);
+          });
+        } catch { /* ignore */ }
+      }
+
+      function saveCache() {
+        try {
+          const entries = Array.from(cache.entries()).slice(-900);
+          localStorage.setItem(CACHE_KEY, JSON.stringify(Object.fromEntries(entries)));
+        } catch { /* ignore */ }
+      }
+
+      function shouldTranslateString(str) {
+        const s = (str || '').trim();
+        if (!s || s.length < 2) return false;
+        if (!/[A-Za-z]/.test(s)) return false;
+        // Skip strings already containing Bengali Unicode
+        if (/[\u0980-\u09FF]/.test(s)) return false;
+        // Skip emails, URLs, social handles, phone strings, or single uppercase codes
+        if (/^https?:\/\//i.test(s) || /^[\w.+-]+@[\w-]+\.[\w.-]+$/i.test(s) || /^@[\w.]+$/.test(s)) return false;
+        if (/^\+?\d[\d\s\-()]{5,}$/.test(s)) return false;
+        if (/^(PA|UPI|HQ|RGB|PDF|CV)$/i.test(s)) return false;
+        return true;
+      }
+
+      function isSkippedElement(el) {
+        if (!el || el.nodeType !== 1) return false;
+        if (SKIP_TAGS.has(el.tagName)) return true;
+        if (el.closest('#admin-root, #pa-boot-veil, [translate="no"], [data-no-translate], .brand-monogram, .brand-name, .ig-ghost')) {
+          return true;
+        }
+        return false;
+      }
+
+      function updateToggleUI(loading = false) {
+        const isBn = state.lang === 'bn';
+        document.documentElement.lang = isBn ? 'bn' : 'en';
+        document.querySelectorAll('#lang-toggle, #lang-toggle-mobile').forEach(btn => {
+          btn.classList.toggle('is-bn', isBn);
+          btn.classList.toggle('is-loading', loading);
+          btn.setAttribute('aria-pressed', String(isBn));
+          const codeEl = btn.querySelector('.lang-code');
+          if (codeEl) codeEl.textContent = loading ? '…' : (isBn ? 'EN' : 'বাং');
+          btn.title = isBn ? 'Switch back to English' : 'Translate entire site to বাংলা';
+        });
+      }
+
+      async function translateSingle(text) {
+        try {
+          const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=bn&dt=t&q=${encodeURIComponent(text)}`;
+          const res = await fetch(url);
+          if (res.ok) {
+            const data = await res.json();
+            const joined = Array.isArray(data?.[0]) ? data[0].map(seg => seg?.[0] || '').join('') : '';
+            if (joined && joined.trim()) return joined.trim();
+          }
+        } catch { /* try fallback */ }
+        try {
+          const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=en|bn`);
+          if (res.ok) {
+            const data = await res.json();
+            const txt = data?.responseData?.translatedText;
+            if (txt && typeof txt === 'string') return txt.trim();
+          }
+        } catch { /* fallback to original */ }
+        return text;
+      }
+
+      async function translateBatch(uniqueStrings) {
+        const missing = uniqueStrings.filter(s => !cache.has(s));
+        if (!missing.length) return;
+
+        // Clean single-line normalized chunks delimited by a safe marker
+        const DELIM = '\n§PA§\n';
+        const chunks = [];
+        let cur = [];
+        let curLen = 0;
+        for (const str of missing) {
+          const norm = str.replace(/\s+/g, ' ').trim();
+          const estLen = encodeURIComponent(norm).length + 12;
+          if (cur.length && (cur.length >= 10 || curLen + estLen > 1400)) {
+            chunks.push(cur);
+            cur = [];
+            curLen = 0;
+          }
+          cur.push({ raw: str, norm });
+          curLen += estLen;
+        }
+        if (cur.length) chunks.push(cur);
+
+        const CONCURRENCY = 4;
+        for (let i = 0; i < chunks.length; i += CONCURRENCY) {
+          const slice = chunks.slice(i, i + CONCURRENCY);
+          await Promise.all(slice.map(async (chunk) => {
+            if (chunk.length === 1) {
+              const out = await translateSingle(chunk[0].norm);
+              cache.set(chunk[0].raw, out);
+              return;
+            }
+            const payload = chunk.map(c => c.norm).join(DELIM);
+            let mapped = false;
+            try {
+              const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=bn&dt=t&q=${encodeURIComponent(payload)}`;
+              const res = await fetch(url);
+              if (res.ok) {
+                const data = await res.json();
+                const full = Array.isArray(data?.[0]) ? data[0].map(seg => seg?.[0] || '').join('') : '';
+                const parts = full.split(/\s*§\s*PA\s*§\s*/i);
+                if (parts.length === chunk.length) {
+                  chunk.forEach((c, idx) => cache.set(c.raw, (parts[idx] || c.raw).trim()));
+                  mapped = true;
+                }
+              }
+            } catch { /* fallback below */ }
+            if (!mapped) {
+              await Promise.all(chunk.map(async (c) => {
+                const out = await translateSingle(c.norm);
+                cache.set(c.raw, out);
+              }));
+            }
+          }));
+        }
+        saveCache();
+      }
+
+      function collectTargets() {
+        const roots = [
+          document.getElementById('site-header'),
+          document.getElementById('mobile-drawer'),
+          document.querySelector('main'),
+          document.getElementById('site-footer'),
+          document.getElementById('modals-root')
+        ].filter(Boolean);
+
+        const textTargets = [];
+        const attrTargets = [];
+
+        roots.forEach(root => {
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+            acceptNode(node) {
+              if (!node.parentElement || isSkippedElement(node.parentElement)) return NodeFilter.FILTER_REJECT;
+              if (!origNodes.has(node) && !shouldTranslateString(node.nodeValue)) return NodeFilter.FILTER_SKIP;
+              return NodeFilter.FILTER_ACCEPT;
+            }
+          });
+          let n;
+          while ((n = walker.nextNode())) {
+            if (!origNodes.has(n)) {
+              const raw = n.nodeValue || '';
+              const m = raw.match(/^(\s*)([\s\S]*?)(\s*)$/);
+              origNodes.set(n, { raw, lead: m ? m[1] : '', core: m ? m[2] : raw.trim(), trail: m ? m[3] : '' });
+            }
+            const info = origNodes.get(n);
+            if (shouldTranslateString(info.core)) textTargets.push({ node: n, info });
+          }
+
+          root.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+            if (isSkippedElement(el)) return;
+            if (!origAttrs.has(el)) origAttrs.set(el, el.getAttribute('placeholder') || '');
+            const origPh = origAttrs.get(el);
+            if (shouldTranslateString(origPh)) attrTargets.push({ el, orig: origPh });
+          });
+        });
+
+        return { textTargets, attrTargets };
+      }
+
+      function restoreEnglish() {
+        state.applying = true;
+        try {
+          const roots = [
+            document.getElementById('site-header'),
+            document.getElementById('mobile-drawer'),
+            document.querySelector('main'),
+            document.getElementById('site-footer'),
+            document.getElementById('modals-root')
+          ].filter(Boolean);
+
+          roots.forEach(root => {
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            let n;
+            while ((n = walker.nextNode())) {
+              if (origNodes.has(n)) n.nodeValue = origNodes.get(n).raw;
+            }
+            root.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+              if (origAttrs.has(el)) el.setAttribute('placeholder', origAttrs.get(el));
+            });
+          });
+        } finally {
+          state.applying = false;
+        }
+      }
+
+      function ensureObserver() {
+        if (mutObserver) return;
+        mutObserver = new MutationObserver((mutations) => {
+          if (state.lang !== 'bn' || state.applying) return;
+          const hasPublicMutation = mutations.some(m => {
+            const t = m.target?.nodeType === 1 ? m.target : m.target?.parentElement;
+            return t && !isSkippedElement(t);
+          });
+          if (!hasPublicMutation) return;
+          clearTimeout(debounceTimer);
+          debounceTimer = setTimeout(() => {
+            if (state.lang === 'bn') state.translatePublicDom(true);
+          }, 160);
+        });
+        mutObserver.observe(document.body, { childList: true, subtree: true });
+      }
+
+      const state = {
+        lang: 'en',
+        applying: false,
+
+        async translatePublicDom(silent = false) {
+          if (state.lang !== 'bn') return;
+          loadCache();
+          updateToggleUI(!silent);
+          const { textTargets, attrTargets } = collectTargets();
+          const unique = Array.from(new Set([
+            ...textTargets.map(t => t.info.core),
+            ...attrTargets.map(a => a.orig.trim())
+          ]));
+
+          if (unique.length) await translateBatch(unique);
+          if (state.lang !== 'bn') return; // user toggled back while fetching
+
+          state.applying = true;
+          try {
+            textTargets.forEach(({ node, info }) => {
+              const tr = cache.get(info.core);
+              if (tr) node.nodeValue = `${info.lead}${tr}${info.trail}`;
+            });
+            attrTargets.forEach(({ el, orig }) => {
+              const tr = cache.get(orig.trim());
+              if (tr) el.setAttribute('placeholder', tr);
+            });
+          } finally {
+            state.applying = false;
+          }
+          updateToggleUI(false);
+          ensureObserver();
+        },
+
+        async setLang(nextLang, { persist = true, silent = false } = {}) {
+          const target = nextLang === 'bn' ? 'bn' : 'en';
+          state.lang = target;
+          if (persist) {
+            try { localStorage.setItem(LANG_KEY, target); } catch { /* ignore */ }
+          }
+          if (target === 'en') {
+            restoreEnglish();
+            updateToggleUI(false);
+            if (!silent) showToast('Switched back to English.', 'info', 2200);
+          } else {
+            await state.translatePublicDom(silent);
+            if (!silent && state.lang === 'bn') showToast('বাংলা অনুবাদ সক্রিয় হয়েছে ✓', 'success', 2500);
+          }
+        },
+
+        toggle() {
+          return state.setLang(state.lang === 'bn' ? 'en' : 'bn');
+        },
+
+        restoreSaved() {
+          let saved = 'en';
+          try { saved = localStorage.getItem(LANG_KEY) || 'en'; } catch { /* ignore */ }
+          if (saved === 'bn') {
+            state.setLang('bn', { persist: false, silent: true });
+          } else {
+            updateToggleUI(false);
+          }
+        }
+      };
+
+      return state;
+    })();
+
     function initPhase4() {
       renderCreatorsHub();
       renderInstagram();
@@ -8174,6 +9060,11 @@
       renderFloatingDock();
       renderFooter();
       initPhase4Events();
+
+      if (window.PA_TRANSLATOR) {
+        if (window.PA_TRANSLATOR.lang === 'bn') window.PA_TRANSLATOR.translatePublicDom(true);
+        else window.PA_TRANSLATOR.restoreSaved();
+      }
 
       requestAnimationFrame(() => {
         initTiltCards();
@@ -8226,6 +9117,9 @@
         initRevealObserver();
         initStatCountUp();
         initMagneticBtns();
+        if (window.PA_TRANSLATOR && window.PA_TRANSLATOR.lang === 'bn') {
+          window.PA_TRANSLATOR.translatePublicDom(true);
+        }
       });
     }
 
@@ -8989,34 +9883,162 @@
       }
     }
 
+    /* ─── VISUAL THEME & PRESET SWATCH METADATA (Admin Tab 1) ─── */
+    const PA_THEME_SWATCHES = [
+      { id: 'dark', label: 'Obsidian Dark', colors: ['#09090D', '#12121A', '#F5B73B'] },
+      { id: 'midnight-navy', label: 'Midnight Sapphire', colors: ['#070B14', '#0D1526', '#7AA2F7'] },
+      { id: 'warm-espresso', label: 'Smoked Espresso', colors: ['#0F0C0A', '#181310', '#DDA15E'] },
+      { id: 'light', label: 'Gallery Crisp Light', colors: ['#FAF9F5', '#FFFFFF', '#C9840A'] },
+      { id: 'linen-cream', label: 'Warm Alabaster', colors: ['#F5EFE6', '#FCF9F4', '#9E6B1E'] }
+    ];
+
+    const PA_PRESET_SWATCHES = [
+      { id: 'alchemy', label: 'Alchemy (Gold & Violet)', colors: ['#F5B73B', '#8B5CF6', '#FF4D6D'] },
+      { id: 'sapphire-champagne', label: 'Royal Sapphire & Champagne', colors: ['#7AA2F7', '#E0AF68', '#F7768E'] },
+      { id: 'olive-brass', label: 'Botanical Olive & Brass', colors: ['#A3B18A', '#D4A373', '#E07A5F'] },
+      { id: 'burgundy-rosegold', label: 'Burgundy & Rose Gold', colors: ['#E5989B', '#B5838D', '#FFB4A2'] },
+      { id: 'espresso-bronze', label: 'Espresso Bronze & Cream', colors: ['#DDA15E', '#FEFAE0', '#BC6C25'] },
+      { id: 'lavender-pearl', label: 'Lavender & Mint Pearl', colors: ['#C4B5FD', '#5EEAD4', '#F472B6'] },
+      { id: 'peacock-saffron', label: 'Peacock Teal & Saffron', colors: ['#2DD4BF', '#F59E0B', '#F43F5E'] },
+      { id: 'emerald-luxe', label: 'Emerald Luxe', colors: ['#34D399', '#EAB308', '#38BDF8'] },
+      { id: 'cobalt-prism', label: 'Cobalt Prism', colors: ['#60A5FA', '#F472B6', '#FB7185'] },
+      { id: 'sunset-terracotta', label: 'Sunset Terracotta', colors: ['#FB923C', '#C084FC', '#F43F5E'] },
+      { id: 'rose-quartz', label: 'Rose Quartz', colors: ['#F472B6', '#818CF8', '#FBBF24'] },
+      { id: 'bengal-festive', label: 'Bengal Festive', colors: ['#E8422A', '#F5A623', '#FF6B35'] },
+      { id: 'cyber-studio', label: 'Cyber Studio', colors: ['#00F5FF', '#FF00FF', '#39FF14'] },
+      { id: 'noir-editorial', label: 'Noir Editorial', colors: ['#D4C5A9', '#DC143C', '#B8860B'] },
+      { id: 'citrine-lime', label: 'Citrine Electric', colors: ['#A3E635', '#2DD4BF', '#FB923C'] },
+      { id: 'monolith-crimson', label: 'Monolith Ivory', colors: ['#F4F4F5', '#EF4444', '#F59E0B'] }
+    ];
+
+    function loadAdminSampleFonts() {
+      if (document.getElementById('pa-admin-sample-fonts-1')) return;
+      const all = [
+        ...(PA_FONT_CATALOG.display || []),
+        ...(PA_FONT_CATALOG.body || []),
+        ...(PA_FONT_CATALOG.mono || []),
+        ...(PA_FONT_CATALOG.bengali || [])
+      ].filter(f => !PA_DEFAULT_HEAD_FONTS.has(f.name));
+      const mid = Math.ceil(all.length / 2);
+      [all.slice(0, mid), all.slice(mid)].forEach((group, idx) => {
+        if (!group.length) return;
+        const params = group.map(f => `family=${encodeURIComponent(f.name).replace(/%20/g, '+')}:wght@400;600;700`).join('&');
+        const link = document.createElement('link');
+        link.id = `pa-admin-sample-fonts-${idx + 1}`;
+        link.rel = 'stylesheet';
+        link.href = `https://fonts.googleapis.com/css2?${params}&display=swap`;
+        document.head.appendChild(link);
+      });
+    }
+
     /* ─── TAB 1: BRAND, THEME, PRESETS, HERO, EXPRESS & EDGE ─── */
     window.ADMIN_TAB_RENDERERS.brand = function renderTabBrand(main, draft) {
       const m = draft.meta, h = draft.hero, ex = draft.expressBanner, ed = draft.edge;
+      loadAdminSampleFonts();
+
+      const fontSlots = [
+        { key: 'fontDisplay', id: 't1-fdisp', role: 'display', label: 'Display / Heading Font', def: 'Syne', sample: 'Art From the Soul — Brand 01', css: 'font-size:1.15rem;font-weight:800;line-height:1.2;' },
+        { key: 'fontBody', id: 't1-fbody', role: 'body', label: 'Body / Paragraph Font', def: 'Plus Jakarta Sans', sample: 'Human-first design, Reels & AI marketing built for growth.', css: 'font-size:0.9rem;font-weight:400;line-height:1.5;color:var(--text-secondary);' },
+        { key: 'fontMono', id: 't1-fmono', role: 'mono', label: 'Labels / Mono Font', def: 'JetBrains Mono', sample: 'BANKURA HQ • ₹199 EXPRESS • 52.5K+', css: 'font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent-primary);' },
+        { key: 'fontBengali', id: 't1-fbeng', role: 'bengali', label: 'Bengali Script Font (বাংলা)', def: 'Noto Sans Bengali', sample: 'সৃজনশীলতার ছোঁয়ায় আপনার ব্র্যান্ডের নতুন পরিচয়', css: 'font-size:0.98rem;font-weight:500;line-height:1.55;' }
+      ];
+
       main.innerHTML = `
       <div class="admin-card">
-        <div class="admin-card-header"><h3 class="font-display">Brand Identity &amp; Theme</h3></div>
+        <div class="admin-card-header"><h3 class="font-display">Brand Identity, Theme &amp; Typography Studio</h3></div>
         <div class="admin-grid-2">
           <div class="form-field"><label>Brand Name</label><input type="text" id="t1-bname" value="${escapeHTML(m.brandName)}" /></div>
           <div class="form-field"><label>Header Mini-Tagline (under brand)</label><input type="text" id="t1-bmini" value="${escapeHTML(m.brandTaglineMini || 'Creative Studio')}" /></div>
           <div class="form-field"><label>Monogram (2–3 chars)</label><input type="text" id="t1-bmono" value="${escapeHTML(m.brandMonogram)}" /></div>
-          <div class="form-field"><label>Default Theme</label>
-            <select id="t1-theme"><option value="dark" ${m.defaultTheme === 'dark' ? 'selected' : ''}>Obsidian Alchemy (Dark)</option><option value="light" ${m.defaultTheme === 'light' ? 'selected' : ''}>Gallery Crisp (Light)</option></select>
+        </div>
+
+        <!-- Unified Live Brand Preview -->
+        <div class="admin-studio-preview" id="t1-live-brand-preview">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <span style="font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent-primary);">LIVE STYLE PREVIEW • BANKURA STUDIO</span>
+            <span class="badge">Active Palette &amp; Fonts</span>
           </div>
-          <div class="form-field"><label>Brand Accent Preset</label>
-            <select id="t1-preset">
-              <option value="alchemy" ${m.colorPreset === 'alchemy' ? 'selected' : ''}>Alchemy (Gold &amp; Violet)</option>
-              <option value="bengal-festive" ${m.colorPreset === 'bengal-festive' ? 'selected' : ''}>Bengal Festive (Vermilion &amp; Marigold)</option>
-              <option value="cyber-studio" ${m.colorPreset === 'cyber-studio' ? 'selected' : ''}>Cyber Studio (Cyan &amp; Magenta)</option>
-              <option value="noir-editorial" ${m.colorPreset === 'noir-editorial' ? 'selected' : ''}>Noir Editorial (Champagne &amp; Crimson)</option>
-              <option value="emerald-luxe" ${m.colorPreset === 'emerald-luxe' ? 'selected' : ''}>Emerald Luxe (Jade &amp; Champagne)</option>
-              <option value="cobalt-prism" ${m.colorPreset === 'cobalt-prism' ? 'selected' : ''}>Cobalt Prism (Electric Blue &amp; Coral)</option>
-              <option value="sunset-terracotta" ${m.colorPreset === 'sunset-terracotta' ? 'selected' : ''}>Sunset Terracotta (Amber Peach &amp; Plum)</option>
-              <option value="rose-quartz" ${m.colorPreset === 'rose-quartz' ? 'selected' : ''}>Rose Quartz (Blush Pink &amp; Indigo)</option>
-              <option value="citrine-lime" ${m.colorPreset === 'citrine-lime' ? 'selected' : ''}>Citrine Electric (Acid Lime &amp; Teal)</option>
-              <option value="monolith-crimson" ${m.colorPreset === 'monolith-crimson' ? 'selected' : ''}>Monolith Ivory (Monochrome &amp; Red)</option>
-            </select>
+          <div style="font-family:var(--font-display);font-size:1.35rem;font-weight:800;line-height:1.15;color:var(--text-primary);">Elevate Your Business Into a Brand.</div>
+          <p style="font-family:var(--font-body);font-size:0.88rem;line-height:1.55;color:var(--text-secondary);">Human-crafted visual artistry, cinematic Reels, and AI-powered campaigns tailored for regional &amp; national brands.</p>
+          <p style="font-family:var(--font-bengali);font-size:0.92rem;color:var(--accent-primary);">সৃজনশীলতার ছোঁয়ায় আপনার ব্র্যান্ডের নতুন পরিচয়</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:2px;">
+            <span class="btn btn-primary btn-sm" style="pointer-events:none;">Primary Action</span>
+            <span class="btn btn-secondary btn-sm" style="pointer-events:none;">Secondary Action</span>
           </div>
         </div>
+
+        <!-- Surface Theme Swatches -->
+        <div class="admin-swatch-section">
+          <div class="admin-item-bar">
+            <label style="font-size:0.82rem;font-weight:700;color:var(--text-secondary);">Surface Theme Mode</label>
+            <select id="t1-theme" style="width:auto;min-width:190px;max-width:100%;min-height:38px;padding:4px 10px;border-radius:var(--radius-md);background:var(--bg-elevated);border:1px solid var(--border-subtle);color:var(--text-primary);font-size:0.82rem;">
+              ${PA_THEME_SWATCHES.map(t => `<option value="${t.id}" ${(m.defaultTheme || 'dark') === t.id ? 'selected' : ''}>${escapeHTML(t.label)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="admin-swatch-grid" id="t1-theme-swatches">
+            ${PA_THEME_SWATCHES.map(t => `
+              <button type="button" class="admin-swatch-btn ${(m.defaultTheme || 'dark') === t.id ? 'active' : ''}" data-sw-theme="${t.id}">
+                <span class="admin-swatch-dots">${t.colors.map(c => `<span class="admin-swatch-dot" style="background:${c};"></span>`).join('')}</span>
+                <span class="admin-swatch-name">${escapeHTML(t.label)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Brand Accent Color Swatches -->
+        <div class="admin-swatch-section">
+          <div class="admin-item-bar">
+            <label style="font-size:0.82rem;font-weight:700;color:var(--text-secondary);">Brand Accent Color Preset (16 Palettes)</label>
+            <select id="t1-preset" style="width:auto;min-width:210px;max-width:100%;min-height:38px;padding:4px 10px;border-radius:var(--radius-md);background:var(--bg-elevated);border:1px solid var(--border-subtle);color:var(--text-primary);font-size:0.82rem;">
+              ${PA_PRESET_SWATCHES.map(p => `<option value="${p.id}" ${(m.colorPreset || 'alchemy') === p.id ? 'selected' : ''}>${escapeHTML(p.label)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="admin-swatch-grid" id="t1-preset-swatches">
+            ${PA_PRESET_SWATCHES.map(p => `
+              <button type="button" class="admin-swatch-btn ${(m.colorPreset || 'alchemy') === p.id ? 'active' : ''}" data-sw-preset="${p.id}">
+                <span class="admin-swatch-dots">${p.colors.map(c => `<span class="admin-swatch-dot" style="background:${c};"></span>`).join('')}</span>
+                <span class="admin-swatch-name">${escapeHTML(p.label)}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Typography Controls & Live Font Specimens -->
+        <div class="admin-swatch-section">
+          <label style="font-size:0.82rem;font-weight:700;color:var(--text-secondary);">Typography System &amp; Live Font Samples</label>
+          <div class="admin-font-grid">
+            ${fontSlots.map(slot => {
+              const curName = m[slot.key] || slot.def;
+              const list = PA_FONT_CATALOG[slot.role] || [];
+              const curObj = list.find(f => f.name === curName) || list[0];
+              return `
+              <div class="admin-item-card" data-font-box="${slot.role}">
+                <div class="admin-item-bar">
+                  <strong class="text-sm">${escapeHTML(slot.label)}</strong>
+                  <button type="button" class="admin-mini-btn" data-toggle-samples="${slot.role}">Compare Samples ▾</button>
+                </div>
+                <div class="form-field">
+                  <select id="${slot.id}">
+                    ${list.map(f => `<option value="${escapeHTML(f.name)}" ${curName === f.name ? 'selected' : ''}>${escapeHTML(f.label)}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="admin-font-specimen" data-active-specimen="${slot.role}" style="font-family:'${escapeHTML(curObj.name)}', ${escapeHTML(curObj.fallback)};${slot.css}">
+                  ${escapeHTML(slot.sample)}
+                </div>
+                <div class="admin-font-samples-drawer hidden" data-samples-drawer="${slot.role}">
+                  ${list.map(f => `
+                    <button type="button" class="admin-font-sample-card ${curName === f.name ? 'active' : ''}" data-pick-font="${slot.role}" data-font-name="${escapeHTML(f.name)}">
+                      <span style="font-size:0.7rem;color:var(--text-muted);font-family:var(--font-mono);">${escapeHTML(f.label)}</span>
+                      <span style="font-family:'${escapeHTML(f.name)}', ${escapeHTML(f.fallback)};${slot.css}">${escapeHTML(slot.sample)}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
         <div id="t1-logo-upload"></div>
         <div class="form-field"><label>SEO Site Title</label><input type="text" id="t1-stitle" value="${escapeHTML(m.siteTitle)}" /></div>
         <div class="form-field"><label>SEO Meta Description</label><textarea id="t1-sdesc" rows="2">${escapeHTML(m.siteDescription || '')}</textarea></div>
@@ -9108,8 +10130,58 @@
       H.bindInput(document.getElementById('t1-bname'), v => m.brandName = v);
       H.bindInput(document.getElementById('t1-bmini'), v => m.brandTaglineMini = v);
       H.bindInput(document.getElementById('t1-bmono'), v => m.brandMonogram = v);
-      H.bindInput(document.getElementById('t1-theme'), v => { m.defaultTheme = v; applyThemeAndPreset(m); });
-      H.bindInput(document.getElementById('t1-preset'), v => { m.colorPreset = v; applyThemeAndPreset(m); });
+      const syncThemeUI = (val) => {
+        m.defaultTheme = val;
+        const sel = document.getElementById('t1-theme');
+        if (sel && sel.value !== val) sel.value = val;
+        main.querySelectorAll('[data-sw-theme]').forEach(btn => btn.classList.toggle('active', btn.dataset.swTheme === val));
+        applyThemeAndPreset(m);
+      };
+      const syncPresetUI = (val) => {
+        m.colorPreset = val;
+        const sel = document.getElementById('t1-preset');
+        if (sel && sel.value !== val) sel.value = val;
+        main.querySelectorAll('[data-sw-preset]').forEach(btn => btn.classList.toggle('active', btn.dataset.swPreset === val));
+        applyThemeAndPreset(m);
+      };
+      const syncFontUI = (slot, val) => {
+        m[slot.key] = val;
+        const sel = document.getElementById(slot.id);
+        if (sel && sel.value !== val) sel.value = val;
+        const list = PA_FONT_CATALOG[slot.role] || [];
+        const obj = list.find(f => f.name === val) || list[0];
+        const spec = main.querySelector(`[data-active-specimen="${slot.role}"]`);
+        if (spec && obj) spec.style.fontFamily = `'${obj.name}', ${obj.fallback}`;
+        main.querySelectorAll(`[data-pick-font="${slot.role}"]`).forEach(btn => btn.classList.toggle('active', btn.dataset.fontName === val));
+        applyThemeAndPreset(m);
+      };
+
+      H.bindInput(document.getElementById('t1-theme'), syncThemeUI);
+      H.bindInput(document.getElementById('t1-preset'), syncPresetUI);
+      main.querySelectorAll('[data-sw-theme]').forEach(btn => btn.addEventListener('click', () => {
+        syncThemeUI(btn.dataset.swTheme);
+        markAdminDirty();
+      }));
+      main.querySelectorAll('[data-sw-preset]').forEach(btn => btn.addEventListener('click', () => {
+        syncPresetUI(btn.dataset.swPreset);
+        markAdminDirty();
+      }));
+
+      fontSlots.forEach(slot => {
+        H.bindInput(document.getElementById(slot.id), val => syncFontUI(slot, val));
+        main.querySelectorAll(`[data-pick-font="${slot.role}"]`).forEach(btn => btn.addEventListener('click', () => {
+          syncFontUI(slot, btn.dataset.fontName);
+          markAdminDirty();
+        }));
+      });
+      main.querySelectorAll('[data-toggle-samples]').forEach(btn => btn.addEventListener('click', () => {
+        const role = btn.dataset.toggleSamples;
+        const drawer = main.querySelector(`[data-samples-drawer="${role}"]`);
+        if (!drawer) return;
+        const willOpen = drawer.classList.contains('hidden');
+        drawer.classList.toggle('hidden', !willOpen);
+        btn.textContent = willOpen ? 'Hide Samples ▴' : 'Compare Samples ▾';
+      }));
       H.bindInput(document.getElementById('t1-stitle'), v => m.siteTitle = v);
       H.bindInput(document.getElementById('t1-sdesc'), v => m.siteDescription = v);
       H.bindInput(document.getElementById('t1-trans'), v => m.enableTransitions = v);
