@@ -4202,8 +4202,11 @@
       transition: opacity 320ms ease;
     }
 
-    .ig-card-frame.ig-loaded .ig-ghost {
+    .ig-loaded .ig-ghost,
+    .ig-card-frame.ig-loaded .ig-ghost,
+    .lb-reel-frame.ig-loaded .ig-ghost {
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
     }
 
@@ -7337,23 +7340,28 @@
     }
 
     /** Lazy load Instagram embed.js on demand */
+    const _igEmbedCallbacks = [];
     function ensureInstagramEmbedScript(callback) {
       if (window.instgrm?.Embeds) {
         window.instgrm.Embeds.process();
         if (typeof callback === 'function') callback();
         return;
       }
-      if (APP.instLoaded) {
-        if (typeof callback === 'function') setTimeout(callback, 400);
-        return;
-      }
+      if (typeof callback === 'function') _igEmbedCallbacks.push(callback);
+      if (APP.instLoaded) return;
       APP.instLoaded = true;
       const s = document.createElement('script');
       s.src = 'https://www.instagram.com/embed.js';
       s.async = true;
       s.onload = () => {
         window.instgrm?.Embeds?.process();
-        if (typeof callback === 'function') callback();
+        while (_igEmbedCallbacks.length) {
+          try { _igEmbedCallbacks.shift()(); } catch { /* ignore */ }
+        }
+      };
+      s.onerror = () => {
+        APP.instLoaded = false;
+        _igEmbedCallbacks.length = 0;
       };
       document.body.appendChild(s);
     }
@@ -7705,12 +7713,26 @@
             if (!ifr || frame.classList.contains('ig-loaded')) return;
             const mark = () => frame.classList.add('ig-loaded');
             ifr.addEventListener('load', mark, { once: true });
-            setTimeout(mark, 2600);
+            setTimeout(mark, 1800);
           };
           const obs = new MutationObserver(() => settleReel());
           obs.observe(frame, { childList: true, subtree: true });
-          setTimeout(() => { obs.disconnect(); frame.classList.add('ig-loaded'); }, 9000);
-          ensureInstagramEmbedScript();
+          const fallbackTimer = setTimeout(() => {
+            obs.disconnect();
+            frame.classList.add('ig-loaded');
+            if (!frame.querySelector('iframe')) {
+              frame.innerHTML = `<div style="padding:var(--space-6);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:320px;"><p class="text-sm text-secondary">Instagram embed blocked or slow to respond.</p><a href="${escapeHTML(cleanReel)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open Reel on Instagram ↗</a></div>`;
+            }
+          }, 8000);
+          ensureInstagramEmbedScript(() => {
+            settleReel();
+            setTimeout(() => {
+              if (frame.querySelector('iframe')) {
+                clearTimeout(fallbackTimer);
+                settleReel();
+              }
+            }, 350);
+          });
         });
 
         // Share link
